@@ -1,0 +1,281 @@
+{
+ "schema": "egohoir.website.leaderboard.v1",
+ "benchmark_id": "egohoir-v1-native-hand",
+ "tier": "official",
+ "dataset_version": "egohoir-v1",
+ "population": 522,
+ "notes": "Official hand-only recovery. Coverage is the percentage of hand-frame annotations with valid predictions across all clips (frame-level, paper Table 1); it must never be read as a clip pass rate. The MPJPE columns are means over all valid hand frames. Score combines accuracy and coverage over annotated hand-frame instances, assigning zero to missing predictions. This row set carries no clip-level failure accounting (recorded as null; the paper's Table S8 lists execution outcomes). clips_with_prediction values come from the paper Fig. 3 legend (clips with at least one valid prediction); pipelines are not listed in Fig. 3 and remain null. No entry may be added without a real experiment record.",
+ "notes_cn": "正式纯手部恢复。覆盖率为全部片段上有有效预测的标注手帧比例（帧级口径，论文表 1）；绝不能解读为片段通过率。两列 MPJPE 是全部有效手帧上的平均。分数在标注手帧实例上同时计入精度与覆盖，缺失的预测记零分。本组行不带片段级失败核算（记为 null；论文表 S8 列出执行结果）。clips_with_prediction 取自论文图 3 图例（至少含一帧有效预测的片段）；两条完整流水线未列入图 3，保持 null。没有真实实验记录的条目不得加入。",
+ "entries": [
+  {
+   "entry_id": "dai-e2e-native-hand-v1",
+   "method_id": "dai",
+   "method_name": "DAI e2e",
+   "method_version": null,
+   "benchmark_id": "egohoir-v1-native-hand",
+   "dataset_version": "egohoir-v1",
+   "evaluator_version": null,
+   "population": 522,
+   "scores": {
+    "hand_score": 0.5915076460171934
+   },
+   "metrics_mm": {
+    "global_mpjpe_mm": 151.4337,
+    "wrist_mpjpe_mm": 28.065
+   },
+   "metric_counts": {
+    "coverage_fraction": 0.964912557985159,
+    "coverage_unit": "hand-frame",
+    "clips_with_prediction": null,
+    "clip_failure_accounting": null,
+    "notes": [
+     "Paper Sec. 4.2 prose states Hand Score 0.592; Table 1 rounds to 0.59."
+    ]
+   },
+   "per_dataset": null,
+   "verification": "paper_reported",
+   "paper_url": null,
+   "code_url": null,
+   "visualization_ids": [
+    "dai"
+   ],
+   "paper_display": {
+    "coverage": "96.5",
+    "global_mpjpe": "151.4",
+    "wrist_mpjpe": "28.1",
+    "score": "0.59"
+   },
+   "protocol_version": null
+  },
+  {
+   "entry_id": "chord-e2e-native-hand-v1",
+   "method_id": "chord",
+   "method_name": "CHORD e2e",
+   "method_version": null,
+   "benchmark_id": "egohoir-v1-native-hand",
+   "dataset_version": "egohoir-v1",
+   "evaluator_version": null,
+   "population": 522,
+   "scores": {
+    "hand_score": 0.2515982287307144
+   },
+   "metrics_mm": {
+    "global_mpjpe_mm": 466.4087,
+    "wrist_mpjpe_mm": 73.5443
+   },
+   "metric_counts": {
+    "coverage_fraction": 0.8693783042650208,
+    "coverage_unit": "hand-frame",
+    "clips_with_prediction": null,
+    "clip_failure_accounting": null
+   },
+   "per_dataset": null,
+   "verification": "paper_reported",
+   "paper_url": null,
+   "code_url": null,
+   "visualization_ids": [
+    "v2d-shared"
+   ],
+   "paper_display": {
+    "coverage": "86.9",
+    "global_mpjpe": "466.4",
+    "wrist_mpjpe": "73.5",
+    "score": "0.25"
+   },
+   "protocol_version": null
+  },
+  {
+   "entry_id": "dyn-hamr-native-hand-v1",
+   "method_id": "dyn-hamr",
+   "method_name": "Dyn-HaMR",
+   "method_version": null,
+   "benchmark_id": "egohoir-v1-native-hand",
+   "dataset_version": "egohoir-v1",
+   "evaluator_version": null,
+   "population": 522,
+   "scores": {
+    "hand_score": 0.48694333744367435
+   },
+   "metrics_mm": {
+    "global_mpjpe_mm": 376.675,
+    "wrist_mpjpe_mm": 26.7874
+   },
+   "metric_counts": {
+    "coverage_fraction": 0.8943662528350496,
+    "coverage_unit": "hand-frame",
+    "clips_with_prediction": 494,
+    "clip_failure_accounting": null,
+    "notes": [
+     "clips_with_prediction from paper Fig. 3 legend (n=494)."
+    ]
+   },
+   "per_dataset": null,
+   "verification": "paper_reported",
+   "paper_url": null,
+   "code_url": null,
+   "visualization_ids": [],
+   "paper_display": {
+    "coverage": "89.4",
+    "global_mpjpe": "376.7",
+    "wrist_mpjpe": "26.8",
+    "score": "0.49"
+   },
+   "protocol_version": null
+  },
+  {
+   "entry_id": "ace-ego-hand-native-hand-v1",
+   "method_id": "ace-ego-hand",
+   "method_name": "ACE-Ego-Hand",
+   "method_version": null,
+   "benchmark_id": "egohoir-v1-native-hand",
+   "dataset_version": "egohoir-v1",
+   "evaluator_version": null,
+   "population": 522,
+   "scores": {
+    "hand_score": 0.36815524272883887
+   },
+   "metrics_mm": {
+    "global_mpjpe_mm": 116.9193,
+    "wrist_mpjpe_mm": 40.6057
+   },
+   "metric_counts": {
+    "coverage_fraction": 0.5977588291541872,
+    "coverage_unit": "hand-frame",
+    "clips_with_prediction": 520,
+    "clip_failure_accounting": null,
+    "notes": [
+     "clips_with_prediction from paper Fig. 3 legend (n=520)."
+    ]
+   },
+   "per_dataset": null,
+   "verification": "paper_reported",
+   "paper_url": null,
+   "code_url": null,
+   "visualization_ids": [],
+   "paper_display": {
+    "coverage": "59.8",
+    "global_mpjpe": "116.9",
+    "wrist_mpjpe": "40.6",
+    "score": "0.37"
+   },
+   "protocol_version": null
+  },
+  {
+   "entry_id": "mint-native-hand-v1",
+   "method_id": "mint",
+   "method_name": "MINT",
+   "method_version": null,
+   "benchmark_id": "egohoir-v1-native-hand",
+   "dataset_version": "egohoir-v1",
+   "evaluator_version": null,
+   "population": 522,
+   "scores": {
+    "hand_score": 0.3892664943450608
+   },
+   "metrics_mm": {
+    "global_mpjpe_mm": 215.0071,
+    "wrist_mpjpe_mm": 55.8441
+   },
+   "metric_counts": {
+    "coverage_fraction": 0.9704443619064177,
+    "coverage_unit": "hand-frame",
+    "clips_with_prediction": 522,
+    "clip_failure_accounting": null,
+    "notes": [
+     "clips_with_prediction from paper Fig. 3 legend (n=522)."
+    ]
+   },
+   "per_dataset": null,
+   "verification": "paper_reported",
+   "paper_url": null,
+   "code_url": null,
+   "visualization_ids": [],
+   "paper_display": {
+    "coverage": "97.0",
+    "global_mpjpe": "215.0",
+    "wrist_mpjpe": "55.8",
+    "score": "0.39"
+   },
+   "protocol_version": null
+  },
+  {
+   "entry_id": "wilor-native-hand-v1",
+   "method_id": "wilor",
+   "method_name": "WiLoR",
+   "method_version": null,
+   "benchmark_id": "egohoir-v1-native-hand",
+   "dataset_version": "egohoir-v1",
+   "evaluator_version": null,
+   "population": 522,
+   "scores": {
+    "hand_score": 0.4749226393652255
+   },
+   "metrics_mm": {
+    "global_mpjpe_mm": 167.9474,
+    "wrist_mpjpe_mm": 39.0319
+   },
+   "metric_counts": {
+    "coverage_fraction": 0.8998111284089741,
+    "coverage_unit": "hand-frame",
+    "clips_with_prediction": 522,
+    "clip_failure_accounting": null,
+    "notes": [
+     "clips_with_prediction from paper Fig. 3 legend (n=522)."
+    ]
+   },
+   "per_dataset": null,
+   "verification": "paper_reported",
+   "paper_url": null,
+   "code_url": null,
+   "visualization_ids": [],
+   "paper_display": {
+    "coverage": "90.0",
+    "global_mpjpe": "167.9",
+    "wrist_mpjpe": "39.0",
+    "score": "0.47"
+   },
+   "protocol_version": null
+  },
+  {
+   "entry_id": "egoforce-native-hand-v1",
+   "method_id": "egoforce",
+   "method_name": "EgoForce",
+   "method_version": null,
+   "benchmark_id": "egohoir-v1-native-hand",
+   "dataset_version": "egohoir-v1",
+   "evaluator_version": null,
+   "population": 522,
+   "scores": {
+    "hand_score": 0.30666950489306494
+   },
+   "metrics_mm": {
+    "global_mpjpe_mm": 214.5823,
+    "wrist_mpjpe_mm": 70.797
+   },
+   "metric_counts": {
+    "coverage_fraction": 0.8615942658901068,
+    "coverage_unit": "hand-frame",
+    "clips_with_prediction": 516,
+    "clip_failure_accounting": null,
+    "notes": [
+     "clips_with_prediction from paper Fig. 3 legend (n=516)."
+    ]
+   },
+   "per_dataset": null,
+   "verification": "paper_reported",
+   "paper_url": null,
+   "code_url": null,
+   "visualization_ids": [],
+   "paper_display": {
+    "coverage": "86.2",
+    "global_mpjpe": "214.6",
+    "wrist_mpjpe": "70.8",
+    "score": "0.31"
+   },
+   "protocol_version": null
+  }
+ ],
+ "view": {
+  "updated": "2026-12-13"
+ }
+}

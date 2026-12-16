@@ -1,0 +1,77 @@
+{
+  "schema": "egovideo2data.interaction_media_groups_rectified.v1",
+  "claimCeiling": "PRESENTATION_ONLY / NO_METHOD_RERUN / NO_METRIC_RECOMPUTE",
+  "rollConvention": "LUT roll -100 == page +100 CW (approved orientation)",
+  "groups": [
+    {
+      "slug": "002063-mug-white",
+      "clip": "002063",
+      "rectified": true,
+      "lutRollDeg": -100.0,
+      "camera": "pinhole fx=843.069@1408 (214-1 FISHEYE624)"
+    },
+    {
+      "slug": "002644-puzzle-toy",
+      "clip": "002644",
+      "rectified": true,
+      "lutRollDeg": -100.0,
+      "camera": "pinhole fx=843.069@1408 (214-1 FISHEYE624)"
+    },
+    {
+      "slug": "003310-bottle-mustard",
+      "clip": "003310",
+      "rectified": true,
+      "lutRollDeg": -100.0,
+      "camera": "pinhole fx=843.069@1408 (214-1 FISHEYE624)"
+    },
+    {
+      "slug": "002977-vase",
+      "clip": "002977",
+      "rectified": true,
+      "lutRollDeg": -100.0,
+      "camera": "pinhole fx=843.069@1408 (214-1 FISHEYE624)"
+    },
+    {
+      "slug": "003116-spatula-red",
+      "clip": "003116",
+      "rectified": true,
+      "lutRollDeg": -100.0,
+      "camera": "pinhole fx=843.069@1408 (214-1 FISHEYE624)"
+    },
+    {
+      "slug": "002427-cellphone",
+      "clip": "002427",
+      "rectified": true,
+      "lutRollDeg": -100.0,
+      "camera": "pinhole fx=843.069@1408 (214-1 FISHEYE624)"
+    },
+    {
+      "slug": "002897-mouse",
+      "clip": "002897",
+      "rectified": true,
+      "lutRollDeg": -100.0,
+      "camera": "pinhole fx=843.069@1408 (214-1 FISHEYE624)"
+    },
+    {
+      "slug": "002443-carton-oj",
+      "clip": "002443",
+      "rectified": true,
+      "lutRollDeg": -100.0,
+      "camera": "pinhole fx=843.069@1408 (214-1 FISHEYE624)"
+    },
+    {
+      "slug": "003038-plate-bamboo",
+      "clip": "003038",
+      "rectified": true,
+      "lutRollDeg": -100.0,
+      "camera": "pinhole fx=843.069@1408 (214-1 FISHEYE624)"
+    },
+    {
+      "slug": "002381-dumbbell-5lb",
+      "clip": "002381",
+      "rectified": true,
+      "lutRollDeg": -100.0,
+      "camera": "pinhole fx=843.069@1408 (214-1 FISHEYE624)"
+    }
+  ]
+}

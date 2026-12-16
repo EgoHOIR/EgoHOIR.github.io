@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EgoHOIR · CHORD 003206</title>
+<style>
+:root{--ink:#202124;--muted:#647184;--line:#dfe5ec;--panel:#fff}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:15px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}img,video{max-width:100%}
+body>header{position:sticky;top:0;z-index:50;height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 max(4%,calc((100vw - 1290px)/2));background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border-bottom:1px solid #f1f1f1}
+body>header .brand{font-size:20px;font-weight:650;letter-spacing:-.045em;white-space:nowrap}
+body>header nav{display:flex;align-items:center;gap:26px;margin-left:auto;margin-right:16px;font-size:15px;white-space:nowrap;flex-wrap:wrap}
+body>header nav a{color:#66696e}body>header nav a:hover{color:var(--ink)}body>header nav a.active{color:var(--ink);font-weight:650}
+.lang{display:inline-flex;padding:4px;gap:4px;border:1px solid #e3e5e8;border-radius:99px;background:#fff}
+.lang button{border:0;border-radius:99px;padding:7px 11px;font-size:12px;font-weight:700;background:transparent;color:#73767b;cursor:pointer}
+.lang button.active{background:#202124;color:#fff}
+.page{max-width:1290px;margin:auto;padding:26px 0 70px}
+h1{margin:0;font-size:26px;letter-spacing:-.045em}.sub{margin:8px 0 0;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.05)}
+.panel .pad{padding:20px 22px}
+h2{margin:0 0 6px;font-size:19px;letter-spacing:-.03em}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+figure{margin:0}figure img,figure video{display:block;width:100%;background:#fff}
+figcaption{padding:10px 12px 12px;color:var(--muted);font-size:12.5px}
+.videocard{background:#0b0d11;border-radius:10px;overflow:hidden}
+.videocard video{display:block;width:100%}
+.chips{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:#f8fafc;font-size:12px;font-weight:650}
+.chip.gate{background:#fff5f4;border-color:#f0cdc5;color:#8c2f26}
+.arr{color:#a8adb4;font-size:14px}
+table{width:100%;border-collapse:collapse}th{background:#eef2f6;color:#536376;font-size:11px;text-align:left;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px}td{padding:10px 12px;border-top:1px solid #edf0f4;font-size:13px}
+.bib{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:#f6f8fa;border:1px solid var(--line);border-radius:10px;padding:14px 16px;white-space:pre-wrap;overflow:auto}
+.btn{display:inline-block;padding:9px 16px;border-radius:9px;background:#182335;color:#fff;font-weight:700;font-size:13.5px}
+.btn.ghost{background:#eaf2fb;color:#1d5fa7}
+.note{color:var(--muted);font-size:12.5px}
+section{margin-top:26px}
+footer{margin-top:30px;padding:16px 20px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.grid2,.grid4{grid-template-columns:1fr}body>header{height:auto;padding-top:10px;padding-bottom:10px}body>header nav{gap:12px;font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><a href="../../../index.html">EgoHOIR</a></div>
+  <nav aria-label="Main navigation"><a href="../../../index.html" data-i18n data-en="Overview" data-zh="概览">Overview</a><a href="../../../benchmark.html" data-i18n data-en="Method" data-zh="方法">Method</a><a href="../../../datasets.html" data-i18n data-en="Datasets" data-zh="数据集">Datasets</a><a href="../../../index.html#gallery" data-i18n data-en="Gallery" data-zh="视图">Gallery</a><a href="../../../leaderboard.html" data-i18n data-en="Leaderboard" data-zh="排行榜">Leaderboard</a><a href="../../../qualitative.html" data-i18n data-en="Qualitative results" data-zh="定性结果">Qualitative results</a><a href="../../../downloads.html" data-i18n data-en="Downloads" data-zh="下载">Downloads</a></nav>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div>
+</header>
+<main class="page">
+
+<p style="margin:0 0 10px"><a class="btn ghost" href="../../index.html" data-i18n data-en="← All method cells" data-zh="← 全部方法单元">← All method cells</a></p>
+<h1 style="font-size:22px">CHORD · clip-003206</h1>
+<p class="sub">wave8 · <span data-i18n data-en="150-frame overlay on source RGB" data-zh="原始 RGB 上的 150 帧 overlay">150-frame overlay on source RGB</span></p>
+<section class="panel"><div class="pad" style="padding:12px">
+  <video src="overlay.mp4" muted loop playsinline autoplay style="display:block;width:100%;border-radius:10px;background:#0b0d11"></video>
+</div></section>
+
+<footer>
+  <span>EgoHOIR · EgoHOIR · local visual demo</span>
+  <span><a href="../../../index.html" data-i18n data-en="Visual home →" data-zh="可视化主页 →">Visual home →</a> · <a href="../../../unified_cells/index.html" data-i18n data-en="All examples →" data-zh="全部示例 →">All examples →</a></span>
+</footer>
+</main>
+<script>
+'use strict';
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>applyLanguage(b.dataset.lang));
+let LANG='en';
+function applyLanguage(lang){
+ LANG=['en','zh'].includes(lang)?lang:(localStorage.getItem('hot3d_home_lang')||new URLSearchParams(location.search).get('lang')||'en');
+ document.documentElement.lang=LANG==='zh'?'zh-CN':'en';
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const en=el.dataset.en||el.innerHTML,zh=el.dataset.zh||en;el.innerHTML=LANG==='zh'?zh:en});
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===LANG));
+ localStorage.setItem('hot3d_home_lang',LANG);
+}
+applyLanguage();
+</script>
+</body>
+</html>

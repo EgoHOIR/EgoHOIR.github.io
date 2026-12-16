@@ -1,0 +1,45 @@
+{
+  "schema": "egovideo2data.unified_control_method_native.v2",
+  "view": "method hands + method-native object (pre-registration) \u00b7 first-person view",
+  "hands": {
+    "dai": "DAI MANO hand-mesh output (all_hand_meshes.npz)",
+    "v2d": "V2D native joint track, MANO surface fitted for display"
+  },
+  "chains": {
+    "dai": "s\u00b7(M_t\u00b7M_a\u207b\u00b9)\u00b7anchor",
+    "v2d": "M_t\u00b7M_a\u207b\u00b9\u00b7anchor (t/s convention, const-offset cancels)"
+  },
+  "claimCeiling": "PRESENTATION_ONLY / NO_METHOD_RERUN / NO_METRIC_RECOMPUTE / NO_WINNER",
+  "clips": [
+    {
+      "slug": "002063-mug-white",
+      "method": "dai",
+      "bytes": 104123
+    },
+    {
+      "slug": "002063-mug-white",
+      "method": "v2d",
+      "bytes": 71397
+    },
+    {
+      "slug": "002381-dumbbell-5lb",
+      "method": "dai",
+      "bytes": 50997
+    },
+    {
+      "slug": "002381-dumbbell-5lb",
+      "method": "v2d",
+      "bytes": 49205
+    },
+    {
+      "slug": "003310-bottle-mustard",
+      "method": "dai",
+      "bytes": 76035
+    },
+    {
+      "slug": "003310-bottle-mustard",
+      "method": "v2d",
+      "bytes": 44726
+    }
+  ]
+}

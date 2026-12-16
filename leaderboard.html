@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EgoHOIR | Leaderboard &amp; Results</title>
+<meta name="description" content="Official EgoHOIR leaderboard: hand-only and hand–object 3D interaction recovery results on 522 egocentric clips, with coverage, conditional quality, and score S.">
+<link rel="canonical" href="https://egohoir.github.io/leaderboard.html">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EgoHOIR">
+<meta property="og:title" content="EgoHOIR | Leaderboard &amp; Results">
+<meta property="og:description" content="Official EgoHOIR leaderboard: hand-only and hand–object 3D interaction recovery results on 522 egocentric clips, with coverage, conditional quality, and score S.">
+<meta property="og:url" content="https://egohoir.github.io/leaderboard.html">
+<meta property="og:image" content="https://egohoir.github.io/paper_media/teaser.jpg">
+<meta property="og:image:width" content="1800">
+<meta property="og:image:height" content="686">
+<meta property="og:image:alt" content="EgoHOIR benchmark overview across four datasets and 522 clips.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EgoHOIR | Leaderboard &amp; Results">
+<meta name="twitter:description" content="Official EgoHOIR leaderboard for 3D hand–object interaction recovery and hand-only recovery on 522 egocentric clips.">
+<meta name="twitter:image" content="https://egohoir.github.io/paper_media/teaser.jpg">
+<script>try{if(localStorage.getItem('egohoir_theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="stylesheet" href="assets/subpage.css">
+<style>
+/* leaderboard-specific layout */
+.head{padding:26px 26px 6px}
+.head h2{margin:0;font-size:28px}
+.toolbar{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:16px 26px 18px}
+.toolbar label{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:15px;font-weight:650}
+.toolbar label[hidden],.segment button[hidden]{display:none}
+#group{border:1px solid #e3e5e8;border-radius:12px;background:#fff;padding:10px 12px;color:var(--ink);font-size:15px}
+#search{border:1px solid #e3e5e8;border-radius:99px;background:#fff;padding:10px 16px;color:var(--ink);font-size:15px;min-width:170px}
+.table-scroll th{position:sticky;top:0;z-index:1;padding:13px 8px;font-size:14px}
+.table-scroll td{padding:14px 8px}
+th.sortable{cursor:pointer}th.sortable:hover{color:#202124}
+.sort-ind{margin-left:5px;color:#a6adb6}
+tbody tr{transition:background .12s}
+.rank{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:9px;background:#eef0f4;font-weight:800;font-size:14px;vertical-align:-7px;margin-right:10px}
+.rank-1{background:#d8f2e8;color:#08694f}.rank-2{background:#e6eef9;color:#255f98}.rank-3{background:#f4ece1;color:#7d4e13}
+.identity strong{display:block;font-size:16px;white-space:nowrap}
+.identity .prov{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.metric-cell{min-width:80px}
+.metric-value-row strong{font-size:15.5px;font-variant-numeric:tabular-nums}
+.bar{position:relative;height:7px;background:#e9edf2;border-radius:99px;overflow:hidden;margin-top:8px}
+.bar span{position:absolute;inset:0 auto 0 0;border-radius:99px}
+.bar.success span{background:#1fa57e}.bar.score span{background:#4285ff}
+.na{color:#a6adb6;font-size:14px}
+.footnotes{margin:14px 26px 22px;color:var(--muted);font-size:14px;line-height:1.65}
+.footnotes div{display:flex;gap:8px}
+.footnotes div>span:first-child{color:var(--muted);font-weight:700;min-width:12px}
+td sup{color:var(--muted);font-weight:700}
+html[data-theme="dark"] #group,html[data-theme="dark"] #search{background:#181b20;border-color:#333842;color:var(--ink)}
+html[data-theme="dark"] .bar{background:#2a2f36}
+html[data-theme="dark"] .rank:not(.rank-1):not(.rank-2):not(.rank-3){background:#2a2f36}
+@media(max-width:640px){.toolbar{align-items:stretch;flex-direction:column}.toolbar>*{width:100%}}
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main class="page">
+
+<header class="page-head">
+  <h1><span data-i18n data-en="Leaderboard" data-zh="排行榜">Leaderboard</span></h1>
+  <p class="lede" id="track-lede">—</p>
+</header>
+
+<section class="panel">
+  <div class="head"><h2 id="table-title"><span id="table-name">—</span></h2></div>
+  <div class="toolbar">
+    <label><span data-i18n data-en="Track" data-zh="赛道">Track</span><span class="segment" role="group"><button type="button" data-track="native_hand" class="active" data-i18n data-en="Hand-only" data-zh="纯手部">Hand-only</button><button type="button" data-track="native_hoi" data-i18n data-en="Hand–Object" data-zh="手–物">Hand–Object</button><button type="button" data-track="exploratory_agentic" data-i18n data-en="Agentic" data-zh="Agentic">Agentic</button></span></label>
+    <label id="group-label"><span data-i18n data-en="Group" data-zh="分组">Group</span><select id="group"><option value="all" data-i18n data-en="All systems" data-zh="全部系统">All systems</option><option value="pipeline" data-i18n data-en="Complete pipelines" data-zh="完整流水线">Complete pipelines</option><option value="hand-estimator" data-i18n data-en="Hand estimators" data-zh="手部估计器">Hand estimators</option></select></label>
+    <label><span data-i18n data-en="Search" data-zh="搜索">Search</span><input id="search" type="search" autocomplete="off"></label>
+  </div>
+  <div class="table-scroll">
+    <table><thead id="thead"><tr></tr></thead><tbody id="tbody"></tbody></table>
+    <div class="empty" id="empty" hidden></div>
+  </div>
+  <div class="footnotes" id="footnotes"></div>
+</section>
+
+</main>
+
+<script src="assets/site.js?v=20261215a"></script>
+<script src="leaderboard-data.js?v=20261214c"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DATA=window.LEADERBOARD_DATA;
+if(!DATA||!DATA.tracks){document.body.innerHTML='<div style="padding:60px;font:15px/1.6 ui-sans-serif">leaderboard-data.js failed to load — regenerate it with <code>python3 scripts/build_leaderboard.py</code>.</div>';throw new Error('LEADERBOARD_DATA missing')}
+let TRACKS=DATA.tracks;
+// One leaderboard: every track is a tab of the same table.
+const TABS=['native_hand','native_hoi','exploratory_agentic'].filter(k=>TRACKS[k]);
+const META={
+ native_hoi:{badge:'official',en:{badge:'Official',name:'Hand–Object recovery',lede:'Paper-reported results on the fixed 522-clip population.'},zh:{badge:'正式',name:'手–物恢复',lede:'论文报告的结果，固定 522 片段总体。'}},
+ native_hand:{badge:'official',en:{badge:'Official',name:'Hand-only recovery',lede:'Paper-reported results on the fixed 522-clip population.'},zh:{badge:'正式',name:'纯手部恢复',lede:'论文报告的结果，固定 522 片段总体。'}},
+ exploratory_agentic:{badge:'exploratory',en:{badge:'Exploratory',name:'Agentic recovery',lede:'Paper-reported exploratory probe on an 80-clip subset — not a submission track.'},zh:{badge:'探索',name:'Agentic 恢复',lede:'论文报告的探索性结果，80 片段子集，不作为提交赛道。'}}
+};
+const T={
+ zh:{searchPh:'方法名',none:'—',emptyTrack:'该赛道暂无结果条目——结果发布后会显示在这里。',noRows:'无匹配系统。'},
+ en:{searchPh:'method',none:'—',emptyTrack:'No results published for this track yet.',noRows:'No matching systems.'}
+};
+let LANG='en';
+const t=()=>T[LANG];
+const state={track:TABS[0],group:'all',search:'',sortKey:null,sortDir:null};
+// Official rank is fixed per track and per source (headline score desc, computed at build time).
+let officialRank={},GROUPS={};
+function readData(){
+ DATA=window.LEADERBOARD_DATA;TRACKS=DATA.tracks;
+ officialRank={};
+ for(const k of TABS){const tr=TRACKS[k];if(!tr||tr.tier!=='official')continue;(tr.views?Object.values(tr.views):[tr]).forEach(v=>(v.rows||[]).forEach(r=>officialRank[r.entry_id]=r.rank))}
+ GROUPS={};(DATA.methods||[]).forEach(m=>GROUPS[m.method_id]=m.group);
+}
+readData();
+// lower-is-better columns get asc as their natural (best-first) direction.
+const HOI_DIRS={S:'desc',q:'desc',pass_rate:'desc',D_N:'asc',D_V:'asc',D_L:'asc','D_HO,V':'asc','D_HO,L':'asc',method_name:'asc'};
+const DIRECTIONS={native_hoi:HOI_DIRS,exploratory_agentic:HOI_DIRS,native_hand:{hand_score:'desc',coverage:'desc',global_mpjpe_mm:'asc',wrist_mpjpe_mm:'asc',method_name:'asc'}};
+function fmt(v,f){if(v===null||v===undefined)return null;if(f==='pct')return (v*100).toFixed(1)+'%';if(f==='mm')return v.toFixed(1)+' mm';if(f==='score2')return v.toFixed(2);if(f==='score3')return v.toFixed(3);if(f==='rate')return v>=10?v.toFixed(0):(v>=1?v.toFixed(1):v.toFixed(2));return String(v)}
+// A track shows one source at a time: the organizers' re-evaluation where there is one, otherwise the rows the paper reports.
+// The page shows the organizers' re-evaluation; paper-reported rows stay in the data only.
+function sourceOf(trackKey){const tr=TRACKS[trackKey];return tr.views&&tr.views.organizer?'organizer':(tr.default_view||'paper')}
+function viewOf(trackKey){const tr=TRACKS[trackKey],v=tr.views&&tr.views[sourceOf(trackKey)];return v||{rows:tr.rows,lede:null,updated:null}}
+function ledeOf(trackKey){
+ const v=viewOf(trackKey),raw=v.lede;
+ const text=raw&&typeof raw[LANG]==='string'?raw[LANG]:META[trackKey][LANG].lede;
+ return text;
+}
+function noteOf(r){const n=r.note;return !n?'':typeof n==='string'?n:(n[LANG]||n.en||'')}
+const SUB_LABEL={D_N:'D<sub>N</sub>',D_V:'D<sub>V</sub>',D_L:'D<sub>L</sub>','D_HO,V':'D<sub>HO,V</sub>','D_HO,L':'D<sub>HO,L</sub>'};
+const ZH_LABEL={method_name:'方法',pass_rate:'通过率',coverage:'覆盖率',global_mpjpe_mm:'全局 MPJPE',wrist_mpjpe_mm:'腕部 MPJPE',hand_score:'手部得分',runtime_clips_per_hour:'片段/小时'};
+function headerLabel(c){
+ const raw=c.label||'',dir=/↓/.test(raw)?' ↓':(/↑/.test(raw)?' ↑':'');
+ if(SUB_LABEL[c.key])return SUB_LABEL[c.key]+dir;
+ if(LANG==='zh'&&ZH_LABEL[c.key])return ZH_LABEL[c.key]+dir;
+ return esc(raw);
+}
+function rowsFor(trackKey,group,search){
+ let rows=viewOf(trackKey).rows;
+ if(group&&group!=='all')rows=rows.filter(r=>GROUPS[r.method_id]===group);
+ const q=(search||'').trim().toLowerCase();
+ if(q)rows=rows.filter(r=>r.method_name.toLowerCase().includes(q));
+ return rows;
+}
+function headlineKey(tr){
+ // Registry headline metric first; fall back to the row leader_key, then the
+ // first numeric column — never index rows[0] of a possibly-empty track.
+ const reg=(DATA.registry||[]).find(b=>b.benchmark_id===tr.benchmark_id);
+ return (reg&&reg.headline_metric)||(tr.rows[0]&&tr.rows[0].leader_key)||(tr.columns.find(c=>c.key!=='method_name')||{}).key;
+}
+function sortedView(rows){
+ const tr=TRACKS[state.track];
+ const dirs=DIRECTIONS[state.track]||{};
+ const key=state.sortKey||headlineKey(tr);
+ const dir=state.sortDir||dirs[key]||'desc';
+ const sign=dir==='asc'?1:-1;
+ return [...rows].sort((a,b)=>{
+   const va=a[key],vb=b[key];
+   const an=(va===null||va===undefined),bn=(vb===null||vb===undefined);
+   if(an&&bn)return a.method_name.localeCompare(b.method_name); // two missing values: stable order
+   if(an)return 1;   // nulls never rank as zero and always sort last
+   if(bn)return -1;
+   if(typeof va==='string')return sign*va.localeCompare(vb);
+   if(va!==vb)return sign*(va-vb);
+   return a.method_name.localeCompare(b.method_name); // stable tiebreak
+ });
+}
+function render(){
+ const key=state.track,tr=TRACKS[key],m=META[key][LANG];
+ $$('[data-track]').forEach(x=>{const on=x.dataset.track===key;x.classList.toggle('active',on);x.setAttribute('aria-selected',String(on))});
+ $('#table-name').textContent=m.name;
+ const lede=ledeOf(key);$('#track-lede').textContent=lede;$('#track-lede').hidden=!lede;
+ $('#group-label').hidden=tr.tier!=='official';
+ $('#search').placeholder=t().searchPh;
+ const rows=rowsFor(key,state.group,state.search);
+ const view=sortedView(rows);
+ // header
+ const dirs=DIRECTIONS[key]||{};
+ $('#thead').innerHTML='<tr>'+tr.columns.map(c=>{
+   const k=c.key,active=(state.sortKey||headlineKey(tr))===k;
+   const dir=state.sortKey===k?(state.sortDir||dirs[k]):dirs[k];
+   const ind=active?(dir==='asc'?'▲':'▼'):'↕';
+   return `<th class="sortable" data-key="${k}" aria-sort="${active?(dir==='asc'?'ascending':'descending'):'none'}">${headerLabel(c)}<span class="sort-ind">${ind}</span></th>`;
+ }).join('')+'</tr>';
+ // body — rank badges exist for the official tracks only
+ const notes=[];
+ $('#tbody').innerHTML=view.map(r=>{
+   const cells=tr.columns.map(c=>{
+     if(c.key==='method_name'){
+       const rank=officialRank[r.entry_id];
+       let sup='';
+       if(r.note){notes.push(r);sup=`<sup>${notes.length}</sup>`}
+       return `<td><div class="identity"><strong>${rank?`<span class="rank rank-${rank<=3?rank:''}">${rank}</span>`:''}${esc(r.method_name)}${sup}</strong></div></td>`;
+     }
+     const v=fmt(r[c.key],c.fmt);
+     if(v===null)return `<td><span class="na">${t().none}</span></td>`;
+     let bar='';
+     if(c.key==='coverage'||c.key==='pass_rate')bar=`<div class="bar success"><span style="width:${r[c.key]*100}%"></span></div>`;
+     if(c.key==='hand_score'||c.key==='S'||c.key==='q')bar=`<div class="bar score"><span style="width:${r[c.key]*100}%"></span></div>`;
+     return `<td class="metric-cell"><div class="metric-value-row"><strong>${v}</strong></div>${bar}</td>`;
+   }).join('');
+   return `<tr>${cells}</tr>`;
+ }).join('');
+ $('#footnotes').innerHTML=notes.map((r,i)=>`<div><span>${i+1}</span><span>${esc(noteOf(r))}</span></div>`).join('');
+ $('#empty').hidden=view.length>0;
+ $('#empty').textContent=tr.rows.length===0?t().emptyTrack:t().noRows;
+}
+function bind(){
+ $$('[data-track]').forEach(b=>b.onclick=()=>{state.track=b.dataset.track;state.group='all';$('#group').value='all';state.sortKey=null;state.sortDir=null;render()});
+ $('#group').onchange=e=>{state.group=e.target.value;render()};
+ $('#search').oninput=e=>{state.search=e.target.value;render()};
+ $('#thead').addEventListener('click',e=>{
+   const th=e.target.closest('th.sortable');if(!th)return;
+   const key=th.dataset.key;
+   if(state.sortKey===key)state.sortDir=state.sortDir==='asc'?'desc':'asc';
+   else{state.sortKey=key;state.sortDir=DIRECTIONS[state.track][key]||'desc'}
+   render();
+ });
+ document.addEventListener('egohoir:lang',e=>{LANG=e.detail.lang;render()});
+ document.addEventListener('egohoir:data',()=>{readData();render()});   // a new payload arrived from data/leaderboard.json
+}
+bind();
+window.EgoHOIR.chrome.mount({active:'leaderboard'});
+LANG=window.EgoHOIR.i18n.current;
+window.EgoHOIR.i18n.init();
+render();
+</script>
+<script src="assets/leaderboard-loader.js"></script>
+</body>
+</html>

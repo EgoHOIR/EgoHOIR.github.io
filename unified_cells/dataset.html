@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dataset viewer</title>
+<style>
+:root{--bg:#0e141d;--line:#26324a;--panel:#151d28;--ink:#e8eefb;--muted:#93a1ba}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,"PingFang SC",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{height:54px;display:flex;align-items:center;gap:12px;padding:0 16px;background:#111823;border-bottom:1px solid var(--line);flex:0 0 auto}a.home{color:#9ee5ff;text-decoration:none;font-weight:850}.home+.home{margin-left:12px}label{font-size:11px;color:var(--muted);font-weight:750}select{height:30px;min-width:170px;border:1px solid var(--line);background:#1b2734;color:#fff;border-radius:7px;padding:0 8px;font-size:12px}.meta{margin-left:auto;color:var(--muted);font-size:11px}.chip{font-size:10px;font-weight:850;padding:3px 7px;border-radius:99px;background:#0e3b30;color:#8ef3c5}
+main{flex:1 1 auto;min-height:0;display:grid;place-items:center;background:#080d13;padding:12px;overflow:hidden}
+.stage{position:relative;width:1600px;height:1000px;transform-origin:center center;box-shadow:0 18px 50px #0008;border-radius:8px;overflow:hidden;background:#0e141d}
+iframe{position:absolute;inset:0;width:1600px;height:1000px;border:0}
+
+.lang-switch{display:inline-flex;gap:4px;margin-left:12px}.lang-btn{height:26px;padding:0 10px;border-radius:99px;border:1px solid #8aa6c8;background:transparent;color:inherit;font-size:11px;font-weight:850;cursor:pointer}.lang-btn.active{background:#14559f;color:#fff;border-color:#14559f}
+</style><script>(function(){
+ const KEY='unified_lang';
+ const dict={
+  en:{},
+  zh:{}
+ };
+ const params=new URLSearchParams(location.search);const state={lang:params.get('lang')==='zh'||params.get('lang')==='en'?params.get('lang'):(localStorage.getItem(KEY)||'en')};localStorage.setItem(KEY,state.lang);
+ function t(key){return (dict[state.lang]&&dict[state.lang][key])||document.querySelector(`[data-i18n="${key}"]`)?.dataset.i18nEn||''}
+ function apply(){
+  document.documentElement.lang=state.lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    if(!el.dataset.i18nEn)el.dataset.i18nEn=el.innerHTML;
+    el.innerHTML=state.lang==='zh'?(el.dataset.i18nZh??el.dataset.i18nEn):el.dataset.i18nEn;
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach(el=>{
+    if(!el.dataset.i18nTitleEn)el.dataset.i18nTitleEn=el.title||'';
+    el.title=el.dataset.i18nTitleZh||el.dataset.i18nTitleEn;
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+    if(!el.dataset.i18nPlaceholderEn)el.dataset.i18nPlaceholderEn=el.placeholder||'';
+    el.placeholder=el.dataset.i18nPlaceholderZh||el.dataset.i18nPlaceholderEn;
+  });
+  document.querySelectorAll('.lang-btn').forEach(x=>x.classList.toggle('active',x.dataset.lang===state.lang));
+ }
+ function set(lang){state.lang=lang;localStorage.setItem(KEY,lang);const u=new URL(location);u.searchParams.set('lang',lang);history.replaceState({},'',u);apply()}
+ function init(){const nav=document.querySelector('header');if(nav){const wrap=document.createElement('div');wrap.className='lang-switch';wrap.innerHTML='<button class="lang-btn" data-lang="en">EN</button><button class="lang-btn" data-lang="zh">中文</button>';nav.appendChild(wrap);wrap.querySelectorAll('.lang-btn').forEach(b=>b.onclick=()=>set(b.dataset.lang))}apply()}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+ window.UNIFIED_I18N={set,get lang(){return state.lang}};
+})();
+</script></head><body>
+<header><a class="home" href="index.html" data-i18n="dsIndex" data-i18n-zh="← 索引">← Index</a><a class="home" href="../leaderboard.html" data-i18n="dsLeaderboard" data-i18n-zh="排行榜">Leaderboard</a><label data-i18n="dsDataset" data-i18n-zh="数据集">Dataset</label><select id="datasetSelect"></select><label data-i18n="dsSequence" data-i18n-zh="序列">Sequence</label><select id="sequenceSelect"></select><label data-i18n="dsMethod" data-i18n-zh="方法">Method</label><select id="methodSelect"></select><span class="chip" id="status"></span><span class="meta" id="meta"></span></header>
+<main><div class="stage" id="stage"><iframe id="viewer" title="Unified cell viewer"></iframe></div></main>
+<script src="registry.js"></script>
+<script>
+const R=window.UNIFIED_REGISTRY,$=id=>document.getElementById(id),q=new URLSearchParams(location.search);
+function ids(sel){return [...sel.options].map(x=>x.value)}
+function setSelect(sel,value){if(ids(sel).includes(value))sel.value=value}
+function syncUrl(key,value){const u=new URL(location);u.searchParams.set(key,value);history.replaceState({},'',u)}
+function populateDatasets(){const cur=q.get('dataset')||R.datasets[0]?.id;$('datasetSelect').append(...R.datasets.map(d=>new Option(d.label,d.id)));setSelect($('datasetSelect'),cur)}
+function dataset(){return R.datasets.find(d=>d.id===$('datasetSelect').value)}
+function populateSequences(){const d=dataset();if(!d)return;const cur=q.get('sequence')||d.defaultSequence;$('sequenceSelect').innerHTML='';$('sequenceSelect').append(...d.sequenceIds.map(id=>new Option(id,id)));setSelect($('sequenceSelect'),cur)}
+function currentSequence(){return dataset()?.sequences[$('sequenceSelect').value]}
+function populateMethods(){const s=currentSequence();if(!s)return;const cur=q.get('method')||dataset().defaultMethod;$('methodSelect').innerHTML='';$('methodSelect').append(...Object.values(s.methods).map(m=>new Option(m.label,m.id)));setSelect($('methodSelect'),cur)}
+function method(){return currentSequence()?.methods[$('methodSelect').value]}
+function refreshFrame(){const m=method();if(!m)return;$('viewer').src=m.page;const tier=m.registrationTier||m.registrationStatus;$('status').textContent=tier;$('status').style.background=tier.includes('REJECTED')?'#4a2020':tier.includes('DIAGNOSTIC')?'#4a3313':'#0e3b30';$('status').style.color=tier.includes('REJECTED')?'#ffb4b8':tier.includes('DIAGNOSTIC')?'#ffd89b':'#8ef3c5';$('meta').textContent=`${m.objectLabel?m.objectLabel+' · ':''}${m.frames}f · ${m.fps}fps · ${m.pairs} A1 · ICP ${(m.residualAfterM*1000).toFixed(2)}mm · ${m.cellStatus||''}${m.cellReason?' · '+m.cellReason:''} · hand ${m.handMesh?'mesh':'joints N/A'}`;syncUrl('dataset',$('datasetSelect').value);syncUrl('sequence',$('sequenceSelect').value);syncUrl('method',$('methodSelect').value)}
+function fit(){const scale=Math.min((innerWidth-24)/1600,(innerHeight-54-24)/1000);$('stage').style.transform=`scale(${scale})`}
+function init(){populateDatasets();populateSequences();populateMethods();refreshFrame();fit();$('datasetSelect').onchange=()=>{syncUrl('dataset',$('datasetSelect').value);populateSequences();populateMethods();refreshFrame()};$('sequenceSelect').onchange=()=>{populateMethods();refreshFrame()};$('methodSelect').onchange=refreshFrame;addEventListener('resize',fit)}
+init();
+</script></body></html>

@@ -1,0 +1,1508 @@
+{
+ "schema": "egohoir.presentation.leaderboard.v3",
+ "generated_by": "scripts/build_leaderboard.py",
+ "source": "data/leaderboard/*.json (paper-reported) and data/organizer/rows/*.json (organizer re-evaluation)",
+ "population": 522,
+ "registry": [
+  {
+   "benchmark_id": "egohoir-v1-native-hoi",
+   "display_name": "Native Hand–Object Recovery",
+   "tier": "official",
+   "population": 522,
+   "dataset_version": "egohoir-v1",
+   "inputs": "RGB video + official object name",
+   "headline_metric": "S",
+   "submission_status": "manual evaluation requests (no online API)",
+   "description": "Official end-to-end hand–object recovery benchmark on the fixed 522-clip corpus.",
+   "protocol_version": null,
+   "release_status": "open",
+   "submission_enabled": true,
+   "submission_mode": "manual",
+   "submission_url": "https://docs.google.com/forms/d/e/1FAIpQLSeUbbw3ZUBiHxwHdXaFiCBV2E1_sadKvu1mtPHKzLoEZgmikg/viewform"
+  },
+  {
+   "benchmark_id": "egohoir-v1-native-hand",
+   "display_name": "Native Hand-only Recovery",
+   "tier": "official",
+   "population": 522,
+   "dataset_version": "egohoir-v1",
+   "inputs": "RGB video",
+   "headline_metric": "hand_score",
+   "submission_status": "manual evaluation requests (no online API)",
+   "description": "Official hand-only recovery benchmark; coverage counts valid hand-frame predictions.",
+   "protocol_version": null,
+   "release_status": "open",
+   "submission_enabled": true,
+   "submission_mode": "manual",
+   "submission_url": "https://docs.google.com/forms/d/e/1FAIpQLSeUbbw3ZUBiHxwHdXaFiCBV2E1_sadKvu1mtPHKzLoEZgmikg/viewform"
+  },
+  {
+   "benchmark_id": "egohoir-v1-diagnostic-og",
+   "display_name": "Object-Grounded Evaluation",
+   "tier": "diagnostic",
+   "population": 522,
+   "dataset_version": "egohoir-v1",
+   "inputs": "RGB video + benchmark-provided object masks",
+   "headline_metric": "S",
+   "submission_status": "not open (diagnostic condition, no submission entry)",
+   "description": "Diagnostic condition from the paper: isolates downstream quality from object grounding.",
+   "protocol_version": null,
+   "release_status": "paper-reported only",
+   "submission_enabled": false,
+   "submission_mode": null
+  },
+  {
+   "benchmark_id": "egohoir-v1-exploratory-agentic",
+   "display_name": "Agentic Recovery Probe",
+   "tier": "exploratory",
+   "population": 80,
+   "dataset_version": "egohoir-v1",
+   "inputs": "RGB video + official object name; agentic policies with robot execution",
+   "headline_metric": "S",
+   "submission_status": "not open (exploratory, 20 clips per source)",
+   "description": "Exploratory 80-clip agentic probe; not a formal third track.",
+   "protocol_version": null,
+   "release_status": "paper-reported only",
+   "submission_enabled": false,
+   "submission_mode": null
+  }
+ ],
+ "methods": [
+  {
+   "method_id": "dai",
+   "method_name": "DAI",
+   "full_name": "Do as I Do (DAI)",
+   "group": "pipeline",
+   "visualization_ids": [
+    "dai"
+   ],
+   "viewer_note": "12 HOT3D sequences materialized under unified_cells/",
+   "code_url": null,
+   "paper_url": null,
+   "runtime_clips_per_hour": 0.58
+  },
+  {
+   "method_id": "chord",
+   "method_name": "CHORD",
+   "full_name": "CHORD",
+   "group": "pipeline",
+   "visualization_ids": [
+    "v2d-shared"
+   ],
+   "viewer_note": "1 HOT3D sequence materialized under unified_cells/<sequence>/v2d-shared/",
+   "code_url": null,
+   "paper_url": null,
+   "runtime_clips_per_hour": 4.7
+  },
+  {
+   "method_id": "dyn-hamr",
+   "method_name": "Dyn-HaMR",
+   "group": "hand-estimator",
+   "visualization_ids": [],
+   "code_url": null,
+   "paper_url": null,
+   "runtime_clips_per_hour": 8.0
+  },
+  {
+   "method_id": "ace-ego-hand",
+   "method_name": "ACE-Ego-Hand",
+   "group": "hand-estimator",
+   "visualization_ids": [],
+   "code_url": null,
+   "paper_url": null,
+   "runtime_clips_per_hour": 91
+  },
+  {
+   "method_id": "mint",
+   "method_name": "MINT",
+   "group": "hand-estimator",
+   "visualization_ids": [],
+   "code_url": null,
+   "paper_url": null,
+   "runtime_clips_per_hour": 188
+  },
+  {
+   "method_id": "wilor",
+   "method_name": "WiLoR",
+   "group": "hand-estimator",
+   "visualization_ids": [],
+   "code_url": null,
+   "paper_url": null,
+   "runtime_clips_per_hour": 102
+  },
+  {
+   "method_id": "egoforce",
+   "method_name": "EgoForce",
+   "group": "hand-estimator",
+   "visualization_ids": [],
+   "code_url": null,
+   "paper_url": null,
+   "runtime_clips_per_hour": 143
+  },
+  {
+   "method_id": "agile",
+   "method_name": "AGILE",
+   "group": "agentic",
+   "visualization_ids": [],
+   "code_url": null,
+   "paper_url": null,
+   "runtime_clips_per_hour": 0.36
+  },
+  {
+   "method_id": "robo-skills",
+   "method_name": "RoboSkills",
+   "group": "agentic",
+   "visualization_ids": [],
+   "code_url": null,
+   "paper_url": null,
+   "runtime_clips_per_hour": 2.4
+  }
+ ],
+ "tracks": {
+  "native_hand": {
+   "benchmark_id": "egohoir-v1-native-hand",
+   "tier": "official",
+   "population": 522,
+   "columns": [
+    {
+     "key": "method_name",
+     "label": "Method"
+    },
+    {
+     "key": "coverage",
+     "label": "Coverage ↑",
+     "fmt": "pct"
+    },
+    {
+     "key": "global_mpjpe_mm",
+     "label": "Global MPJPE ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "wrist_mpjpe_mm",
+     "label": "Wrist MPJPE ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "hand_score",
+     "label": "Hand Score ↑",
+     "fmt": "score2"
+    },
+    {
+     "key": "runtime_clips_per_hour",
+     "label": "Clips/hour ↑",
+     "fmt": "rate"
+    }
+   ],
+   "views": {
+    "organizer": {
+     "key": "organizer",
+     "verification": "organizer_scored",
+     "lede": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [
+      {
+       "method_id": "dai",
+       "method_name": "DAI e2e",
+       "entry_id": "dai-e2e-native-hand-organizer",
+       "verification": "organizer_scored",
+       "evaluator_version": "v1",
+       "evaluation_date": "2026-12-11",
+       "runtime_clips_per_hour": 0.58,
+       "note": null,
+       "visualization_ids": [
+        "dai"
+       ],
+       "population": 522,
+       "coverage": 0.964912557985159,
+       "coverage_unit": "hand-frame",
+       "clips_with_prediction": 508,
+       "global_mpjpe_mm": 151.4337,
+       "wrist_mpjpe_mm": 28.065,
+       "hand_score": 0.5915076460171934,
+       "leader_key": "hand_score",
+       "a": 0.964912557985159,
+       "rank": 1
+      },
+      {
+       "method_id": "dyn-hamr",
+       "method_name": "Dyn-HaMR",
+       "entry_id": "dyn-hamr-native-hand-organizer",
+       "verification": "organizer_scored",
+       "evaluator_version": "v1",
+       "evaluation_date": "2026-12-11",
+       "runtime_clips_per_hour": 8.0,
+       "note": null,
+       "visualization_ids": [],
+       "population": 522,
+       "coverage": 0.8943662528350496,
+       "coverage_unit": "hand-frame",
+       "clips_with_prediction": 504,
+       "global_mpjpe_mm": 376.675,
+       "wrist_mpjpe_mm": 26.7874,
+       "hand_score": 0.48694333744367435,
+       "leader_key": "hand_score",
+       "a": 0.8943662528350496,
+       "rank": 2
+      },
+      {
+       "method_id": "wilor",
+       "method_name": "WiLoR",
+       "entry_id": "wilor-native-hand-organizer",
+       "verification": "organizer_scored",
+       "evaluator_version": "v1",
+       "evaluation_date": "2026-12-11",
+       "runtime_clips_per_hour": 102,
+       "note": {
+        "en": "The method delivers the hand's lateral position and a relative depth but no camera; the depth is converted with a focal length estimated from the video alone, not from the dataset.",
+        "zh": "该方法交付手的横向位置和相对深度，但不交付相机；深度按只从视频估计的焦距换算，不使用数据集的相机参数。"
+       },
+       "visualization_ids": [],
+       "population": 522,
+       "coverage": 0.8998111284089741,
+       "coverage_unit": "hand-frame",
+       "clips_with_prediction": 522,
+       "global_mpjpe_mm": 167.9474,
+       "wrist_mpjpe_mm": 39.0319,
+       "hand_score": 0.4749226393652255,
+       "leader_key": "hand_score",
+       "a": 0.8998111284089741,
+       "rank": 3
+      },
+      {
+       "method_id": "mint",
+       "method_name": "MINT",
+       "entry_id": "mint-native-hand-organizer",
+       "verification": "organizer_scored",
+       "evaluator_version": "v1",
+       "evaluation_date": "2026-12-11",
+       "runtime_clips_per_hour": 188,
+       "note": null,
+       "visualization_ids": [],
+       "population": 522,
+       "coverage": 0.9704443619064177,
+       "coverage_unit": "hand-frame",
+       "clips_with_prediction": 522,
+       "global_mpjpe_mm": 215.0071,
+       "wrist_mpjpe_mm": 55.8441,
+       "hand_score": 0.3892664943450608,
+       "leader_key": "hand_score",
+       "a": 0.9704443619064177,
+       "rank": 4
+      },
+      {
+       "method_id": "ace-ego-hand",
+       "method_name": "ACE-Ego-Hand",
+       "entry_id": "ace-ego-hand-native-hand-organizer",
+       "verification": "organizer_scored",
+       "evaluator_version": "v1",
+       "evaluation_date": "2026-12-11",
+       "runtime_clips_per_hour": 91,
+       "note": null,
+       "visualization_ids": [],
+       "population": 522,
+       "coverage": 0.5977588291541872,
+       "coverage_unit": "hand-frame",
+       "clips_with_prediction": 522,
+       "global_mpjpe_mm": 116.9193,
+       "wrist_mpjpe_mm": 40.6057,
+       "hand_score": 0.36815524272883887,
+       "leader_key": "hand_score",
+       "a": 0.5977588291541872,
+       "rank": 5
+      },
+      {
+       "method_id": "egoforce",
+       "method_name": "EgoForce",
+       "entry_id": "egoforce-native-hand-organizer",
+       "verification": "organizer_scored",
+       "evaluator_version": "v1",
+       "evaluation_date": "2026-12-11",
+       "runtime_clips_per_hour": 143,
+       "note": null,
+       "visualization_ids": [],
+       "population": 522,
+       "coverage": 0.8615942658901068,
+       "coverage_unit": "hand-frame",
+       "clips_with_prediction": 522,
+       "global_mpjpe_mm": 214.5823,
+       "wrist_mpjpe_mm": 70.797,
+       "hand_score": 0.30666950489306494,
+       "leader_key": "hand_score",
+       "a": 0.8615942658901068,
+       "rank": 6
+      },
+      {
+       "method_id": "chord",
+       "method_name": "CHORD e2e",
+       "entry_id": "chord-e2e-native-hand-organizer",
+       "verification": "organizer_scored",
+       "evaluator_version": "v1",
+       "evaluation_date": "2026-12-11",
+       "runtime_clips_per_hour": 4.7,
+       "note": null,
+       "visualization_ids": [
+        "v2d-shared"
+       ],
+       "population": 522,
+       "coverage": 0.8693783042650208,
+       "coverage_unit": "hand-frame",
+       "clips_with_prediction": 472,
+       "global_mpjpe_mm": 466.4087,
+       "wrist_mpjpe_mm": 73.5443,
+       "hand_score": 0.2515982287307144,
+       "leader_key": "hand_score",
+       "a": 0.8693783042650208,
+       "rank": 7
+      }
+     ],
+     "updated": "2026-12-11"
+    },
+    "paper": {
+     "key": "paper",
+     "verification": "paper_reported",
+     "lede": {
+      "en": "Paper-reported results on the fixed 522-clip population.",
+      "zh": "论文报告的结果，固定 522 片段总体。"
+     },
+     "rows": [
+      {
+       "method_id": "dai",
+       "method_name": "DAI e2e",
+       "entry_id": "dai-e2e-native-hand-v1",
+       "verification": "paper_reported",
+       "evaluator_version": null,
+       "evaluation_date": null,
+       "runtime_clips_per_hour": 0.58,
+       "note": null,
+       "visualization_ids": [
+        "dai"
+       ],
+       "population": 522,
+       "coverage": 0.964912557985159,
+       "coverage_unit": "hand-frame",
+       "clips_with_prediction": null,
+       "global_mpjpe_mm": 151.4337,
+       "wrist_mpjpe_mm": 28.065,
+       "hand_score": 0.5915076460171934,
+       "leader_key": "hand_score",
+       "a": null,
+       "rank": 1
+      },
+      {
+       "method_id": "dyn-hamr",
+       "method_name": "Dyn-HaMR",
+       "entry_id": "dyn-hamr-native-hand-v1",
+       "verification": "paper_reported",
+       "evaluator_version": null,
+       "evaluation_date": null,
+       "runtime_clips_per_hour": 8.0,
+       "note": null,
+       "visualization_ids": [],
+       "population": 522,
+       "coverage": 0.8943662528350496,
+       "coverage_unit": "hand-frame",
+       "clips_with_prediction": 494,
+       "global_mpjpe_mm": 376.675,
+       "wrist_mpjpe_mm": 26.7874,
+       "hand_score": 0.48694333744367435,
+       "leader_key": "hand_score",
+       "a": null,
+       "rank": 2
+      },
+      {
+       "method_id": "wilor",
+       "method_name": "WiLoR",
+       "entry_id": "wilor-native-hand-v1",
+       "verification": "paper_reported",
+       "evaluator_version": null,
+       "evaluation_date": null,
+       "runtime_clips_per_hour": 102,
+       "note": null,
+       "visualization_ids": [],
+       "population": 522,
+       "coverage": 0.8998111284089741,
+       "coverage_unit": "hand-frame",
+       "clips_with_prediction": 522,
+       "global_mpjpe_mm": 167.9474,
+       "wrist_mpjpe_mm": 39.0319,
+       "hand_score": 0.4749226393652255,
+       "leader_key": "hand_score",
+       "a": null,
+       "rank": 3
+      },
+      {
+       "method_id": "mint",
+       "method_name": "MINT",
+       "entry_id": "mint-native-hand-v1",
+       "verification": "paper_reported",
+       "evaluator_version": null,
+       "evaluation_date": null,
+       "runtime_clips_per_hour": 188,
+       "note": null,
+       "visualization_ids": [],
+       "population": 522,
+       "coverage": 0.9704443619064177,
+       "coverage_unit": "hand-frame",
+       "clips_with_prediction": 522,
+       "global_mpjpe_mm": 215.0071,
+       "wrist_mpjpe_mm": 55.8441,
+       "hand_score": 0.3892664943450608,
+       "leader_key": "hand_score",
+       "a": null,
+       "rank": 4
+      },
+      {
+       "method_id": "ace-ego-hand",
+       "method_name": "ACE-Ego-Hand",
+       "entry_id": "ace-ego-hand-native-hand-v1",
+       "verification": "paper_reported",
+       "evaluator_version": null,
+       "evaluation_date": null,
+       "runtime_clips_per_hour": 91,
+       "note": null,
+       "visualization_ids": [],
+       "population": 522,
+       "coverage": 0.5977588291541872,
+       "coverage_unit": "hand-frame",
+       "clips_with_prediction": 520,
+       "global_mpjpe_mm": 116.9193,
+       "wrist_mpjpe_mm": 40.6057,
+       "hand_score": 0.36815524272883887,
+       "leader_key": "hand_score",
+       "a": null,
+       "rank": 5
+      },
+      {
+       "method_id": "egoforce",
+       "method_name": "EgoForce",
+       "entry_id": "egoforce-native-hand-v1",
+       "verification": "paper_reported",
+       "evaluator_version": null,
+       "evaluation_date": null,
+       "runtime_clips_per_hour": 143,
+       "note": null,
+       "visualization_ids": [],
+       "population": 522,
+       "coverage": 0.8615942658901068,
+       "coverage_unit": "hand-frame",
+       "clips_with_prediction": 516,
+       "global_mpjpe_mm": 214.5823,
+       "wrist_mpjpe_mm": 70.797,
+       "hand_score": 0.30666950489306494,
+       "leader_key": "hand_score",
+       "a": null,
+       "rank": 6
+      },
+      {
+       "method_id": "chord",
+       "method_name": "CHORD e2e",
+       "entry_id": "chord-e2e-native-hand-v1",
+       "verification": "paper_reported",
+       "evaluator_version": null,
+       "evaluation_date": null,
+       "runtime_clips_per_hour": 4.7,
+       "note": null,
+       "visualization_ids": [
+        "v2d-shared"
+       ],
+       "population": 522,
+       "coverage": 0.8693783042650208,
+       "coverage_unit": "hand-frame",
+       "clips_with_prediction": null,
+       "global_mpjpe_mm": 466.4087,
+       "wrist_mpjpe_mm": 73.5443,
+       "hand_score": 0.2515982287307144,
+       "leader_key": "hand_score",
+       "a": null,
+       "rank": 7
+      }
+     ],
+     "updated": "2026-12-13"
+    }
+   },
+   "default_view": "organizer",
+   "rows": [
+    {
+     "method_id": "dai",
+     "method_name": "DAI e2e",
+     "entry_id": "dai-e2e-native-hand-organizer",
+     "verification": "organizer_scored",
+     "evaluator_version": "v1",
+     "evaluation_date": "2026-12-11",
+     "runtime_clips_per_hour": 0.58,
+     "note": null,
+     "visualization_ids": [
+      "dai"
+     ],
+     "population": 522,
+     "coverage": 0.964912557985159,
+     "coverage_unit": "hand-frame",
+     "clips_with_prediction": 508,
+     "global_mpjpe_mm": 151.4337,
+     "wrist_mpjpe_mm": 28.065,
+     "hand_score": 0.5915076460171934,
+     "leader_key": "hand_score",
+     "a": 0.964912557985159,
+     "rank": 1
+    },
+    {
+     "method_id": "dyn-hamr",
+     "method_name": "Dyn-HaMR",
+     "entry_id": "dyn-hamr-native-hand-organizer",
+     "verification": "organizer_scored",
+     "evaluator_version": "v1",
+     "evaluation_date": "2026-12-11",
+     "runtime_clips_per_hour": 8.0,
+     "note": null,
+     "visualization_ids": [],
+     "population": 522,
+     "coverage": 0.8943662528350496,
+     "coverage_unit": "hand-frame",
+     "clips_with_prediction": 504,
+     "global_mpjpe_mm": 376.675,
+     "wrist_mpjpe_mm": 26.7874,
+     "hand_score": 0.48694333744367435,
+     "leader_key": "hand_score",
+     "a": 0.8943662528350496,
+     "rank": 2
+    },
+    {
+     "method_id": "wilor",
+     "method_name": "WiLoR",
+     "entry_id": "wilor-native-hand-organizer",
+     "verification": "organizer_scored",
+     "evaluator_version": "v1",
+     "evaluation_date": "2026-12-11",
+     "runtime_clips_per_hour": 102,
+     "note": {
+      "en": "The method delivers the hand's lateral position and a relative depth but no camera; the depth is converted with a focal length estimated from the video alone, not from the dataset.",
+      "zh": "该方法交付手的横向位置和相对深度，但不交付相机；深度按只从视频估计的焦距换算，不使用数据集的相机参数。"
+     },
+     "visualization_ids": [],
+     "population": 522,
+     "coverage": 0.8998111284089741,
+     "coverage_unit": "hand-frame",
+     "clips_with_prediction": 522,
+     "global_mpjpe_mm": 167.9474,
+     "wrist_mpjpe_mm": 39.0319,
+     "hand_score": 0.4749226393652255,
+     "leader_key": "hand_score",
+     "a": 0.8998111284089741,
+     "rank": 3
+    },
+    {
+     "method_id": "mint",
+     "method_name": "MINT",
+     "entry_id": "mint-native-hand-organizer",
+     "verification": "organizer_scored",
+     "evaluator_version": "v1",
+     "evaluation_date": "2026-12-11",
+     "runtime_clips_per_hour": 188,
+     "note": null,
+     "visualization_ids": [],
+     "population": 522,
+     "coverage": 0.9704443619064177,
+     "coverage_unit": "hand-frame",
+     "clips_with_prediction": 522,
+     "global_mpjpe_mm": 215.0071,
+     "wrist_mpjpe_mm": 55.8441,
+     "hand_score": 0.3892664943450608,
+     "leader_key": "hand_score",
+     "a": 0.9704443619064177,
+     "rank": 4
+    },
+    {
+     "method_id": "ace-ego-hand",
+     "method_name": "ACE-Ego-Hand",
+     "entry_id": "ace-ego-hand-native-hand-organizer",
+     "verification": "organizer_scored",
+     "evaluator_version": "v1",
+     "evaluation_date": "2026-12-11",
+     "runtime_clips_per_hour": 91,
+     "note": null,
+     "visualization_ids": [],
+     "population": 522,
+     "coverage": 0.5977588291541872,
+     "coverage_unit": "hand-frame",
+     "clips_with_prediction": 522,
+     "global_mpjpe_mm": 116.9193,
+     "wrist_mpjpe_mm": 40.6057,
+     "hand_score": 0.36815524272883887,
+     "leader_key": "hand_score",
+     "a": 0.5977588291541872,
+     "rank": 5
+    },
+    {
+     "method_id": "egoforce",
+     "method_name": "EgoForce",
+     "entry_id": "egoforce-native-hand-organizer",
+     "verification": "organizer_scored",
+     "evaluator_version": "v1",
+     "evaluation_date": "2026-12-11",
+     "runtime_clips_per_hour": 143,
+     "note": null,
+     "visualization_ids": [],
+     "population": 522,
+     "coverage": 0.8615942658901068,
+     "coverage_unit": "hand-frame",
+     "clips_with_prediction": 522,
+     "global_mpjpe_mm": 214.5823,
+     "wrist_mpjpe_mm": 70.797,
+     "hand_score": 0.30666950489306494,
+     "leader_key": "hand_score",
+     "a": 0.8615942658901068,
+     "rank": 6
+    },
+    {
+     "method_id": "chord",
+     "method_name": "CHORD e2e",
+     "entry_id": "chord-e2e-native-hand-organizer",
+     "verification": "organizer_scored",
+     "evaluator_version": "v1",
+     "evaluation_date": "2026-12-11",
+     "runtime_clips_per_hour": 4.7,
+     "note": null,
+     "visualization_ids": [
+      "v2d-shared"
+     ],
+     "population": 522,
+     "coverage": 0.8693783042650208,
+     "coverage_unit": "hand-frame",
+     "clips_with_prediction": 472,
+     "global_mpjpe_mm": 466.4087,
+     "wrist_mpjpe_mm": 73.5443,
+     "hand_score": 0.2515982287307144,
+     "leader_key": "hand_score",
+     "a": 0.8693783042650208,
+     "rank": 7
+    }
+   ],
+   "notes": "Official hand-only recovery. Coverage is the percentage of hand-frame annotations with valid predictions across all clips (frame-level, paper Table 1); it must never be read as a clip pass rate. The MPJPE columns are means over all valid hand frames. Score combines accuracy and coverage over annotated hand-frame instances, assigning zero to missing predictions. This row set carries no clip-level failure accounting (recorded as null; the paper's Table S8 lists execution outcomes). clips_with_prediction values come from the paper Fig. 3 legend (clips with at least one valid prediction); pipelines are not listed in Fig. 3 and remain null. No entry may be added without a real experiment record.",
+   "notes_cn": "正式纯手部恢复。覆盖率为全部片段上有有效预测的标注手帧比例（帧级口径，论文表 1）；绝不能解读为片段通过率。两列 MPJPE 是全部有效手帧上的平均。分数在标注手帧实例上同时计入精度与覆盖，缺失的预测记零分。本组行不带片段级失败核算（记为 null；论文表 S8 列出执行结果）。clips_with_prediction 取自论文图 3 图例（至少含一帧有效预测的片段）；两条完整流水线未列入图 3，保持 null。没有真实实验记录的条目不得加入。"
+  },
+  "native_hoi": {
+   "benchmark_id": "egohoir-v1-native-hoi",
+   "tier": "official",
+   "population": 522,
+   "columns": [
+    {
+     "key": "method_name",
+     "label": "Method"
+    },
+    {
+     "key": "pass_rate",
+     "label": "Pass ↑",
+     "fmt": "pct"
+    },
+    {
+     "key": "D_N",
+     "label": "D_N ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "D_V",
+     "label": "D_V ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "D_L",
+     "label": "D_L ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "D_HO,V",
+     "label": "D_HO,V ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "D_HO,L",
+     "label": "D_HO,L ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "q",
+     "label": "q ↑",
+     "fmt": "score3"
+    },
+    {
+     "key": "S",
+     "label": "S ↑",
+     "fmt": "score3"
+    },
+    {
+     "key": "runtime_clips_per_hour",
+     "label": "Clips/hour ↑",
+     "fmt": "rate"
+    }
+   ],
+   "views": {
+    "organizer": {
+     "key": "organizer",
+     "verification": "organizer_scored",
+     "lede": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [
+      {
+       "method_id": "chord",
+       "method_name": "CHORD e2e",
+       "entry_id": "chord-e2e-native-hoi-organizer",
+       "verification": "organizer_scored",
+       "evaluator_version": "v1",
+       "evaluation_date": "2026-12-13",
+       "runtime_clips_per_hour": 4.7,
+       "note": null,
+       "visualization_ids": [
+        "v2d-shared"
+       ],
+       "population": 522,
+       "pass_rate": 0.52682,
+       "D_N": 256.5567,
+       "D_V": 104.5824,
+       "D_L": 33.2513,
+       "D_HO,V": 249.8975,
+       "D_HO,L": 156.7651,
+       "q": 0.5119934333344589,
+       "S": 0.26972834131604634,
+       "leader_key": "S",
+       "gate_passed": 275,
+       "gate_failed": 137,
+       "a": 0.5268199233716475,
+       "rank": 1
+      },
+      {
+       "method_id": "dai",
+       "method_name": "DAI e2e",
+       "entry_id": "dai-e2e-native-hoi-organizer",
+       "verification": "organizer_scored",
+       "evaluator_version": "v1",
+       "evaluation_date": "2026-12-13",
+       "runtime_clips_per_hour": 0.58,
+       "note": null,
+       "visualization_ids": [
+        "dai"
+       ],
+       "population": 522,
+       "pass_rate": 0.243295,
+       "D_N": 183.4892,
+       "D_V": 91.4901,
+       "D_L": 14.9409,
+       "D_HO,V": 158.4813,
+       "D_HO,L": 97.0234,
+       "q": 0.6452444687033496,
+       "S": 0.1569847653741866,
+       "leader_key": "S",
+       "gate_passed": 127,
+       "gate_failed": 62,
+       "a": 0.24329501915708812,
+       "rank": 2
+      }
+     ],
+     "updated": "2026-12-13"
+    },
+    "paper": {
+     "key": "paper",
+     "verification": "paper_reported",
+     "lede": {
+      "en": "Paper-reported results on the fixed 522-clip population.",
+      "zh": "论文报告的结果，固定 522 片段总体。"
+     },
+     "rows": [
+      {
+       "method_id": "chord",
+       "method_name": "CHORD e2e",
+       "entry_id": "chord-e2e-native-hoi-v1",
+       "verification": "paper_reported",
+       "evaluator_version": null,
+       "evaluation_date": null,
+       "runtime_clips_per_hour": 4.7,
+       "note": null,
+       "visualization_ids": [
+        "v2d-shared"
+       ],
+       "population": 522,
+       "pass_rate": 0.52682,
+       "D_N": 256.5535,
+       "D_V": 104.5813,
+       "D_L": 33.2498,
+       "D_HO,V": 249.8985,
+       "D_HO,L": 156.7638,
+       "q": 0.5119986258333763,
+       "S": 0.2697310768279281,
+       "leader_key": "S",
+       "gate_passed": 275,
+       "gate_failed": 137,
+       "a": null,
+       "rank": 1
+      },
+      {
+       "method_id": "dai",
+       "method_name": "DAI e2e",
+       "entry_id": "dai-e2e-native-hoi-v1",
+       "verification": "paper_reported",
+       "evaluator_version": null,
+       "evaluation_date": null,
+       "runtime_clips_per_hour": 0.58,
+       "note": null,
+       "visualization_ids": [
+        "dai"
+       ],
+       "population": 522,
+       "pass_rate": 0.243295,
+       "D_N": 183.4884,
+       "D_V": 91.4875,
+       "D_L": 14.941,
+       "D_HO,V": 158.4791,
+       "D_HO,L": 97.0217,
+       "q": 0.6452464456276784,
+       "S": 0.15698524635002903,
+       "leader_key": "S",
+       "gate_passed": 127,
+       "gate_failed": 62,
+       "a": null,
+       "rank": 2
+      }
+     ],
+     "updated": "2026-12-13"
+    }
+   },
+   "default_view": "organizer",
+   "rows": [
+    {
+     "method_id": "chord",
+     "method_name": "CHORD e2e",
+     "entry_id": "chord-e2e-native-hoi-organizer",
+     "verification": "organizer_scored",
+     "evaluator_version": "v1",
+     "evaluation_date": "2026-12-13",
+     "runtime_clips_per_hour": 4.7,
+     "note": null,
+     "visualization_ids": [
+      "v2d-shared"
+     ],
+     "population": 522,
+     "pass_rate": 0.52682,
+     "D_N": 256.5567,
+     "D_V": 104.5824,
+     "D_L": 33.2513,
+     "D_HO,V": 249.8975,
+     "D_HO,L": 156.7651,
+     "q": 0.5119934333344589,
+     "S": 0.26972834131604634,
+     "leader_key": "S",
+     "gate_passed": 275,
+     "gate_failed": 137,
+     "a": 0.5268199233716475,
+     "rank": 1
+    },
+    {
+     "method_id": "dai",
+     "method_name": "DAI e2e",
+     "entry_id": "dai-e2e-native-hoi-organizer",
+     "verification": "organizer_scored",
+     "evaluator_version": "v1",
+     "evaluation_date": "2026-12-13",
+     "runtime_clips_per_hour": 0.58,
+     "note": null,
+     "visualization_ids": [
+      "dai"
+     ],
+     "population": 522,
+     "pass_rate": 0.243295,
+     "D_N": 183.4892,
+     "D_V": 91.4901,
+     "D_L": 14.9409,
+     "D_HO,V": 158.4813,
+     "D_HO,L": 97.0234,
+     "q": 0.6452444687033496,
+     "S": 0.1569847653741866,
+     "leader_key": "S",
+     "gate_passed": 127,
+     "gate_failed": 62,
+     "a": 0.24329501915708812,
+     "rank": 2
+    }
+   ],
+   "notes": "Official native hand–object recovery. Errors are means over gate passes; S is computed over all 522 clips. Values are the paper's (Tables 2 and 3: pass/D_N/D_V/D_L/D_HO,V/D_HO,L/q/S) at full precision, the figures its printed cells were rounded from. No entry may be added without a real experiment record.",
+   "notes_cn": "正式 native 手-物恢复。误差为过门片段的均值；S 在全部 522 片段上计算。数值取自论文（表 2 与表 3：pass/D_N/D_V/D_L/D_HO,V/D_HO,L/q/S），为论文印出值舍入前的全精度数。没有真实实验记录的条目不得加入。"
+  },
+  "diagnostic_og": {
+   "benchmark_id": "egohoir-v1-diagnostic-og",
+   "tier": "diagnostic",
+   "population": 522,
+   "columns": [
+    {
+     "key": "method_name",
+     "label": "Method"
+    },
+    {
+     "key": "pass_rate",
+     "label": "Pass ↑",
+     "fmt": "pct"
+    },
+    {
+     "key": "D_N",
+     "label": "D_N ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "D_V",
+     "label": "D_V ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "D_L",
+     "label": "D_L ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "D_HO,V",
+     "label": "D_HO,V ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "D_HO,L",
+     "label": "D_HO,L ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "q",
+     "label": "q ↑",
+     "fmt": "score3"
+    },
+    {
+     "key": "S",
+     "label": "S ↑",
+     "fmt": "score3"
+    },
+    {
+     "key": "runtime_clips_per_hour",
+     "label": "Clips/hour ↑",
+     "fmt": "rate"
+    }
+   ],
+   "views": {
+    "paper": {
+     "key": "paper",
+     "verification": "paper_reported",
+     "lede": {
+      "en": "Paper-reported results of the object-grounded diagnostic condition.",
+      "zh": "论文报告的物体接地诊断条件结果。"
+     },
+     "rows": [
+      {
+       "method_id": "dai",
+       "method_name": "DAI og",
+       "entry_id": "dai-og-diagnostic-og-v1",
+       "verification": "paper_reported",
+       "evaluator_version": null,
+       "evaluation_date": null,
+       "runtime_clips_per_hour": 0.58,
+       "note": null,
+       "visualization_ids": [
+        "dai"
+       ],
+       "population": 522,
+       "pass_rate": 0.632184,
+       "D_N": 189.8293,
+       "D_V": 86.6287,
+       "D_L": 17.2745,
+       "D_HO,V": 155.1993,
+       "D_HO,L": 91.6882,
+       "q": 0.6490371269749037,
+       "S": 0.4103108273979276,
+       "leader_key": "S",
+       "gate_passed": 330,
+       "gate_failed": 172,
+       "a": null,
+       "rank": 1
+      },
+      {
+       "method_id": "chord",
+       "method_name": "CHORD og",
+       "entry_id": "chord-og-diagnostic-og-v1",
+       "verification": "paper_reported",
+       "evaluator_version": null,
+       "evaluation_date": null,
+       "runtime_clips_per_hour": 4.7,
+       "note": null,
+       "visualization_ids": [
+        "v2d-shared"
+       ],
+       "population": 522,
+       "pass_rate": 0.6341,
+       "D_N": 269.6138,
+       "D_V": 113.0176,
+       "D_L": 33.1657,
+       "D_HO,V": 256.3285,
+       "D_HO,L": 157.6378,
+       "q": 0.49686589660342073,
+       "S": 0.3150624746661537,
+       "leader_key": "S",
+       "gate_passed": 331,
+       "gate_failed": 173,
+       "a": null,
+       "rank": 2
+      }
+     ],
+     "updated": "2026-12-13"
+    }
+   },
+   "default_view": "paper",
+   "rows": [
+    {
+     "method_id": "dai",
+     "method_name": "DAI og",
+     "entry_id": "dai-og-diagnostic-og-v1",
+     "verification": "paper_reported",
+     "evaluator_version": null,
+     "evaluation_date": null,
+     "runtime_clips_per_hour": 0.58,
+     "note": null,
+     "visualization_ids": [
+      "dai"
+     ],
+     "population": 522,
+     "pass_rate": 0.632184,
+     "D_N": 189.8293,
+     "D_V": 86.6287,
+     "D_L": 17.2745,
+     "D_HO,V": 155.1993,
+     "D_HO,L": 91.6882,
+     "q": 0.6490371269749037,
+     "S": 0.4103108273979276,
+     "leader_key": "S",
+     "gate_passed": 330,
+     "gate_failed": 172,
+     "a": null,
+     "rank": 1
+    },
+    {
+     "method_id": "chord",
+     "method_name": "CHORD og",
+     "entry_id": "chord-og-diagnostic-og-v1",
+     "verification": "paper_reported",
+     "evaluator_version": null,
+     "evaluation_date": null,
+     "runtime_clips_per_hour": 4.7,
+     "note": null,
+     "visualization_ids": [
+      "v2d-shared"
+     ],
+     "population": 522,
+     "pass_rate": 0.6341,
+     "D_N": 269.6138,
+     "D_V": 113.0176,
+     "D_L": 33.1657,
+     "D_HO,V": 256.3285,
+     "D_HO,L": 157.6378,
+     "q": 0.49686589660342073,
+     "S": 0.3150624746661537,
+     "leader_key": "S",
+     "gate_passed": 331,
+     "gate_failed": 173,
+     "a": null,
+     "rank": 2
+    }
+   ],
+   "notes": "Object-grounded diagnostic condition (benchmark-provided object masks). Shown separately from the official native ranking; no submission entry in v1. Values are the paper's (Table 2, diagnostic block, and Table 3) at full precision, the figures its printed cells were rounded from.",
+   "notes_cn": "Object-grounded 诊断条件（基准提供物体掩码）。与正式 native 排名分开展示；v1 无提交入口。数值取自论文（表 2 诊断块与表 3），为论文印出值舍入前的全精度数。"
+  },
+  "exploratory_agentic": {
+   "benchmark_id": "egohoir-v1-exploratory-agentic",
+   "tier": "exploratory",
+   "population": 80,
+   "columns": [
+    {
+     "key": "method_name",
+     "label": "Method"
+    },
+    {
+     "key": "pass_rate",
+     "label": "Pass ↑",
+     "fmt": "pct"
+    },
+    {
+     "key": "D_N",
+     "label": "D_N ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "D_V",
+     "label": "D_V ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "D_L",
+     "label": "D_L ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "D_HO,V",
+     "label": "D_HO,V ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "D_HO,L",
+     "label": "D_HO,L ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "S",
+     "label": "S ↑",
+     "fmt": "score3"
+    },
+    {
+     "key": "runtime_clips_per_hour",
+     "label": "Clips/hour ↑",
+     "fmt": "rate"
+    }
+   ],
+   "views": {
+    "organizer": {
+     "key": "organizer",
+     "verification": "organizer_scored",
+     "lede": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [
+      {
+       "method_id": "agile",
+       "method_name": "AGILE",
+       "entry_id": "agile-agentic-organizer",
+       "verification": "organizer_scored",
+       "evaluator_version": "v1",
+       "evaluation_date": "2026-12-13",
+       "runtime_clips_per_hour": 0.36,
+       "note": null,
+       "visualization_ids": [],
+       "population": 80,
+       "pass_rate": 0.7125,
+       "D_N": 219.989,
+       "D_V": 112.367,
+       "D_L": 26.143,
+       "D_HO,V": 308.25,
+       "D_HO,L": 232.297,
+       "q": 0.5232436975795438,
+       "S": 0.3728111345254249,
+       "leader_key": "S",
+       "gate_passed": 57,
+       "gate_failed": null,
+       "a": 0.7125,
+       "rank": 1
+      },
+      {
+       "method_id": "chord",
+       "method_name": "CHORD e2e",
+       "entry_id": "chord-e2e-agentic-organizer",
+       "verification": "organizer_scored",
+       "evaluator_version": "v1",
+       "evaluation_date": "2026-12-13",
+       "runtime_clips_per_hour": 4.7,
+       "note": null,
+       "visualization_ids": [
+        "v2d-shared"
+       ],
+       "population": 80,
+       "pass_rate": 0.5875,
+       "D_N": 191.255,
+       "D_V": 90.554,
+       "D_L": 19.875,
+       "D_HO,V": 222.56,
+       "D_HO,L": 138.826,
+       "q": 0.5988262806302547,
+       "S": 0.3518104398702747,
+       "leader_key": "S",
+       "gate_passed": 47,
+       "gate_failed": null,
+       "a": 0.5875,
+       "rank": 2
+      },
+      {
+       "method_id": "robo-skills",
+       "method_name": "RoboSkills",
+       "entry_id": "robo-skills-agentic-organizer",
+       "verification": "organizer_scored",
+       "evaluator_version": "v1",
+       "evaluation_date": "2026-12-13",
+       "runtime_clips_per_hour": 2.4,
+       "note": null,
+       "visualization_ids": [],
+       "population": 80,
+       "pass_rate": 0.3125,
+       "D_N": 122.114,
+       "D_V": 96.332,
+       "D_L": 14.929,
+       "D_HO,V": 124.116,
+       "D_HO,L": 60.629,
+       "q": 0.7008057756459207,
+       "S": 0.2190018048893502,
+       "leader_key": "S",
+       "gate_passed": 25,
+       "gate_failed": null,
+       "a": 0.3125,
+       "rank": 3
+      },
+      {
+       "method_id": "dai",
+       "method_name": "DAI e2e",
+       "entry_id": "dai-e2e-agentic-organizer",
+       "verification": "organizer_scored",
+       "evaluator_version": "v1",
+       "evaluation_date": "2026-12-13",
+       "runtime_clips_per_hour": 0.58,
+       "note": null,
+       "visualization_ids": [
+        "dai"
+       ],
+       "population": 80,
+       "pass_rate": 0.2,
+       "D_N": 179.168,
+       "D_V": 94.542,
+       "D_L": 18.664,
+       "D_HO,V": 151.801,
+       "D_HO,L": 97.91,
+       "q": 0.6300321105773157,
+       "S": 0.12600642211546312,
+       "leader_key": "S",
+       "gate_passed": 16,
+       "gate_failed": null,
+       "a": 0.2,
+       "rank": 4
+      }
+     ],
+     "updated": "2026-12-13"
+    },
+    "paper": {
+     "key": "paper",
+     "verification": "paper_reported",
+     "lede": {
+      "en": "Paper-reported exploratory probe on an 80-clip subset — not a submission track.",
+      "zh": "论文报告的探索性结果，80 片段子集，不作为提交赛道。"
+     },
+     "rows": [
+      {
+       "method_id": "agile",
+       "method_name": "AGILE",
+       "entry_id": "agile-agentic-v1",
+       "verification": "paper_reported",
+       "evaluator_version": null,
+       "evaluation_date": null,
+       "runtime_clips_per_hour": 0.36,
+       "note": null,
+       "visualization_ids": [],
+       "population": 80,
+       "pass_rate": 0.7125,
+       "D_N": 219.989,
+       "D_V": 112.367,
+       "D_L": 26.143,
+       "D_HO,V": 308.25,
+       "D_HO,L": 232.297,
+       "q": null,
+       "S": 0.3728111345254249,
+       "leader_key": "S",
+       "gate_passed": 57,
+       "gate_failed": 23,
+       "a": null,
+       "rank": 1
+      },
+      {
+       "method_id": "chord",
+       "method_name": "CHORD e2e",
+       "entry_id": "chord-e2e-agentic-v1",
+       "verification": "paper_reported",
+       "evaluator_version": null,
+       "evaluation_date": null,
+       "runtime_clips_per_hour": 4.7,
+       "note": null,
+       "visualization_ids": [
+        "v2d-shared"
+       ],
+       "population": 80,
+       "pass_rate": 0.5875,
+       "D_N": 191.255,
+       "D_V": 90.554,
+       "D_L": 19.875,
+       "D_HO,V": 222.56,
+       "D_HO,L": 138.826,
+       "q": null,
+       "S": 0.3518104398702747,
+       "leader_key": "S",
+       "gate_passed": 47,
+       "gate_failed": 33,
+       "a": null,
+       "rank": 2
+      },
+      {
+       "method_id": "robo-skills",
+       "method_name": "RoboSkills",
+       "entry_id": "robo-skills-agentic-v1",
+       "verification": "paper_reported",
+       "evaluator_version": null,
+       "evaluation_date": null,
+       "runtime_clips_per_hour": 2.4,
+       "note": null,
+       "visualization_ids": [],
+       "population": 80,
+       "pass_rate": 0.3125,
+       "D_N": 122.114,
+       "D_V": 96.332,
+       "D_L": 14.929,
+       "D_HO,V": 124.116,
+       "D_HO,L": 60.629,
+       "q": null,
+       "S": 0.2190018048893502,
+       "leader_key": "S",
+       "gate_passed": 25,
+       "gate_failed": 55,
+       "a": null,
+       "rank": 3
+      },
+      {
+       "method_id": "dai",
+       "method_name": "DAI e2e",
+       "entry_id": "dai-e2e-agentic-v1",
+       "verification": "paper_reported",
+       "evaluator_version": null,
+       "evaluation_date": null,
+       "runtime_clips_per_hour": 0.58,
+       "note": null,
+       "visualization_ids": [
+        "dai"
+       ],
+       "population": 80,
+       "pass_rate": 0.2,
+       "D_N": 179.168,
+       "D_V": 94.542,
+       "D_L": 18.664,
+       "D_HO,V": 151.801,
+       "D_HO,L": 97.91,
+       "q": null,
+       "S": 0.12600642211546312,
+       "leader_key": "S",
+       "gate_passed": 16,
+       "gate_failed": 64,
+       "a": null,
+       "rank": 4
+      }
+     ],
+     "updated": "2026-12-13"
+    }
+   },
+   "default_view": "organizer",
+   "rows": [
+    {
+     "method_id": "agile",
+     "method_name": "AGILE",
+     "entry_id": "agile-agentic-organizer",
+     "verification": "organizer_scored",
+     "evaluator_version": "v1",
+     "evaluation_date": "2026-12-13",
+     "runtime_clips_per_hour": 0.36,
+     "note": null,
+     "visualization_ids": [],
+     "population": 80,
+     "pass_rate": 0.7125,
+     "D_N": 219.989,
+     "D_V": 112.367,
+     "D_L": 26.143,
+     "D_HO,V": 308.25,
+     "D_HO,L": 232.297,
+     "q": 0.5232436975795438,
+     "S": 0.3728111345254249,
+     "leader_key": "S",
+     "gate_passed": 57,
+     "gate_failed": null,
+     "a": 0.7125,
+     "rank": 1
+    },
+    {
+     "method_id": "chord",
+     "method_name": "CHORD e2e",
+     "entry_id": "chord-e2e-agentic-organizer",
+     "verification": "organizer_scored",
+     "evaluator_version": "v1",
+     "evaluation_date": "2026-12-13",
+     "runtime_clips_per_hour": 4.7,
+     "note": null,
+     "visualization_ids": [
+      "v2d-shared"
+     ],
+     "population": 80,
+     "pass_rate": 0.5875,
+     "D_N": 191.255,
+     "D_V": 90.554,
+     "D_L": 19.875,
+     "D_HO,V": 222.56,
+     "D_HO,L": 138.826,
+     "q": 0.5988262806302547,
+     "S": 0.3518104398702747,
+     "leader_key": "S",
+     "gate_passed": 47,
+     "gate_failed": null,
+     "a": 0.5875,
+     "rank": 2
+    },
+    {
+     "method_id": "robo-skills",
+     "method_name": "RoboSkills",
+     "entry_id": "robo-skills-agentic-organizer",
+     "verification": "organizer_scored",
+     "evaluator_version": "v1",
+     "evaluation_date": "2026-12-13",
+     "runtime_clips_per_hour": 2.4,
+     "note": null,
+     "visualization_ids": [],
+     "population": 80,
+     "pass_rate": 0.3125,
+     "D_N": 122.114,
+     "D_V": 96.332,
+     "D_L": 14.929,
+     "D_HO,V": 124.116,
+     "D_HO,L": 60.629,
+     "q": 0.7008057756459207,
+     "S": 0.2190018048893502,
+     "leader_key": "S",
+     "gate_passed": 25,
+     "gate_failed": null,
+     "a": 0.3125,
+     "rank": 3
+    },
+    {
+     "method_id": "dai",
+     "method_name": "DAI e2e",
+     "entry_id": "dai-e2e-agentic-organizer",
+     "verification": "organizer_scored",
+     "evaluator_version": "v1",
+     "evaluation_date": "2026-12-13",
+     "runtime_clips_per_hour": 0.58,
+     "note": null,
+     "visualization_ids": [
+      "dai"
+     ],
+     "population": 80,
+     "pass_rate": 0.2,
+     "D_N": 179.168,
+     "D_V": 94.542,
+     "D_L": 18.664,
+     "D_HO,V": 151.801,
+     "D_HO,L": 97.91,
+     "q": 0.6300321105773157,
+     "S": 0.12600642211546312,
+     "leader_key": "S",
+     "gate_passed": 16,
+     "gate_failed": null,
+     "a": 0.2,
+     "rank": 4
+    }
+   ],
+   "notes": "Exploratory 80-clip agentic probe (20 clips per source); not a formal third track and not open for submission. Errors are means over gate-passing clips with usable outputs; S is computed over all 80 clips. Values are the paper's (Table 4) at full precision, the figures its printed cells were rounded from (AGILE S 0.373 displayed as 0.37; CHORD e2e S 0.352 displayed as 0.35; RoboSkills S 0.219 displayed as 0.22; DAI e2e S 0.126 displayed as 0.13).",
+   "notes_cn": "探索性 80 片段 agentic 探针（每源 20 段）；不是正式第三赛道，不开放提交。误差为过门且有可用输出的片段上的均值；S 在全部 80 片段上计算。数值取自论文（表 4），为论文印出值舍入前的全精度数（AGILE S 0.373 displayed as 0.37；CHORD e2e S 0.352 displayed as 0.35；RoboSkills S 0.219 displayed as 0.22；DAI e2e S 0.126 displayed as 0.13）。"
+  }
+ }
+}

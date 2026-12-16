@@ -1,0 +1,114 @@
+{
+ "schema": "egohoir.website.leaderboard.v1",
+ "benchmark_id": "egohoir-v1-diagnostic-og",
+ "tier": "diagnostic",
+ "dataset_version": "egohoir-v1",
+ "population": 522,
+ "notes": "Object-grounded diagnostic condition (benchmark-provided object masks). Shown separately from the official native ranking; no submission entry in v1. Values are the paper's (Table 2, diagnostic block, and Table 3) at full precision, the figures its printed cells were rounded from.",
+ "notes_cn": "Object-grounded 诊断条件（基准提供物体掩码）。与正式 native 排名分开展示；v1 无提交入口。数值取自论文（表 2 诊断块与表 3），为论文印出值舍入前的全精度数。",
+ "entries": [
+  {
+   "entry_id": "chord-og-diagnostic-og-v1",
+   "method_id": "chord",
+   "method_name": "CHORD og",
+   "method_version": null,
+   "benchmark_id": "egohoir-v1-diagnostic-og",
+   "dataset_version": "egohoir-v1",
+   "evaluator_version": null,
+   "population": 522,
+   "scores": {
+    "S": 0.3150624746661537,
+    "a": null,
+    "q": 0.49686589660342073
+   },
+   "metrics_mm": {
+    "pass_rate": 0.6341,
+    "D_N": 269.6138,
+    "D_V": 113.0176,
+    "D_L": 33.1657,
+    "D_HO,V": 256.3285,
+    "D_HO,L": 157.6378
+   },
+   "metric_counts": {
+    "gate_passed": 331,
+    "gate_failed": 173,
+    "failures_grounding": 0,
+    "failures_registration_gate": 173,
+    "failures_execution": 18,
+    "interaction_error_clips": 323,
+    "notes": "Paper Table 3: 0 grounding / 173 reg-gate / 18 execution failures; 8 gate-passing clips without usable interaction outputs (interaction-error means over 323 clips, paper Table 2 caption)."
+   },
+   "per_dataset": null,
+   "verification": "paper_reported",
+   "paper_url": null,
+   "code_url": null,
+   "visualization_ids": [
+    "v2d-shared"
+   ],
+   "paper_display": {
+    "pass": "63.4",
+    "D_N": "269.6",
+    "D_V": "113.0",
+    "D_L": "33.2",
+    "D_HO,V": "256.3",
+    "D_HO,L": "157.6",
+    "q": "0.50",
+    "S": "0.32"
+   },
+   "protocol_version": null
+  },
+  {
+   "entry_id": "dai-og-diagnostic-og-v1",
+   "method_id": "dai",
+   "method_name": "DAI og",
+   "method_version": null,
+   "benchmark_id": "egohoir-v1-diagnostic-og",
+   "dataset_version": "egohoir-v1",
+   "evaluator_version": null,
+   "population": 522,
+   "scores": {
+    "S": 0.4103108273979276,
+    "a": null,
+    "q": 0.6490371269749037
+   },
+   "metrics_mm": {
+    "pass_rate": 0.632184,
+    "D_N": 189.8293,
+    "D_V": 86.6287,
+    "D_L": 17.2745,
+    "D_HO,V": 155.1993,
+    "D_HO,L": 91.6882
+   },
+   "metric_counts": {
+    "gate_passed": 330,
+    "gate_failed": 172,
+    "failures_grounding": 0,
+    "failures_registration_gate": 172,
+    "failures_execution": 20,
+    "interaction_error_clips": 330,
+    "notes": "Paper Table 3: 0 grounding / 172 reg-gate / 20 execution failures; interaction-error means over all 330 gate passes."
+   },
+   "per_dataset": null,
+   "verification": "paper_reported",
+   "paper_url": null,
+   "code_url": null,
+   "visualization_ids": [
+    "dai"
+   ],
+   "paper_display": {
+    "pass": "63.2",
+    "D_N": "189.8",
+    "D_V": "86.6",
+    "D_L": "17.3",
+    "D_HO,V": "155.2",
+    "D_HO,L": "91.7",
+    "q": "0.65",
+    "S": "0.41"
+   },
+   "protocol_version": null
+  }
+ ],
+ "view": {
+  "updated": "2026-12-13"
+ }
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "egovideo2data.unified_control_manifest.v1",
+  "claimCeiling": "PRESENTATION_ONLY / NO_METHOD_RERUN / NO_METRIC_RECOMPUTE / NO_WINNER / NO_FORMAL_SCORE",
+  "frameClock": {
+    "start": 15,
+    "count": 90,
+    "fps": 30
+  },
+  "clips": [
+    {
+      "slug": "002063-mug-white",
+      "clip": "002063",
+      "object": "mug_white",
+      "anchorGlobal": 103,
+      "anchorLocal": 88,
+      "anchorInWindow": true,
+      "json": {
+        "bytes": 3333791,
+        "sha256": "2705c37f633828b218690cedcbc63f24fece784dbf0f3035bb78f79de485c005"
+      },
+      "source": {
+        "bytes": 126249,
+        "sha256": "78a84cdc1233bc4d55db70b1a73d52b04b57559b352631f2b0add21065039d37"
+      },
+      "qa": {
+        "best_convention": "col_T@p",
+        "best_anchor_max_err_m": 0.0,
+        "a1_relative_chain_max_err_m": 0.18445453618487723,
+        "gt_vs_registered_anchor_nn_mean_m": 0.0017581720366752608,
+        "gt_vs_native_scaled_anchor_nn_mean_m": 0.18196221253240066,
+        "registration residual before/after m": [
+          0.02472875096156671,
+          0.001965711261342364
+        ]
+      }
+    },
+    {
+      "slug": "002381-dumbbell-5lb",
+      "clip": "002381",
+      "object": "dumbbell_5lb",
+      "anchorGlobal": 0,
+      "anchorLocal": 0,
+      "anchorInWindow": false,
+      "json": {
+        "bytes": 2941452,
+        "sha256": "3d6f1a59c3bf51c2852f4582fea31f58317968a8297a7b1ff400cdb76bbcdc1d"
+      },
+      "source": {
+        "bytes": 141474,
+        "sha256": "df1b184aa8cfbd5dfef0788bc41d134a4a436874b8906d9b0089b39e20e99f32"
+      },
+      "qa": {
+        "best_convention": "col_T@p",
+        "best_anchor_max_err_m": 0.0,
+        "a1_relative_chain_max_err_m": 0.9499541142005349,
+        "gt_vs_registered_anchor_nn_mean_m": 0.002256104766046294,
+        "gt_vs_native_scaled_anchor_nn_mean_m": 0.3433927463344197,
+        "registration residual before/after m": [
+          0.09572963053799471,
+          0.0018672621965789868
+        ]
+      }
+    },
+    {
+      "slug": "003310-bottle-mustard",
+      "clip": "003310",
+      "object": "bottle_mustard",
+      "anchorGlobal": 74,
+      "anchorLocal": 59,
+      "anchorInWindow": true,
+      "json": {
+        "bytes": 2689281,
+        "sha256": "0e3f3d5bb6921e654edbd176e1dbb371f43130a55721f5cd52a46a076fa5c54f"
+      },
+      "source": {
+        "bytes": 196386,
+        "sha256": "0f128d67f9722709d5e8594d77df89d94d7a6c7eb1e27be5d039d575105e6177"
+      },
+      "qa": {
+        "best_convention": "col_T@p",
+        "best_anchor_max_err_m": 0.0,
+        "a1_relative_chain_max_err_m": 0.8117772549547304,
+        "gt_vs_registered_anchor_nn_mean_m": 0.002736563313839575,
+        "gt_vs_native_scaled_anchor_nn_mean_m": 0.1494717885688951,
+        "registration residual before/after m": [
+          0.49254297499077315,
+          0.002141311434406315
+        ]
+      }
+    }
+  ]
+}

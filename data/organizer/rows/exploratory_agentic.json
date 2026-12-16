@@ -1,0 +1,206 @@
+{
+ "schema": "egohoir.website.organizer-rows.v1",
+ "benchmark_id": "egohoir-v1-exploratory-agentic",
+ "tier": "exploratory",
+ "population": 80,
+ "generated_by": "scripts/export_organizer_rows.py",
+ "generated_utc": "2026-12-13T16:44:04+00:00",
+ "view": {
+  "key": "organizer",
+  "verification": "organizer_scored",
+  "lede": {
+   "en": "",
+   "zh": ""
+  },
+  "updated": "2026-12-13"
+ },
+ "records": {
+  "agentic_report.json": "4cd72dbb682c8fe6ee2f6f5296c7e6447c4d76b949243ef31a66804a486ce08c"
+ },
+ "entries": [
+  {
+   "entry_id": "agile-agentic-organizer",
+   "method_id": "agile",
+   "method_name": "AGILE",
+   "benchmark_id": "egohoir-v1-exploratory-agentic",
+   "benchmark_version": "v1",
+   "dataset_version": "v1",
+   "evaluator_version": "v1",
+   "protocol_version": null,
+   "population": 80,
+   "scores": {
+    "S": 0.3728111345254249,
+    "a": 0.7125,
+    "q": 0.5232436975795438
+   },
+   "metrics_mm": {
+    "pass_rate": 0.7125,
+    "D_N": 219.989,
+    "D_V": 112.367,
+    "D_L": 26.143,
+    "D_HO,V": 308.25,
+    "D_HO,L": 232.297
+   },
+   "metric_counts": {
+    "gate_passed": 57,
+    "not_passed": 23,
+    "clips_with_output": 80,
+    "notes": "Errors are means over gate passes, placed by the method's own pose; S is computed over the 80 clips."
+   },
+   "per_dataset": null,
+   "verification": "organizer_scored",
+   "source": {
+    "kind": "agentic_reevaluation",
+    "report": "agentic_report.json",
+    "report_key": "agentic_agile_detector_side",
+    "semantics": "A",
+    "generated_utc": "2026-12-13T09:36:03.243125+00:00",
+    "note": ""
+   },
+   "paper_url": null,
+   "code_url": null,
+   "evaluation_date": "2026-12-13",
+   "paper_display": null,
+   "visualization_ids": []
+  },
+  {
+   "entry_id": "chord-e2e-agentic-organizer",
+   "method_id": "chord",
+   "method_name": "CHORD e2e",
+   "benchmark_id": "egohoir-v1-exploratory-agentic",
+   "benchmark_version": "v1",
+   "dataset_version": "v1",
+   "evaluator_version": "v1",
+   "protocol_version": null,
+   "population": 80,
+   "scores": {
+    "S": 0.3518104398702747,
+    "a": 0.5875,
+    "q": 0.5988262806302547
+   },
+   "metrics_mm": {
+    "pass_rate": 0.5875,
+    "D_N": 191.255,
+    "D_V": 90.554,
+    "D_L": 19.875,
+    "D_HO,V": 222.56,
+    "D_HO,L": 138.826
+   },
+   "metric_counts": {
+    "gate_passed": 47,
+    "not_passed": 33,
+    "clips_with_output": 65,
+    "notes": "Errors are means over gate passes, placed by the method's own pose; S is computed over the 80 clips."
+   },
+   "per_dataset": null,
+   "verification": "organizer_scored",
+   "source": {
+    "kind": "agentic_reevaluation",
+    "report": "agentic_report.json",
+    "report_key": "references_same_80_clips/CHORD e2e",
+    "semantics": "A",
+    "generated_utc": "2026-12-13T09:36:03.243125+00:00",
+    "note": ""
+   },
+   "paper_url": null,
+   "code_url": null,
+   "evaluation_date": "2026-12-13",
+   "paper_display": null,
+   "visualization_ids": [
+    "v2d-shared"
+   ]
+  },
+  {
+   "entry_id": "robo-skills-agentic-organizer",
+   "method_id": "robo-skills",
+   "method_name": "RoboSkills",
+   "benchmark_id": "egohoir-v1-exploratory-agentic",
+   "benchmark_version": "v1",
+   "dataset_version": "v1",
+   "evaluator_version": "v1",
+   "protocol_version": null,
+   "population": 80,
+   "scores": {
+    "S": 0.2190018048893502,
+    "a": 0.3125,
+    "q": 0.7008057756459207
+   },
+   "metrics_mm": {
+    "pass_rate": 0.3125,
+    "D_N": 122.114,
+    "D_V": 96.332,
+    "D_L": 14.929,
+    "D_HO,V": 124.116,
+    "D_HO,L": 60.629
+   },
+   "metric_counts": {
+    "gate_passed": 25,
+    "not_passed": 55,
+    "clips_with_output": 46,
+    "notes": "Errors are means over gate passes, placed by the method's own pose; S is computed over the 80 clips."
+   },
+   "per_dataset": null,
+   "verification": "organizer_scored",
+   "source": {
+    "kind": "agentic_reevaluation",
+    "report": "agentic_report.json",
+    "report_key": "agentic_roboskills",
+    "semantics": "A",
+    "generated_utc": "2026-12-13T09:36:03.243125+00:00",
+    "note": ""
+   },
+   "paper_url": null,
+   "code_url": null,
+   "evaluation_date": "2026-12-13",
+   "paper_display": null,
+   "visualization_ids": []
+  },
+  {
+   "entry_id": "dai-e2e-agentic-organizer",
+   "method_id": "dai",
+   "method_name": "DAI e2e",
+   "benchmark_id": "egohoir-v1-exploratory-agentic",
+   "benchmark_version": "v1",
+   "dataset_version": "v1",
+   "evaluator_version": "v1",
+   "protocol_version": null,
+   "population": 80,
+   "scores": {
+    "S": 0.12600642211546312,
+    "a": 0.2,
+    "q": 0.6300321105773157
+   },
+   "metrics_mm": {
+    "pass_rate": 0.2,
+    "D_N": 179.168,
+    "D_V": 94.542,
+    "D_L": 18.664,
+    "D_HO,V": 151.801,
+    "D_HO,L": 97.91
+   },
+   "metric_counts": {
+    "gate_passed": 16,
+    "not_passed": 64,
+    "clips_with_output": 26,
+    "notes": "Errors are means over gate passes, placed by the method's own pose; S is computed over the 80 clips."
+   },
+   "per_dataset": null,
+   "verification": "organizer_scored",
+   "source": {
+    "kind": "agentic_reevaluation",
+    "report": "agentic_report.json",
+    "report_key": "references_same_80_clips/DAI e2e",
+    "semantics": "A",
+    "generated_utc": "2026-12-13T09:36:03.243125+00:00",
+    "note": ""
+   },
+   "paper_url": null,
+   "code_url": null,
+   "evaluation_date": "2026-12-13",
+   "paper_display": null,
+   "visualization_ids": [
+    "dai"
+   ]
+  }
+ ]
+}

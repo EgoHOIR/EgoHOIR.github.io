@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EgoHOIR | Benchmark Metrics, Protocol &amp; Datasets</title>
+<meta name="description" content="EgoHOIR benchmark protocol: hand pose, object geometry and motion, hand–object interaction, geometric gating, coverage-aware scoring, datasets, and comparison with existing benchmarks.">
+<link rel="canonical" href="https://egohoir.github.io/benchmark.html">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EgoHOIR">
+<meta property="og:title" content="EgoHOIR | Benchmark Metrics, Protocol &amp; Datasets">
+<meta property="og:description" content="EgoHOIR benchmark protocol: hand pose, object geometry and motion, hand–object interaction, geometric gating, coverage-aware scoring, datasets, and benchmark comparison.">
+<meta property="og:url" content="https://egohoir.github.io/benchmark.html">
+<meta property="og:image" content="https://egohoir.github.io/paper_media/method.jpg">
+<meta property="og:image:width" content="1800">
+<meta property="og:image:height" content="571">
+<meta property="og:image:alt" content="EgoHOIR evaluation pipeline from egocentric RGB video and object name to hand, object and interaction scores.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EgoHOIR | Benchmark Metrics, Protocol &amp; Datasets">
+<meta name="twitter:description" content="EgoHOIR benchmark protocol and metrics: 3D hand pose, object geometry and motion, hand–object spatial relationships, geometric gating, coverage-aware scoring, and datasets.">
+<meta name="twitter:image" content="https://egohoir.github.io/paper_media/method.jpg">
+<script>try{if(localStorage.getItem('egohoir_theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="stylesheet" href="assets/subpage.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+<script defer src="assets/vendor/mathjax/tex-svg.js"></script>
+<style>
+/* benchmark-specific */
+.formula-card{text-align:center;background:linear-gradient(180deg,#f7f9fc,#fff)}
+.formula-line{font-size:clamp(16.5px,2vw,19.5px);font-weight:650;letter-spacing:-.01em;padding:6px 0 2px;font-variant-numeric:tabular-nums}
+.formula-line b{font-weight:750}
+.formula-line span{display:block;color:var(--muted);font-size:15px;font-weight:500;margin-top:4px}
+.pad h2{margin:0 0 10px;font-size:28px}
+.score-table{width:100%}
+.score-table td{font-variant-numeric:tabular-nums;font-size:17px;vertical-align:middle}
+.score-table th{font-size:15px;vertical-align:middle}
+.metrics-table{table-layout:fixed}
+.metrics-table th:first-child{width:20%}
+.metrics-table th:nth-child(2){width:58%}
+.metrics-table th:nth-child(3){width:22%}
+.metrics-table th,.metrics-table td{text-align:center}
+.score-formula-table{table-layout:fixed}
+.score-formula-table th:first-child{width:14%}
+.score-formula-table th:nth-child(2){width:48%}
+.score-formula-table th:nth-child(3){width:38%}
+.score-formula-table th,.score-formula-table td{text-align:center}
+.score-formula-table td:first-child{padding:12px 8px}
+.metrics-table mjx-container,.score-formula-table mjx-container{display:inline-block;margin:0;text-align:center}
+@media(max-width:760px){.metrics-table,.score-formula-table{min-width:680px}}
+.score-notes{margin-top:12px;color:var(--muted);font-size:16px;line-height:1.7}
+.score-notes p{margin:3px 0}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 30px;margin:14px 0 0;color:var(--muted);font-size:15.5px;line-height:1.6}
+.legend>div{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px;align-items:baseline}
+.legend dt{color:var(--ink);font-weight:600}
+.legend dd{margin:0}
+.gate-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:14px;font-size:13.5px;color:var(--muted)}
+.gate-row>span:not(.gate-label){border:1px solid var(--line);border-radius:99px;padding:3px 10px;background:var(--soft)}
+.gate-row .gate-label{font-weight:700;color:var(--ink);margin-right:2px}
+@media(max-width:760px){.legend{grid-template-columns:1fr;gap:6px}}
+html[data-theme="dark"] .formula-card{background:#181b20}
+html[data-theme="dark"] .formula-line b{color:var(--ink)}
+.score-table mjx-container{font-size:1.02em}
+mjx-container[jax="SVG"]{vertical-align:-.08em}
+
+/* overview, data and findings */
+.bench-intro{font-size:16.5px;line-height:1.75;color:var(--sub)}
+.bench-intro + .bench-intro{margin-top:12px}
+.bench-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.bench-stat{border:1px solid var(--line2);border-radius:14px;background:var(--soft);padding:14px 16px;text-align:center}
+.bench-stat strong{display:block;font-size:28px;letter-spacing:-.035em;line-height:1.1}
+.bench-stat span{display:block;margin-top:5px;color:var(--muted);font-size:13px;font-weight:650}
+.bench-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.bench-card{border:1px solid #dfe8f7;border-radius:16px;background:linear-gradient(180deg,#f8fbff,#fff);padding:20px 22px}
+.bench-card h3{margin:0 0 8px;font-size:19px;letter-spacing:-.02em}
+.bench-card p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.7}
+.bench-card ul,.bench-list{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:15.5px;line-height:1.75}
+.bench-card li+li,.bench-list li+li{margin-top:5px}
+.bench-list{margin-top:14px;font-size:16px}
+.bench-card b,.bench-list b{color:var(--ink)}
+.bench-table{margin-top:14px}
+.bench-table th,.bench-table td{font-size:15px;padding:12px 13px}
+.bench-stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.bench-stage{position:relative;border:1px solid #e1e9f6;border-radius:16px;background:linear-gradient(180deg,#f8fbff,#fff);padding:18px 20px;overflow:hidden}
+.bench-stage::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#4285ff}
+.bench-stage:nth-child(2)::before{background:#0f9d8f}
+.bench-stage:nth-child(3)::before{background:#7c5cd6}
+.bench-stage strong{display:block;font-size:15.5px;letter-spacing:-.01em}
+.bench-stage span{display:block;margin-top:6px;color:var(--muted);font-size:14.5px;line-height:1.65}
+.bench-subhead{margin:26px 0 0;font-size:19px;letter-spacing:-.02em}
+.bench-note{margin-top:14px;color:var(--muted);font-size:15.5px;line-height:1.7}
+@media(max-width:860px){.bench-two{grid-template-columns:1fr}.bench-stage-grid{grid-template-columns:1fr}.bench-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.bench-stats{grid-template-columns:1fr}}
+html[data-theme="dark"] .bench-card,html[data-theme="dark"] .bench-stage{background:linear-gradient(180deg,#18202b,#15181d);border-color:#2f3a49}
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main class="page">
+
+<header class="page-head">
+  <h1><span data-i18n data-en="Benchmark" data-zh="基准">Benchmark</span></h1>
+  <p class="lede" data-i18n data-en="EgoHOIR evaluates complete hand–object interaction recovery: 3D hands, object geometry and motion, and the spatial relationship between them, from egocentric RGB video." data-zh="EgoHOIR 评测完整的手–物交互恢复：从第一人称 RGB 视频中恢复三维手部、物体几何与运动，以及二者之间的空间关系。">EgoHOIR evaluates complete hand–object interaction recovery: 3D hands, object geometry and motion, and the spatial relationship between them, from egocentric RGB video.</p>
+</header>
+
+<section class="panel"><div class="pad">
+  <figure><img src="paper_media/method.jpg" alt="EgoHOIR evaluation pipeline: an egocentric RGB clip and object name are processed into 21 hand joints, an object mesh and per-frame object poses; scale alignment and ICP registration with ground truth feed a geometric pass/reject gate, followed by hand, object and interaction scoring.">
+  <figcaption><b data-i18n data-en="Evaluation pipeline." data-zh="评测流程。">Evaluation pipeline.</b> <span data-i18n data-en="Given an egocentric clip and an object name, a method predicts hands, an object mesh and per-frame object poses. The predicted mesh is registered to the reference for geometric validation and surface-point correspondence; accepted predictions are scored on hand pose, object geometry and interaction geometry." data-zh="给定第一人称片段和物体名称，方法预测手部、物体网格与逐帧物体位姿。预测网格通过配准与参照对齐，用于几何验证和表面点对应；接受的预测再评测手部姿态、物体几何与交互几何。">Given an egocentric clip and an object name, a method predicts hands, an object mesh and per-frame object poses. The predicted mesh is registered to the reference for geometric validation and surface-point correspondence; accepted predictions are scored on hand pose, object geometry and interaction geometry.</span></figcaption></figure>
+</div></section>
+
+<section class="panel"><div class="pad">
+  <h2 data-i18n data-en="Representation and Feature-Point Correspondence" data-zh="表征与特征点对应">Representation and Feature-Point Correspondence</h2>
+  <p class="bench-intro" data-i18n data-en="EgoHOIR describes a hand–object interaction through three coupled components — hands, object, and their interaction geometry — expressed in a shared 3D scene space. Because object predictions may differ in local coordinate frames, mesh topology, vertex count or scale, comparing meshes vertex by vertex is not meaningful. EgoHOIR's core idea is to build one-to-one corresponding feature points between the reference object surface and the predicted surface: this removes local-frame misalignment from the comparison and gives every method the same physical surface points to be scored. Registration is used only to establish these correspondences and validate geometric consistency; the predicted trajectory is not transformed during accuracy evaluation, so corresponding points keep the method's own motion and scale, and geometry, pose and scale differences remain measurable." data-zh="EgoHOIR 用三个相互耦合的部分描述一次手–物交互——手部、物体以及二者的交互几何——它们都表达在同一个三维场景空间中。由于物体预测可能在局部坐标系、网格拓扑、顶点数量或尺度上不同，逐顶点比较网格没有意义。EgoHOIR 的核心思路是在参照物体表面与预测表面之间构建一一对应的特征点：这消除了局部坐标系不对齐的影响，让所有方法都在同一组物理表面点上接受评测。配准只用于建立这种对应并验证几何一致性；精度评测时不会对预测轨迹施加配准变换，因此对应点保留方法自身的运动与尺度，几何、位姿与尺度差异都保持可测。">EgoHOIR describes a hand–object interaction through three coupled components — hands, object, and their interaction geometry — expressed in a shared 3D scene space. Because object predictions may differ in local coordinate frames, mesh topology, vertex count or scale, comparing meshes vertex by vertex is not meaningful. EgoHOIR's core idea is to build one-to-one corresponding feature points between the reference object surface and the predicted surface: this removes local-frame misalignment from the comparison and gives every method the same physical surface points to be scored. Registration is used only to establish these correspondences and validate geometric consistency; the predicted trajectory is not transformed during accuracy evaluation, so corresponding points keep the method's own motion and scale, and geometry, pose and scale differences remain measurable.</p>
+  <div class="bench-stage-grid" style="margin-top:18px">
+    <div class="bench-stage">
+      <strong data-i18n data-en="Anchor-frame alignment" data-zh="锚定帧对齐">Anchor-frame alignment</strong>
+      <span data-i18n data-en="Because predicted meshes may be expressed in arbitrary local coordinate frames, the predicted and reference surfaces are aligned at a designated anchor frame by a similarity transformation. This alignment is used only for geometric validation and correspondence establishment; it is not applied to the prediction trajectory during scoring, so the method's own trajectory, coordinate convention and scale are preserved." data-zh="由于预测网格可能位于任意局部坐标系中，预测表面与参照表面在指定锚定帧上通过相似变换完成对齐。该对齐仅用于几何验证与对应关系建立，不会在评分时施加到预测轨迹上，因此方法自身的轨迹、坐标约定和尺度均得以保留。">Because predicted meshes may be expressed in arbitrary local coordinate frames, the predicted and reference surfaces are aligned at a designated anchor frame by a similarity transformation. This alignment is used only for geometric validation and correspondence establishment; it is not applied to the prediction trajectory during scoring, so the method's own trajectory, coordinate convention and scale are preserved.</span>
+    </div>
+    <div class="bench-stage">
+      <strong data-i18n data-en="Geometric consistency gating" data-zh="几何一致性门控">Geometric consistency gating</strong>
+      <span data-i18n data-en="After alignment, the predicted mesh must satisfy geometric consistency with the reference before object and interaction metrics are admitted. The gate verifies that the predicted geometry is sufficiently accurate for reliable surface-point correspondence: predictions that fail the check remain in the evaluation population and receive zero credit in the hand–object track, while accepted predictions proceed to point-based evaluation." data-zh="对齐之后，预测网格必须与参照满足几何一致性，才会进入物体与交互指标的计算。门控检查预测几何是否足够准确以支持可靠的表面点对应：未通过检查的预测仍留在评测总体中，但在手–物赛道计零分；通过的预测进入基于点的评测。">After alignment, the predicted mesh must satisfy geometric consistency with the reference before object and interaction metrics are admitted. The gate verifies that the predicted geometry is sufficiently accurate for reliable surface-point correspondence: predictions that fail the check remain in the evaluation population and receive zero credit in the hand–object track, while accepted predictions proceed to point-based evaluation.</span>
+    </div>
+    <div class="bench-stage">
+      <strong data-i18n data-en="Surface feature-point correspondence" data-zh="表面特征点对应">Surface feature-point correspondence</strong>
+      <span data-i18n data-en="Reference feature points are sampled on the object surface and matched one-to-one to the predicted surface under the anchor-frame alignment. Corresponding points are located on the original predicted mesh and propagated through the clip with the method's own per-frame object poses and scale, offering a topology-independent basis for geometry, pose and interaction while preserving and revealing object scale differences." data-zh="在物体表面采样参照特征点，并在锚定帧对齐下将其与预测表面建立一一对应。对应点定位在原始预测网格上，并随方法自己的逐帧物体位姿与尺度传播到整个片段，为几何、位姿与交互提供与网格拓扑无关的统一基准，同时保留并反映物体尺度差异。">Reference feature points are sampled on the object surface and matched one-to-one to the predicted surface under the anchor-frame alignment. Corresponding points are located on the original predicted mesh and propagated through the clip with the method's own per-frame object poses and scale, offering a topology-independent basis for geometry, pose and interaction while preserving and revealing object scale differences.</span>
+    </div>
+  </div>
+  
+</div></section>
+
+<section class="panel"><div class="pad">
+  <h2 data-i18n data-en="Metrics" data-zh="指标">Metrics</h2>
+  <p class="bench-intro" data-i18n data-en="Each raw error is converted to a bounded accuracy acc(e;T) = max(0, 1 − e/T) and averaged per clip. Thresholds T are in millimetres; lower raw errors are better." data-zh="每项原始误差先转换为有界精度 acc(e;T) = max(0, 1 − e/T)，再按片段平均。阈值 T 的单位为毫米；原始误差越小越好。">Each raw error is converted to a bounded accuracy acc(e;T) = max(0, 1 − e/T) and averaged per clip. Thresholds T are in millimetres; lower raw errors are better.</p>
+  <div class="bench-stage-grid" style="margin-top:16px">
+    <div class="bench-stage">
+      <strong data-i18n data-en="Hand metrics" data-zh="手部指标">Hand metrics</strong>
+      <span data-i18n data-en="Hand recovery is measured at two levels: global 3D placement and wrist-relative articulation. Reporting both separates localization errors in the scene from errors in local hand configuration." data-zh="手部恢复从两个层面衡量：场景中的全局三维放置与腕相对构型。两者同时报告，可把场景级定位误差与局部手部姿态误差区分开。">Hand recovery is measured at two levels: global 3D placement and wrist-relative articulation. Reporting both separates localization errors in the scene from errors in local hand configuration.</span>
+    </div>
+    <div class="bench-stage">
+      <strong data-i18n data-en="Object metrics" data-zh="物体指标">Object metrics</strong>
+      <span data-i18n data-en="Object reconstruction is measured on corresponding surface points along three complementary axes: absolute placement (D_N), relative displacement (D_V) and pairwise distance (D_L), covering geometry, scale, pose and motion over the clip." data-zh="物体重建在对应表面点上沿三个互补轴衡量：绝对位置（D_N）、相对位移（D_V）与成对距离（D_L），覆盖整个片段中的几何、尺度、位姿与运动。">Object reconstruction is measured on corresponding surface points along three complementary axes: absolute placement (D_N), relative displacement (D_V) and pairwise distance (D_L), covering geometry, scale, pose and motion over the clip.</span>
+    </div>
+    <div class="bench-stage">
+      <strong data-i18n data-en="Interaction metrics" data-zh="交互指标">Interaction metrics</strong>
+      <span data-i18n data-en="Hand–object interaction is measured through relative displacement (D_HO,V) and separation (D_HO,L) between hand joints and object surface points, exposing contact consistency that independent hand or object errors cannot capture." data-zh="手–物交互通过手部关节与物体表面点之间的相对位移（D_HO,V）与相对距离（D_HO,L）衡量，刻画独立手部或物体误差无法反映的接触一致性。">Hand–object interaction is measured through relative displacement (D_HO,V) and separation (D_HO,L) between hand joints and object surface points, exposing contact consistency that independent hand or object errors cannot capture.</span>
+    </div>
+  </div>
+  <table class="score-table metrics-table" style="margin-top:14px"><thead><tr>
+    <th data-i18n data-en="Metric" data-zh="指标">Metric</th>
+    <th data-i18n data-en="Definition" data-zh="定义">Definition</th>
+    <th data-i18n data-en="Threshold T" data-zh="阈值 T">Threshold T</th>
+  </tr></thead><tbody>
+    <tr><td><b>\(\mathrm{MPJPE}_{\mathrm{glob}}\)</b></td><td>\(\operatorname{mean}\,\lVert \hat{h}_j-h_j\rVert\)</td><td>300 mm</td></tr>
+    <tr><td><b>\(\mathrm{MPJPE}_{\mathrm{rr}}\)</b></td><td>\(\operatorname{mean}\,\lVert (\hat{h}_j-\hat{h}_0)-(h_j-h_0)\rVert\)</td><td>100 mm</td></tr>
+    <tr><td><b>\(D_N\)</b></td><td>\(\operatorname{mean}\,\lVert \hat{x}_i-x_i\rVert\)</td><td>450 mm</td></tr>
+    <tr><td><b>\(D_V\)</b></td><td>\(\operatorname{mean}\,\lVert \Delta\hat{x}_{ij}-\Delta x_{ij}\rVert\)</td><td>200 mm</td></tr>
+    <tr><td><b>\(D_L\)</b></td><td>\(\operatorname{mean}\left|\lVert\Delta\hat{x}_{ij}\rVert-\lVert\Delta x_{ij}\rVert\right|\)</td><td>50 mm</td></tr>
+    <tr><td><b>\(D_{HO,V}\)</b></td><td>\(\operatorname{mean}\,\lVert \hat{g}_{j,i}-g_{j,i}\rVert\)</td><td>400 mm</td></tr>
+    <tr><td><b>\(D_{HO,L}\)</b></td><td>\(\operatorname{mean}\left|\lVert\hat{g}_{j,i}\rVert-\lVert g_{j,i}\rVert\right|\)</td><td>350 mm</td></tr>
+  </tbody></table>
+  <dl class="legend">
+    <div><dt>\(h\)</dt><dd data-i18n data-en="hand joint" data-zh="手部关节">hand joint</dd></div>
+    <div><dt>\(h_0\)</dt><dd data-i18n data-en="wrist joint" data-zh="腕关节">wrist joint</dd></div>
+    <div><dt>\(x\)</dt><dd data-i18n data-en="object surface point" data-zh="物体表面点">object surface point</dd></div>
+    <div><dt>\(\Delta x_{ij}=x_i-x_j\)</dt><dd data-i18n data-en="difference of two surface points" data-zh="两个表面点之差">difference of two surface points</dd></div>
+    <div><dt>\(g=h-x\)</dt><dd data-i18n data-en="hand–object relative displacement" data-zh="手–物相对位移">hand–object relative displacement</dd></div>
+  </dl>
+</div></section>
+
+<section class="panel"><div class="pad">
+  <h2 data-i18n data-en="Score" data-zh="评分">Score</h2>
+  <p class="bench-intro" data-i18n data-en="Each clip contributes through an availability weight and a quality score. The system score S averages over the fixed 522-clip population; missing, invalid or gate-rejected clips stay in the denominator and score zero." data-zh="每个片段通过可用性权重与质量分数计入总分。系统分数 S 在固定的 522 片段总体上平均；缺失、非法或未通过门控的片段仍留在分母中并计零分。">Each clip contributes through an availability weight and a quality score. The system score S averages over the fixed 522-clip population; missing, invalid or gate-rejected clips stay in the denominator and score zero.</p>
+  <table class="score-table score-formula-table" style="margin-top:14px"><thead><tr>
+    <th></th>
+    <th data-i18n data-en="Hand-only · per clip" data-zh="纯手部 · 每个片段">Hand-only · per clip</th>
+    <th data-i18n data-en="Hand–Object · per clip" data-zh="手–物 · 每个片段">Hand–Object · per clip</th>
+  </tr></thead><tbody>
+    <tr><td><b>\(A_i\)</b></td><td>\(E_i^{\mathrm{valid}}/E_i\)</td><td>\(\mathbf{1}\{\mathrm{gate}\}\)</td></tr>
+    <tr><td><b>\(Q_i\)</b></td><td>\(\tfrac12\,\mathrm{acc}(\mathrm{MPJPE}_{\mathrm{glob}};300\,\mathrm{mm}) + \tfrac12\,\mathrm{acc}(\mathrm{MPJPE}_{\mathrm{rr}};100\,\mathrm{mm})\)</td><td>\(\tfrac15\sum_k \mathrm{acc}(D_k;T_k)\)</td></tr>
+    <tr><td><b>\(S\)</b></td><td>\(\dfrac{\sum_i E_i A_i Q_i}{\sum_i E_i}\)</td><td>\(\dfrac1N\sum_i A_i Q_i\)</td></tr>
+    <tr><td><b>\(a\)</b></td><td>\(\dfrac{\sum_i E_i A_i}{\sum_i E_i}\)</td><td>\(\dfrac1N\sum_i A_i\)</td></tr>
+    <tr><td><b>\(q\)</b></td><td>\(\dfrac{\sum_i E_i A_i Q_i}{\sum_i E_i A_i}\)</td><td>\(\dfrac{\sum_i A_i Q_i}{\sum_i A_i}\)</td></tr>
+  </tbody></table>
+  <dl class="legend" style="margin-top:14px">
+    <div><dt>\(E_i\)</dt><dd><span data-i18n data-en="annotated hand-frame instances of clip" data-zh="片段的标注手帧实例数">annotated hand-frame instances of clip</span> \(i\)</dd></div>
+    <div><dt>\(A_i\)</dt><dd data-i18n data-en="availability; on the hand–object track, valid object prediction and gate pass" data-zh="可用性；手–物赛道上表示有效物体预测并通过门控">availability; on the hand–object track, valid object prediction and gate pass</dd></div>
+    <div><dt>\(N\)</dt><dd data-i18n data-en="fixed evaluation population (522 clips)" data-zh="固定评测总体（522 个片段）">fixed evaluation population (522 clips)</dd></div>
+  </dl>
+  <div class="score-notes">
+    <p data-i18n data-en="The leaderboard reports availability a as Coverage on the hand-only track and as Pass on the hand–object track, and reports conditional quality q on the hand–object track; in both tracks S = a · q, separating recovering more clips from performing well on accepted clips." data-zh="排行榜在纯手部赛道以“覆盖率”、在手–物赛道以“通过率”报告可用性 a，并在手–物赛道报告条件质量 q；两条赛道上都有 S = a · q，用于区分“恢复的片段更多”与“在通过的片段上表现更好”。">The leaderboard reports availability a as Coverage on the hand-only track and as Pass on the hand–object track, and reports conditional quality q on the hand–object track; in both tracks S = a · q, separating recovering more clips from performing well on accepted clips.</p>
+  </div>
+</div></section>
+
+<div class="head-actions" style="margin-top:26px"><a class="btn" href="leaderboard.html" data-i18n data-en="Leaderboard →" data-zh="排行榜 →">Leaderboard →</a> <a class="btn ghost" href="https://github.com/EgoHOIR/EgoHOIR#-get-started" target="_blank" rel="noopener noreferrer" data-i18n data-en="Get started →" data-zh="快速上手 →">Get started →</a></div>
+
+</main>
+<script src="assets/site.js?v=20261215a"></script>
+<script>
+window.EgoHOIR.chrome.mount({active:'benchmark'});
+window.EgoHOIR.i18n.init();
+</script>
+</body>
+</html>

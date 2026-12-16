@@ -1,0 +1,186 @@
+{
+ "schema": "egohoir.website.leaderboard.v1",
+ "benchmark_id": "egohoir-v1-exploratory-agentic",
+ "tier": "exploratory",
+ "dataset_version": "egohoir-v1",
+ "population": 80,
+ "notes": "Exploratory 80-clip agentic probe (20 clips per source); not a formal third track and not open for submission. Errors are means over gate-passing clips with usable outputs; S is computed over all 80 clips. Values are the paper's (Table 4) at full precision, the figures its printed cells were rounded from (AGILE S 0.373 displayed as 0.37; CHORD e2e S 0.352 displayed as 0.35; RoboSkills S 0.219 displayed as 0.22; DAI e2e S 0.126 displayed as 0.13).",
+ "notes_cn": "探索性 80 片段 agentic 探针（每源 20 段）；不是正式第三赛道，不开放提交。误差为过门且有可用输出的片段上的均值；S 在全部 80 片段上计算。数值取自论文（表 4），为论文印出值舍入前的全精度数（AGILE S 0.373 displayed as 0.37；CHORD e2e S 0.352 displayed as 0.35；RoboSkills S 0.219 displayed as 0.22；DAI e2e S 0.126 displayed as 0.13）。",
+ "entries": [
+  {
+   "entry_id": "agile-agentic-v1",
+   "method_id": "agile",
+   "method_name": "AGILE",
+   "method_version": null,
+   "benchmark_id": "egohoir-v1-exploratory-agentic",
+   "dataset_version": "egohoir-v1",
+   "evaluator_version": null,
+   "population": 80,
+   "scores": {
+    "S": 0.3728111345254249,
+    "a": null,
+    "q": null
+   },
+   "metrics_mm": {
+    "pass_rate": 0.7125,
+    "D_N": 219.989,
+    "D_V": 112.367,
+    "D_L": 26.143,
+    "D_HO,V": 308.25,
+    "D_HO,L": 232.297
+   },
+   "metric_counts": {
+    "gate_passed": 57,
+    "gate_failed": 23
+   },
+   "per_dataset": null,
+   "verification": "paper_reported",
+   "paper_url": null,
+   "code_url": null,
+   "visualization_ids": [],
+   "paper_display": {
+    "pass": "71.3",
+    "D_N": "220.0",
+    "D_V": "112.4",
+    "D_L": "26.1",
+    "D_HO,V": "308.3",
+    "D_HO,L": "232.3",
+    "S": "0.37"
+   },
+   "protocol_version": null
+  },
+  {
+   "entry_id": "chord-e2e-agentic-v1",
+   "method_id": "chord",
+   "method_name": "CHORD e2e",
+   "method_version": null,
+   "benchmark_id": "egohoir-v1-exploratory-agentic",
+   "dataset_version": "egohoir-v1",
+   "evaluator_version": null,
+   "population": 80,
+   "scores": {
+    "S": 0.3518104398702747,
+    "a": null,
+    "q": null
+   },
+   "metrics_mm": {
+    "pass_rate": 0.5875,
+    "D_N": 191.255,
+    "D_V": 90.554,
+    "D_L": 19.875,
+    "D_HO,V": 222.56,
+    "D_HO,L": 138.826
+   },
+   "metric_counts": {
+    "gate_passed": 47,
+    "gate_failed": 33
+   },
+   "per_dataset": null,
+   "verification": "paper_reported",
+   "paper_url": null,
+   "code_url": null,
+   "visualization_ids": [
+    "v2d-shared"
+   ],
+   "paper_display": {
+    "pass": "58.8",
+    "D_N": "191.3",
+    "D_V": "90.6",
+    "D_L": "19.9",
+    "D_HO,V": "222.6",
+    "D_HO,L": "138.8",
+    "S": "0.35"
+   },
+   "protocol_version": null
+  },
+  {
+   "entry_id": "robo-skills-agentic-v1",
+   "method_id": "robo-skills",
+   "method_name": "RoboSkills",
+   "method_version": null,
+   "benchmark_id": "egohoir-v1-exploratory-agentic",
+   "dataset_version": "egohoir-v1",
+   "evaluator_version": null,
+   "population": 80,
+   "scores": {
+    "S": 0.2190018048893502,
+    "a": null,
+    "q": null
+   },
+   "metrics_mm": {
+    "pass_rate": 0.3125,
+    "D_N": 122.114,
+    "D_V": 96.332,
+    "D_L": 14.929,
+    "D_HO,V": 124.116,
+    "D_HO,L": 60.629
+   },
+   "metric_counts": {
+    "gate_passed": 25,
+    "gate_failed": 55
+   },
+   "per_dataset": null,
+   "verification": "paper_reported",
+   "paper_url": null,
+   "code_url": null,
+   "visualization_ids": [],
+   "paper_display": {
+    "pass": "31.3",
+    "D_N": "122.1",
+    "D_V": "96.3",
+    "D_L": "14.9",
+    "D_HO,V": "124.1",
+    "D_HO,L": "60.6",
+    "S": "0.22"
+   },
+   "protocol_version": null
+  },
+  {
+   "entry_id": "dai-e2e-agentic-v1",
+   "method_id": "dai",
+   "method_name": "DAI e2e",
+   "method_version": null,
+   "benchmark_id": "egohoir-v1-exploratory-agentic",
+   "dataset_version": "egohoir-v1",
+   "evaluator_version": null,
+   "population": 80,
+   "scores": {
+    "S": 0.12600642211546312,
+    "a": null,
+    "q": null
+   },
+   "metrics_mm": {
+    "pass_rate": 0.2,
+    "D_N": 179.168,
+    "D_V": 94.542,
+    "D_L": 18.664,
+    "D_HO,V": 151.801,
+    "D_HO,L": 97.91
+   },
+   "metric_counts": {
+    "gate_passed": 16,
+    "gate_failed": 64
+   },
+   "per_dataset": null,
+   "verification": "paper_reported",
+   "paper_url": null,
+   "code_url": null,
+   "visualization_ids": [
+    "dai"
+   ],
+   "paper_display": {
+    "pass": "20.0",
+    "D_N": "179.2",
+    "D_V": "94.5",
+    "D_L": "18.7",
+    "D_HO,V": "151.8",
+    "D_HO,L": "97.9",
+    "S": "0.13"
+   },
+   "protocol_version": null
+  }
+ ],
+ "view": {
+  "updated": "2026-12-13"
+ }
+}

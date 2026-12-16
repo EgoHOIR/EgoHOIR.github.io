@@ -1,0 +1,95 @@
+{
+  "schema": "egohoir.website.methods.v1",
+  "notes": "Method registry. visualization_ids list only locally materialized qualitative viewers in unified_cells/; methods without a viewer entry get an empty list and must not be linked to a default viewer.",
+  "methods": [
+    {
+      "method_id": "dai",
+      "method_name": "DAI",
+      "full_name": "Do as I Do (DAI)",
+      "group": "pipeline",
+      "visualization_ids": [
+        "dai"
+      ],
+      "viewer_note": "12 HOT3D sequences materialized under unified_cells/",
+      "code_url": null,
+      "paper_url": null,
+      "runtime_clips_per_hour": 0.58
+    },
+    {
+      "method_id": "chord",
+      "method_name": "CHORD",
+      "full_name": "CHORD",
+      "group": "pipeline",
+      "visualization_ids": [
+        "v2d-shared"
+      ],
+      "viewer_note": "1 HOT3D sequence materialized under unified_cells/<sequence>/v2d-shared/",
+      "code_url": null,
+      "paper_url": null,
+      "runtime_clips_per_hour": 4.7
+    },
+    {
+      "method_id": "dyn-hamr",
+      "method_name": "Dyn-HaMR",
+      "group": "hand-estimator",
+      "visualization_ids": [],
+      "code_url": null,
+      "paper_url": null,
+      "runtime_clips_per_hour": 8.0
+    },
+    {
+      "method_id": "ace-ego-hand",
+      "method_name": "ACE-Ego-Hand",
+      "group": "hand-estimator",
+      "visualization_ids": [],
+      "code_url": null,
+      "paper_url": null,
+      "runtime_clips_per_hour": 91
+    },
+    {
+      "method_id": "mint",
+      "method_name": "MINT",
+      "group": "hand-estimator",
+      "visualization_ids": [],
+      "code_url": null,
+      "paper_url": null,
+      "runtime_clips_per_hour": 188
+    },
+    {
+      "method_id": "wilor",
+      "method_name": "WiLoR",
+      "group": "hand-estimator",
+      "visualization_ids": [],
+      "code_url": null,
+      "paper_url": null,
+      "runtime_clips_per_hour": 102
+    },
+    {
+      "method_id": "egoforce",
+      "method_name": "EgoForce",
+      "group": "hand-estimator",
+      "visualization_ids": [],
+      "code_url": null,
+      "paper_url": null,
+      "runtime_clips_per_hour": 143
+    },
+    {
+      "method_id": "agile",
+      "method_name": "AGILE",
+      "group": "agentic",
+      "visualization_ids": [],
+      "code_url": null,
+      "paper_url": null,
+      "runtime_clips_per_hour": 0.36
+    },
+    {
+      "method_id": "robo-skills",
+      "method_name": "RoboSkills",
+      "group": "agentic",
+      "visualization_ids": [],
+      "code_url": null,
+      "paper_url": null,
+      "runtime_clips_per_hour": 2.4
+    }
+  ]
+}

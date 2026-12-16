@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unified cell dataset index</title>
+<style>
+:root{--bg:#0e141d;--panel:#151d28;--panel2:#101823;--line:#26324a;--ink:#e8eefb;--muted:#93a1ba;--brand:#55b7ff;--green:#22c55e;--orange:#f59e0b;--purple:#a855f7;--cyan:#38bdf8;--red:#ff6b74}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+header{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#111823;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:17px}.h-sub{color:var(--muted);font-size:12px;margin-left:10px}.chips{display:flex;gap:6px}.chip{font-size:10px;font-weight:850;padding:4px 8px;border-radius:99px;background:#1f2b3b;color:#a7c4df}.chip.ok{color:#8ef3c5;background:#0e3b30}.chip.warn{color:#ffd89b;background:#4a3313}.chip.link{color:#9ee5ff;background:#123449;text-decoration:none}.chip.link:hover{background:#17465f}
+main{max-width:1480px;margin:0 auto;padding:24px}
+.toolbar{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+label{font-size:12px;color:var(--muted);font-weight:750}select{height:34px;min-width:280px;border:1px solid var(--line);background:#1b2734;color:#fff;border-radius:8px;padding:0 10px;font:inherit}.count{margin-left:auto;color:var(--muted);font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px}
+.card{display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:270px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 12px 28px #0005;text-decoration:none;color:inherit}
+.card:hover{border-color:#3d5778;transform:translateY(-1px)}
+.head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);background:#111923}
+.title{font-size:16px;font-weight:850}.sub{color:var(--muted);font-size:11px;margin-top:3px}.tag{font-size:10px;font-weight:850;padding:4px 8px;border-radius:99px;background:#0d3c31;color:#bdf6e5}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.metric{padding:12px 14px;border-right:1px solid var(--line)}.metric:last-child{border:0}.metric-label{font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.metric-value{font-size:15px;font-weight:820;margin-top:4px}
+.body{padding:14px 16px;display:grid;gap:10px}
+.seq-row.link{text-decoration:none;color:inherit}.seq-row.link:hover{border-color:#3d5778;background:#152234}.seq-row{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;padding:10px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px}
+.seq{font-family:ui-monospace,monospace;font-weight:850}.methods{display:flex;gap:6px;flex-wrap:wrap}.method{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:99px;font-size:10px;font-weight:850;background:#223145;color:#bcd6f3}.method.mesh{background:#0d3c31;color:#8ef3c5}.method.diag{background:#4a3313;color:#ffd89b}.method.rejected{background:#4a2020;color:#ffb4b8}.resid{color:var(--muted);font-size:11px;text-align:right;font-variant-numeric:tabular-nums}
+.empty{padding:60px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:14px}
+footer{max-width:1480px;margin:20px auto;padding:0 24px 30px;color:var(--muted);font-size:11px}
+code{font-family:ui-monospace,monospace;color:#9ecfff}
+
+.lang-switch{display:inline-flex;gap:4px;margin-left:12px}.lang-btn{height:26px;padding:0 10px;border-radius:99px;border:1px solid #8aa6c8;background:transparent;color:inherit;font-size:11px;font-weight:850;cursor:pointer}.lang-btn.active{background:#14559f;color:#fff;border-color:#14559f}
+</style>
+<script>(function(){
+ const KEY='unified_lang';
+ const dict={
+  en:{},
+  zh:{}
+ };
+ const params=new URLSearchParams(location.search);const state={lang:params.get('lang')==='zh'||params.get('lang')==='en'?params.get('lang'):(localStorage.getItem(KEY)||'en')};localStorage.setItem(KEY,state.lang);
+ function t(key){return (dict[state.lang]&&dict[state.lang][key])||document.querySelector(`[data-i18n="${key}"]`)?.dataset.i18nEn||''}
+ function apply(){
+  document.documentElement.lang=state.lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    if(!el.dataset.i18nEn)el.dataset.i18nEn=el.innerHTML;
+    el.innerHTML=state.lang==='zh'?(el.dataset.i18nZh??el.dataset.i18nEn):el.dataset.i18nEn;
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach(el=>{
+    if(!el.dataset.i18nTitleEn)el.dataset.i18nTitleEn=el.title||'';
+    el.title=el.dataset.i18nTitleZh||el.dataset.i18nTitleEn;
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+    if(!el.dataset.i18nPlaceholderEn)el.dataset.i18nPlaceholderEn=el.placeholder||'';
+    el.placeholder=el.dataset.i18nPlaceholderZh||el.dataset.i18nPlaceholderEn;
+  });
+  document.querySelectorAll('.lang-btn').forEach(x=>x.classList.toggle('active',x.dataset.lang===state.lang));
+ }
+ function set(lang){state.lang=lang;localStorage.setItem(KEY,lang);const u=new URL(location);u.searchParams.set('lang',lang);history.replaceState({},'',u);apply()}
+ function init(){const nav=document.querySelector('header');if(nav){const wrap=document.createElement('div');wrap.className='lang-switch';wrap.innerHTML='<button class="lang-btn" data-lang="en">EN</button><button class="lang-btn" data-lang="zh">中文</button>';nav.appendChild(wrap);wrap.querySelectorAll('.lang-btn').forEach(b=>b.onclick=()=>set(b.dataset.lang))}apply()}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+ window.UNIFIED_I18N={set,get lang(){return state.lang}};
+})();
+</script></head>
+<body>
+<header><div><h1 data-i18n="idxTitle" data-i18n-zh="统一可视化数据索引">Unified cell dataset index</h1><span class="h-sub" data-i18n="idxSub" data-i18n-zh="数据集 → 序列 → 方法">dataset → sequence → method</span></div><div class="chips"><a class="chip link" href="../index.html"><span data-i18n="idxHome" data-i18n-zh="← 可视化主页">← Visual home</span></a><a class="chip link" href="../leaderboard.html"><span data-i18n="idxBackLeaderboard" data-i18n-zh="← 排行榜">← Leaderboard</span></a><span class="chip ok" data-i18n="idxRegistry" data-i18n-zh="registry 已加载">registry loaded</span><span class="chip ok" data-i18n="idxWave8" data-i18n-zh="wave8 own-source × 10">wave8 own-source × 10</span></div></header>
+<main>
+ <div class="toolbar"><label for="datasetSelect" data-i18n="idxDataset" data-i18n-zh="数据集">Dataset</label><select id="datasetSelect"></select><span class="count" id="datasetCount"></span></div>
+ <div class="cards" id="cards"></div>
+ <div class="empty" id="empty" hidden data-i18n="idxEmpty" data-i18n-zh="未找到已固化的 unified-cell 数据集。">No materialized unified-cell dataset found.</div>
+</main>
+<footer>Generated from <code>unified_cells/registry.js</code>. <span data-i18n="idxFooter" data-i18n-zh="Cell 页面保持为冻结的展示证据；本索引不执行方法，也不进行排名。">Cell pages remain frozen presentation evidence; this index performs no method execution and no ranking.</span></footer>
+<script src="registry.js"></script>
+<script>
+const R=window.UNIFIED_REGISTRY,$=id=>document.getElementById(id);
+function fmtMeters(v){return (v*1000).toFixed(2)+' mm'}
+function option(v,label){return new Option(label,v)}
+function init(){const q=new URLSearchParams(location.search);const ids=R.datasets.map(d=>d.id);$('datasetSelect').append(...ids.map(d=>{const x=R.datasets.find(y=>y.id===d);return option(d,x.label+' · '+x.sequenceCount+' sequences · '+x.methodCount+' methods')}));const selected=q.get('dataset')||ids[0];if(ids.includes(selected))$('datasetSelect').value=selected;render();$('datasetSelect').onchange=()=>{const u=new URL(location);u.searchParams.set('dataset',$('datasetSelect').value);history.replaceState({},'',u);render()}}
+function card(d){const sequences=Object.values(d.sequences).sort((a,b)=>a.id.localeCompare(b.id));return `<div class="card"><div class="head"><div><div class="title">${d.label}</div><div class="sub">${d.id} · ${d.sequenceCount} sequences · ${d.methodCount} methods</div></div><a class="tag" href="dataset.html?dataset=${encodeURIComponent(d.id)}" data-i18n="idxOpenDataset" data-i18n-zh="打开数据集">open dataset</a></div><div class="metrics"><div class="metric"><div class="metric-label" data-i18n="idxSequences" data-i18n-zh="序列数">sequences</div><div class="metric-value">${d.sequenceCount}</div></div><div class="metric"><div class="metric-label" data-i18n="idxMethods" data-i18n-zh="方法数">methods</div><div class="metric-value">${d.methodCount}</div></div><div class="metric"><div class="metric-label" data-i18n="idxCells" data-i18n-zh="方法单元">cells</div><div class="metric-value">${sequences.reduce((n,s)=>n+Object.keys(s.methods).length,0)}</div></div></div><div class="body">${sequences.map(s=>{const ms=Object.values(s.methods).sort((a,b)=>({'dai':0,'v2d':1})[a.id]??2-({'dai':0,'v2d':1})[b.id]??2);return `<a class="seq-row link" href="dataset.html?dataset=${encodeURIComponent(d.id)}&sequence=${encodeURIComponent(s.id)}&method=${encodeURIComponent(ms[0]?.id||'dai')}"><span class="seq">${s.id}</span><span class="methods">${ms.map(m=>{const tier=m.registrationTier||m.registrationStatus;return `<span class="method${m.handMesh?' mesh':''}${tier.includes('REJECTED')?' rejected':''}${tier.includes('DIAGNOSTIC')?' diag':''}" title="${m.objectLabel||''} · ${m.cellStatus||''}">${m.label}${m.handMesh?' · mesh':''} · ${tier.replace('REGISTRATION_','')}</span>`}).join('')}</span><span class="resid">ICP ${fmtMeters(Math.min(...ms.map(m=>m.residualAfterM)))} min</span></a>`}).join('')}</div></div>`}
+function render(){const id=$('datasetSelect').value,d=R.datasets.find(x=>x.id===id);if(!d){$('empty').hidden=false;$('cards').innerHTML='';return}$('datasetCount').textContent=`${d.sequenceCount} sequences · ${Object.values(d.sequences).reduce((n,s)=>n+Object.keys(s.methods).length,0)} method cells`;$('cards').innerHTML=card(d);$('empty').hidden=true}
+init();
+</script>
+</body>
+</html>
