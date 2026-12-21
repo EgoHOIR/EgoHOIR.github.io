@@ -1,0 +1,312 @@
+{
+ "schema": "egohoir.website.organizer-rows.v1",
+ "benchmark_id": "egohoir-v1-native-hand",
+ "tier": "official",
+ "population": 522,
+ "generated_by": "scripts/export_organizer_rows.py",
+ "generated_utc": "2026-12-13T16:44:04+00:00",
+ "view": {
+  "key": "organizer",
+  "verification": "organizer_scored",
+  "lede": {
+   "en": "",
+   "zh": ""
+  },
+  "updated": "2026-12-11"
+ },
+ "records": {
+  "hand_scores.json": "f3aab55cc4567c5f51ea8d4ecd06ab6a89dae7111ec56a962a1194e4cbce9341"
+ },
+ "entries": [
+  {
+   "entry_id": "dai-e2e-native-hand-organizer",
+   "method_id": "dai",
+   "method_name": "DAI e2e",
+   "benchmark_id": "egohoir-v1-native-hand",
+   "benchmark_version": "v1",
+   "dataset_version": "v1",
+   "evaluator_version": "v1",
+   "protocol_version": null,
+   "population": 522,
+   "scores": {
+    "hand_score": 0.5915076460171934,
+    "a": 0.964912557985159,
+    "q": 0.6130168388028081
+   },
+   "metrics_mm": {
+    "global_mpjpe_mm": 151.4337,
+    "wrist_mpjpe_mm": 28.065
+   },
+   "metric_counts": {
+    "coverage_fraction": 0.964912557985159,
+    "coverage_unit": "hand-frame",
+    "clips_with_prediction": 508,
+    "notes": ""
+   },
+   "per_dataset": null,
+   "verification": "organizer_scored",
+   "source": {
+    "kind": "hand_reevaluation",
+    "report": "hand_scores.json",
+    "report_method": "DAI end-to-end",
+    "generated_utc": "2026-12-11T14:53:59.071218+00:00",
+    "note": ""
+   },
+   "paper_url": null,
+   "code_url": null,
+   "evaluation_date": "2026-12-11",
+   "paper_display": null,
+   "visualization_ids": [
+    "dai"
+   ]
+  },
+  {
+   "entry_id": "chord-e2e-native-hand-organizer",
+   "method_id": "chord",
+   "method_name": "CHORD e2e",
+   "benchmark_id": "egohoir-v1-native-hand",
+   "benchmark_version": "v1",
+   "dataset_version": "v1",
+   "evaluator_version": "v1",
+   "protocol_version": null,
+   "population": 522,
+   "scores": {
+    "hand_score": 0.2515982287307144,
+    "a": 0.8693783042650208,
+    "q": 0.2894001696343429
+   },
+   "metrics_mm": {
+    "global_mpjpe_mm": 466.4087,
+    "wrist_mpjpe_mm": 73.5443
+   },
+   "metric_counts": {
+    "coverage_fraction": 0.8693783042650208,
+    "coverage_unit": "hand-frame",
+    "clips_with_prediction": 472,
+    "notes": ""
+   },
+   "per_dataset": null,
+   "verification": "organizer_scored",
+   "source": {
+    "kind": "hand_reevaluation",
+    "report": "hand_scores.json",
+    "report_method": "CHORD end-to-end",
+    "generated_utc": "2026-12-11T14:53:59.071218+00:00",
+    "note": ""
+   },
+   "paper_url": null,
+   "code_url": null,
+   "evaluation_date": "2026-12-11",
+   "paper_display": null,
+   "visualization_ids": [
+    "v2d-shared"
+   ]
+  },
+  {
+   "entry_id": "dyn-hamr-native-hand-organizer",
+   "method_id": "dyn-hamr",
+   "method_name": "Dyn-HaMR",
+   "benchmark_id": "egohoir-v1-native-hand",
+   "benchmark_version": "v1",
+   "dataset_version": "v1",
+   "evaluator_version": "v1",
+   "protocol_version": null,
+   "population": 522,
+   "scores": {
+    "hand_score": 0.48694333744367435,
+    "a": 0.8943662528350496,
+    "q": 0.5444562961763302
+   },
+   "metrics_mm": {
+    "global_mpjpe_mm": 376.675,
+    "wrist_mpjpe_mm": 26.7874
+   },
+   "metric_counts": {
+    "coverage_fraction": 0.8943662528350496,
+    "coverage_unit": "hand-frame",
+    "clips_with_prediction": 504,
+    "notes": ""
+   },
+   "per_dataset": null,
+   "verification": "organizer_scored",
+   "source": {
+    "kind": "hand_reevaluation",
+    "report": "hand_scores.json",
+    "report_method": "Dyn-HaMR",
+    "generated_utc": "2026-12-11T14:53:59.071218+00:00",
+    "note": ""
+   },
+   "paper_url": null,
+   "code_url": null,
+   "evaluation_date": "2026-12-11",
+   "paper_display": null,
+   "visualization_ids": []
+  },
+  {
+   "entry_id": "ace-ego-hand-native-hand-organizer",
+   "method_id": "ace-ego-hand",
+   "method_name": "ACE-Ego-Hand",
+   "benchmark_id": "egohoir-v1-native-hand",
+   "benchmark_version": "v1",
+   "dataset_version": "v1",
+   "evaluator_version": "v1",
+   "protocol_version": null,
+   "population": 522,
+   "scores": {
+    "hand_score": 0.36815524272883887,
+    "a": 0.5977588291541872,
+    "q": 0.6158926054672731
+   },
+   "metrics_mm": {
+    "global_mpjpe_mm": 116.9193,
+    "wrist_mpjpe_mm": 40.6057
+   },
+   "metric_counts": {
+    "coverage_fraction": 0.5977588291541872,
+    "coverage_unit": "hand-frame",
+    "clips_with_prediction": 522,
+    "notes": ""
+   },
+   "per_dataset": null,
+   "verification": "organizer_scored",
+   "source": {
+    "kind": "hand_reevaluation",
+    "report": "hand_scores.json",
+    "report_method": "ACE-Ego-Hand",
+    "generated_utc": "2026-12-11T14:53:59.071218+00:00",
+    "note": ""
+   },
+   "paper_url": null,
+   "code_url": null,
+   "evaluation_date": "2026-12-11",
+   "paper_display": null,
+   "visualization_ids": []
+  },
+  {
+   "entry_id": "mint-native-hand-organizer",
+   "method_id": "mint",
+   "method_name": "MINT",
+   "benchmark_id": "egohoir-v1-native-hand",
+   "benchmark_version": "v1",
+   "dataset_version": "v1",
+   "evaluator_version": "v1",
+   "protocol_version": null,
+   "population": 522,
+   "scores": {
+    "hand_score": 0.3892664943450608,
+    "a": 0.9704443619064177,
+    "q": 0.4011219082981273
+   },
+   "metrics_mm": {
+    "global_mpjpe_mm": 215.0071,
+    "wrist_mpjpe_mm": 55.8441
+   },
+   "metric_counts": {
+    "coverage_fraction": 0.9704443619064177,
+    "coverage_unit": "hand-frame",
+    "clips_with_prediction": 522,
+    "notes": ""
+   },
+   "per_dataset": null,
+   "verification": "organizer_scored",
+   "source": {
+    "kind": "hand_reevaluation",
+    "report": "hand_scores.json",
+    "report_method": "MINT",
+    "generated_utc": "2026-12-11T14:53:59.071218+00:00",
+    "note": ""
+   },
+   "paper_url": null,
+   "code_url": null,
+   "evaluation_date": "2026-12-11",
+   "paper_display": null,
+   "visualization_ids": []
+  },
+  {
+   "entry_id": "wilor-native-hand-organizer",
+   "method_id": "wilor",
+   "method_name": "WiLoR",
+   "benchmark_id": "egohoir-v1-native-hand",
+   "benchmark_version": "v1",
+   "dataset_version": "v1",
+   "evaluator_version": "v1",
+   "protocol_version": null,
+   "population": 522,
+   "scores": {
+    "hand_score": 0.4749226393652255,
+    "a": 0.8998111284089741,
+    "q": 0.5278025847546174
+   },
+   "metrics_mm": {
+    "global_mpjpe_mm": 167.9474,
+    "wrist_mpjpe_mm": 39.0319
+   },
+   "metric_counts": {
+    "coverage_fraction": 0.8998111284089741,
+    "coverage_unit": "hand-frame",
+    "clips_with_prediction": 522,
+    "notes": {
+     "en": "The method delivers the hand's lateral position and a relative depth but no camera; the depth is converted with a focal length estimated from the video alone, not from the dataset.",
+     "zh": "该方法交付手的横向位置和相对深度，但不交付相机；深度按只从视频估计的焦距换算，不使用数据集的相机参数。"
+    }
+   },
+   "per_dataset": null,
+   "verification": "organizer_scored",
+   "source": {
+    "kind": "hand_reevaluation",
+    "report": "hand_scores.json",
+    "report_method": "WiLoR (camera estimated from the video)",
+    "generated_utc": "2026-12-11T14:53:59.071218+00:00",
+    "note": {
+     "en": "The method delivers the hand's lateral position and a relative depth but no camera; the depth is converted with a focal length estimated from the video alone, not from the dataset.",
+     "zh": "该方法交付手的横向位置和相对深度，但不交付相机；深度按只从视频估计的焦距换算，不使用数据集的相机参数。"
+    }
+   },
+   "paper_url": null,
+   "code_url": null,
+   "evaluation_date": "2026-12-11",
+   "paper_display": null,
+   "visualization_ids": []
+  },
+  {
+   "entry_id": "egoforce-native-hand-organizer",
+   "method_id": "egoforce",
+   "method_name": "EgoForce",
+   "benchmark_id": "egohoir-v1-native-hand",
+   "benchmark_version": "v1",
+   "dataset_version": "v1",
+   "evaluator_version": "v1",
+   "protocol_version": null,
+   "population": 522,
+   "scores": {
+    "hand_score": 0.30666950489306494,
+    "a": 0.8615942658901068,
+    "q": 0.3559326205313668
+   },
+   "metrics_mm": {
+    "global_mpjpe_mm": 214.5823,
+    "wrist_mpjpe_mm": 70.797
+   },
+   "metric_counts": {
+    "coverage_fraction": 0.8615942658901068,
+    "coverage_unit": "hand-frame",
+    "clips_with_prediction": 522,
+    "notes": ""
+   },
+   "per_dataset": null,
+   "verification": "organizer_scored",
+   "source": {
+    "kind": "hand_reevaluation",
+    "report": "hand_scores.json",
+    "report_method": "EgoForce",
+    "generated_utc": "2026-12-11T14:53:59.071218+00:00",
+    "note": ""
+   },
+   "paper_url": null,
+   "code_url": null,
+   "evaluation_date": "2026-12-11",
+   "paper_display": null,
+   "visualization_ids": []
+  }
+ ]
+}

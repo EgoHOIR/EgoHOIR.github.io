@@ -1,0 +1,1626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EgoHOIR | Egocentric 3D Hand-Object Interaction Benchmark</title>
+<meta name="description" content="EgoHOIR: system-level benchmark for 3D hand–object interaction recovery and reconstruction from egocentric RGB video — 522 clips, four datasets, real-to-sim robot learning.">
+<link rel="canonical" href="https://egohoir.github.io/">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EgoHOIR">
+<meta property="og:title" content="EgoHOIR | Egocentric 3D Hand-Object Interaction Benchmark">
+<meta property="og:description" content="EgoHOIR: system-level benchmark for 3D hand–object interaction recovery and reconstruction from egocentric RGB video — 522 clips, four datasets, real-to-sim robot learning.">
+<meta property="og:url" content="https://egohoir.github.io/">
+<meta property="og:image" content="https://egohoir.github.io/paper_media/teaser.jpg">
+<meta property="og:image:width" content="1800">
+<meta property="og:image:height" content="686">
+<meta property="og:image:alt" content="EgoHOIR overview: egocentric RGB video and object name input, 3D hand and object recovery, and evaluation dimensions across four datasets.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EgoHOIR | Egocentric 3D Hand-Object Interaction Benchmark">
+<meta name="twitter:description" content="EgoHOIR: system-level benchmark for 3D hand–object interaction recovery and reconstruction from egocentric RGB video — 522 clips, four datasets, real-to-sim robot learning.">
+<meta name="twitter:image" content="https://egohoir.github.io/paper_media/teaser.jpg">
+<meta name="citation_title" content="EgoHOIR: A Benchmark for Hand-Object Interaction Recovery from Egocentric Video">
+<meta name="citation_author" content="Wu, Junzhe">
+<meta name="citation_author" content="Yu, Mingrui">
+<meta name="citation_author" content="Tan, Tiao">
+<meta name="citation_author" content="Li, Zheng">
+<meta name="citation_author" content="Sun, Jiaqi">
+<meta name="citation_author" content="Chen, Bokui">
+<meta name="citation_author" content="Zuo, Xingxing">
+<meta name="citation_author" content="Cui, Hanqing">
+<meta name="citation_author" content="Jia, Yufei">
+<meta name="citation_publication_date" content="2026/12/13">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.20864">
+<meta name="citation_arxiv_id" content="2612.20864">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://egohoir.github.io/#website",
+      "url": "https://egohoir.github.io/",
+      "name": "EgoHOIR",
+      "description": "System-level benchmark for complete 3D hand–object interaction recovery and reconstruction from egocentric RGB video.",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://arxiv.org/abs/2612.20864#article",
+      "name": "EgoHOIR: A Benchmark for Hand-Object Interaction Recovery from Egocentric Video",
+      "headline": "EgoHOIR: A Benchmark for Hand-Object Interaction Recovery from Egocentric Video",
+      "url": "https://arxiv.org/abs/2612.20864",
+      "sameAs": ["https://arxiv.org/abs/2612.20864", "https://arxiv.org/pdf/2612.20864"],
+      "identifier": {"@type": "PropertyValue", "propertyID": "arXiv", "value": "2612.20864"},
+      "datePublished": "2026-12-13",
+      "description": "Egocentric human videos offer a scalable source of demonstrations for dexterous robot learning. EgoHOIR is a system-level benchmark for complete hand-object interaction recovery from egocentric RGB video, evaluating hand pose, object geometry and motion, their spatial relationships, and the availability of valid outputs across 522 clips from four public datasets.",
+      "image": "https://egohoir.github.io/paper_media/teaser.jpg",
+      "isAccessibleForFree": true,
+      "keywords": ["hand-object interaction", "egocentric video", "3D hand reconstruction", "object reconstruction", "benchmark", "real-to-sim", "robot learning"],
+      "author": [
+        {"@type": "Person", "name": "Junzhe Wu", "affiliation": {"@type": "Organization", "name": "Tsinghua University"}},
+        {"@type": "Person", "name": "Mingrui Yu", "affiliation": {"@type": "Organization", "name": "University of California, Berkeley"}},
+        {"@type": "Person", "name": "Tiao Tan", "affiliation": {"@type": "Organization", "name": "Tsinghua University"}},
+        {"@type": "Person", "name": "Zheng Li", "affiliation": {"@type": "Organization", "name": "The Hong Kong University of Science and Technology (Guangzhou)"}},
+        {"@type": "Person", "name": "Jiaqi Sun", "affiliation": {"@type": "Organization", "name": "Motphys"}},
+        {"@type": "Person", "name": "Bokui Chen", "affiliation": {"@type": "Organization", "name": "Tsinghua University"}},
+        {"@type": "Person", "name": "Xingxing Zuo", "affiliation": {"@type": "Organization", "name": "Mohamed bin Zayed University of Artificial Intelligence"}},
+        {"@type": "Person", "name": "Hanqing Cui", "affiliation": {"@type": "Organization", "name": "Motphys"}},
+        {"@type": "Person", "name": "Yufei Jia", "affiliation": {"@type": "Organization", "name": "Tsinghua University"}}
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://github.com/EgoHOIR/EgoHOIR#software",
+      "name": "egohoir-eval",
+      "description": "Public toolkit of the EgoHOIR benchmark: dataset preparation, prediction validation, submission packaging, and evaluation.",
+      "url": "https://github.com/EgoHOIR/EgoHOIR",
+      "codeRepository": "https://github.com/EgoHOIR/EgoHOIR",
+      "programmingLanguage": "Python",
+      "license": "https://opensource.org/licenses/MIT"
+    }
+  ]
+}
+</script>
+<script>try{if(localStorage.getItem('egohoir_theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<style>
+:root{
+  --ink:#202124;--sub:#303338;--muted:#3d4045;--line:#e6e7e9;--line2:#e5e7ee;
+  --blue:#4285ff;--dark:#202124;--soft:#f6f9fc;--hero-card:#f3f5f7;
+  --shadow:0 20px 65px rgba(0,0,0,.10);--radius:18px;--page:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-weight:500;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit}
+button{cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+::selection{background:#dce9ff}
+h1,h2,h3,p,figure,dl,dd,dt{margin:0}
+h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(26px,2.4vw,32px)}
+.heading p,.findings-head p,.why-lede p,.why-point p,.finding p,.method-copy p,.method-intro,.figure-body span,.card-note,.official-metric strong,.footnotes div{text-wrap:balance}
+img,video{display:block;max-width:100%}
+
+header{position:sticky;top:0;z-index:50;height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 max(4%,calc((100vw - 1290px)/2));background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border-bottom:1px solid #f1f1f1}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.045em;white-space:nowrap}
+header nav{display:flex;align-items:center;gap:29px;margin-left:auto;margin-right:16px;font-size:15px;white-space:nowrap}
+header nav a{color:#2f3237}
+header nav a:hover{color:var(--ink)}
+.lang{display:inline-flex;padding:4px;gap:4px;border:1px solid #e3e5e8;border-radius:99px;background:#fff}
+.lang button{border:0;border-radius:99px;padding:7px 11px;font-size:12px;font-weight:700;background:transparent;color:#43464b}
+.lang button.active{background:var(--dark);color:#fff}
+
+.hero{text-align:center;overflow:hidden;padding-top:54px}
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:clamp(32px,5vw,64px);max-width:min(var(--page),100% - 48px);margin:0 auto;text-align:left}
+.hero-copy{min-width:0;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.hero h1{font-size:clamp(44px,6vw,84px);letter-spacing:-.05em;line-height:1}
+.hero-sub{font-size:clamp(20px,2.2vw,30px);line-height:1.3;color:#35373b;letter-spacing:-.025em;margin:15px auto 0;max-width:27em;text-wrap:balance}
+.hero-side{display:flex;flex-direction:column;align-items:stretch;gap:14px;width:356px;padding:4px 0 4px clamp(28px,4vw,52px);border-left:1px solid var(--line)}
+.hero-circles{display:flex;align-items:center;justify-content:center;gap:16px}
+.logo-circle{position:relative;display:block;flex:0 0 68px;width:68px;height:68px;border-radius:50%;background:#fff;border:1px solid #e1e6ee;box-shadow:0 4px 14px rgba(23,35,50,.06);overflow:hidden;line-height:0;transition:.16s}
+.logo-circle:hover{border-color:#b9c6d8;box-shadow:0 8px 20px rgba(23,35,50,.10);transform:translateY(-1px)}
+.logo-circle img{display:block;width:auto;height:auto;max-width:none}
+.logo-tsinghua img{position:absolute;left:1px;top:0;height:100%}
+.logo-hkust img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:74%;width:auto;max-width:none}
+.logo-berkeley img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain}
+.hero-barlogos{display:flex;align-items:center;justify-content:center;gap:24px;min-height:30px}
+.logo-bar{display:inline-flex;align-items:center;justify-content:center;line-height:0}
+.logo-bar img{display:block;height:26px;width:auto;max-width:150px;object-fit:contain}
+.logo-bar img.logo-motphys{filter:brightness(0);height:24px}
+.hero-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.link-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border:1px solid #d9dfe7;border-radius:8px;background:#fff;color:var(--ink);font-size:12.5px;font-weight:650;line-height:1.3;text-decoration:none;white-space:nowrap;transition:.15s}
+.link-btn:hover{border-color:#9fb0c6;background:#fafcff}
+.link-btn.primary{background:#182335;border-color:#182335;color:#fff}
+.link-btn.primary:hover{opacity:.9;background:#182335;border-color:#182335}
+.link-btn.disabled{color:#9aa1ab;border-style:dashed;background:transparent;cursor:default;pointer-events:none}
+.link-btn svg{flex:0 0 14px;width:14px;height:14px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.link-btn svg.fill{fill:currentColor;stroke:none}
+.hero-tldr{max-width:940px;margin:28px auto 0;padding:0 20px;color:var(--sub);font-size:15.5px;line-height:1.65;text-wrap:balance}
+.hero-tldr b{color:var(--ink);font-weight:750;letter-spacing:.02em}
+@media(max-width:900px){
+  .hero-top{grid-template-columns:1fr;row-gap:22px}
+  .hero-side{width:100%;padding:0;border-left:0}
+  .hero-circles{justify-content:flex-start}
+  .hero-barlogos{justify-content:flex-start}
+  .hero-links{max-width:356px}
+  .logo-circle{flex-basis:58px;width:58px;height:58px}
+}
+@media(max-width:520px){
+  .hero-circles{gap:12px}
+  .logo-circle{flex-basis:52px;width:52px;height:52px}
+  .hero-links{gap:6px}
+  .link-btn{font-size:11.5px;padding:7px 7px;gap:4px}
+}
+.hero-note{max-width:710px;margin:-10px auto 0;color:var(--muted);font-size:16px}
+.hero-tools{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.view-tabs{display:inline-flex;padding:4px;gap:4px;border:1px solid #e3e5e8;border-radius:99px;background:#fff}
+.view-tabs button{border:0;border-radius:99px;padding:9px 14px;background:transparent;color:#43464b;font-size:13px;font-weight:700}
+.view-tabs button.active{background:var(--dark);color:#fff}
+.slice-tabs{display:inline-flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.slice-tabs button{border:1px solid #e3e5e8;border-radius:99px;padding:9px 13px;background:#fff;color:#43464b;font-size:13px;font-weight:650}
+.slice-tabs button.active{border-color:#b9d2ff;background:#edf4ff;color:#2457d6}
+
+.hero-show{max-width:min(var(--page),100% - 48px);margin:22px auto 0}
+.carousel{position:relative;overflow:clip;padding:22px 0 16px;perspective:1900px}
+#hero-media{position:relative;aspect-ratio:32/15;transform-style:preserve-3d;background:transparent}
+.hero-card{
+  position:absolute;left:50%;top:50%;width:83.333%;aspect-ratio:16/9;border:0;padding:0;background:none;text-align:left;
+  transform-origin:50% 50%;
+  transition:transform .68s cubic-bezier(.22,.75,.15,1),opacity .48s ease,filter .48s ease;
+  opacity:0;filter:saturate(.70) brightness(.78);pointer-events:none;visibility:hidden;
+}
+.hero-card[data-pos="0"]{transform:translate(-50%,-50%) scale(1);opacity:1;filter:none;z-index:100;pointer-events:auto;visibility:visible}
+.hero-card[data-pos="-1"]{transform:translate(calc(-50% - 50%),-50%) scale(.9);opacity:.95;filter:saturate(.8) brightness(.75);z-index:70;pointer-events:auto;visibility:visible}
+.hero-card[data-pos="1"]{transform:translate(calc(-50% + 50%),-50%) scale(.9);opacity:.95;filter:saturate(.8) brightness(.75);z-index:70;pointer-events:auto;visibility:visible}
+.hero-card-frame{display:block;position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;background:#101418;box-shadow:0 22px 72px rgba(23,35,50,.21)}
+.hero-card[data-pos="0"] .hero-card-frame{box-shadow:0 34px 105px rgba(23,35,50,.28)}
+.hero-card-frame video{width:100%;height:100%;object-fit:cover;transition:opacity .17s ease}
+.hero-card-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(0,0,0,.54));pointer-events:none}
+.fade-badge{position:absolute;left:20px;right:20px;bottom:18px;z-index:4;display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:14px;background:rgba(16,18,22,.66);color:#fff;backdrop-filter:blur(10px);font-size:13.5px;font-weight:680;line-height:1.25}
+.fade-badge i{flex:0 0 8px;width:8px;height:8px;border-radius:99px;background:#65a7ff}
+.hero-card:not([data-pos="0"]) .fade-badge{opacity:0}
+.hero-card-meta{position:absolute;left:22px;top:18px;z-index:5;display:flex;justify-content:space-between;gap:12px;align-items:baseline;opacity:0;transition:opacity .3s ease}
+.hero-card[data-pos="0"] .hero-card-meta{opacity:1}
+.hero-card-meta strong{font-size:18px;font-weight:720;letter-spacing:-.025em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero-card-meta span{color:rgba(255,255,255,.80);font-size:13.5px;font-variant-numeric:tabular-nums;text-shadow:0 1px 9px rgba(0,0,0,.35)}
+.hero-card small{position:absolute;right:22px;top:20px;z-index:5;color:rgba(255,255,255,.78);font-size:13.5px;opacity:0;transition:opacity .3s ease;text-shadow:0 1px 9px rgba(0,0,0,.35)}
+.hero-card[data-pos="0"] small{opacity:1}
+.hero-dots{display:flex;justify-content:center;gap:7px;margin-top:2px}
+.hero-dots button{width:10px;height:10px;padding:0;border:0;border-radius:99px;background:#d8dadd;transition:.2s}
+.hero-dots button[aria-selected="true"]{width:32px;background:var(--dark)}
+#hero-media.grid{position:static;aspect-ratio:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;transform:none;transform-style:flat}
+#hero-media.grid .grid-cell{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#101418;border:1px solid rgba(0,0,0,.07);box-shadow:0 12px 32px rgba(23,35,50,.10)}
+#hero-media.grid .grid-cell video{width:100%;height:100%;object-fit:cover}
+.grid-label{position:absolute;left:12px;bottom:10px;z-index:3;padding:5px 9px;border-radius:8px;background:rgba(16,18,22,.74);color:#fff;font-size:12.5px;font-weight:750}
+.fade-progress{display:none}
+.hero-replay{position:absolute;right:13px;bottom:50px;z-index:5;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:#202124;line-height:1;box-shadow:0 5px 16px rgba(0,0,0,.16);transition:.2s}
+.hero-replay{pointer-events:auto;cursor:pointer}
+.hero-replay:hover{background:#202124;color:#fff}
+
+.arrow{position:absolute;top:calc(50% + 3px);transform:translateY(-50%);z-index:120;display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 8px 28px rgba(0,0,0,.14);line-height:1;transition:.2s}
+.arrow:hover{background:#202124;color:#fff;transform:translateY(-50%) scale(1.04)}
+.arrow svg,.method-stage-nav svg,.source-controls button svg,.hero-replay svg{display:block;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.arrow svg{width:34px;height:34px}
+.method-stage-nav svg{width:30px;height:30px}
+.source-controls button svg{width:26px;height:26px}
+.hero-replay svg{width:22px;height:22px}
+.arrow.prev{left:8px}
+.arrow.next{right:8px}
+#hero-media.grid .grid-label{bottom:auto;top:10px}
+.caption{padding:14px 24px 46px;min-height:86px}
+.caption h2{font-size:29px;letter-spacing:-.025em}
+.caption p{font-size:17px;margin-top:9px;color:var(--muted)}
+
+.section{max-width:min(var(--page),100% - 48px);padding:88px 0;margin:auto}
+.section.align{border-top:1px solid var(--line);padding-top:64px}
+.heading{text-align:center;max-width:870px;margin:0 auto 50px}
+.heading p{color:var(--sub);font-size:18px;line-height:1.6;margin-top:18px}
+.stats{display:flex;justify-content:space-around;gap:25px;flex-wrap:wrap;margin:32px 0 64px}
+.stats div{text-align:center;min-width:145px}
+.stats strong{display:block;font-size:clamp(36px,4vw,49px);font-weight:550;letter-spacing:-.04em;line-height:1.1}
+.stats span{display:block;color:var(--muted);font-size:16px;margin-top:10px}
+.resource{display:block;padding:25px;border:1px solid var(--line2);border-radius:16px;background:#fff;box-shadow:0 10px 28px rgba(23,35,50,.04)}
+.resource strong{display:block;font-size:21px;letter-spacing:-.025em}
+.case-row{margin:20px auto 65px;max-width:min(var(--page),100% - 48px)}
+.method-tabs{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 auto 30px;padding:5px;border:1px solid var(--line2);border-radius:99px;background:#fff;width:max-content;max-width:100%}
+.method-tabs button{border:0;border-radius:99px;padding:10px 19px;background:transparent;color:#383b40;font-size:14px;font-weight:700;transition:.2s}
+.method-tabs button.active{background:var(--dark);color:#fff}
+.method-tabs button:not(.active):hover{background:#f2f3f5}
+.system-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:-12px auto 30px}
+.system-tabs button{border:0;border-bottom:2px solid transparent;background:none;padding:10px 18px;font-size:17px;color:#43464b;transition:.2s}
+.system-tabs button.active{color:var(--ink);border-color:var(--ink)}
+.system-tabs button:not([disabled]):hover{color:var(--ink)}
+.system-tabs button[disabled]{cursor:default;color:#a8abaf}
+.method-empty{max-width:760px;margin:0 auto 58px;padding:27px;border:1px solid var(--line2);border-radius:18px;background:#fff;text-align:center}
+.method-empty strong{display:block;font-size:20px;letter-spacing:-.02em}
+.method-empty p{margin-top:9px;color:var(--muted)}
+.method-intro{max-width:810px;margin:-14px auto 30px;text-align:center;color:var(--muted);font-size:16px}
+.row-head{max-width:min(var(--page),100% - 48px);margin:auto;padding:0 0 24px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.row-head h3{font-size:27px;font-weight:550;letter-spacing:-.03em}
+.row-controls{display:flex;gap:8px}
+.row-controls button{width:36px;height:36px;border:1px solid #e3e4e7;border-radius:50%;background:#fff;font-size:17px}
+.row-controls button:hover{background:var(--dark);color:#fff;border-color:var(--dark)}
+.method-stage{position:relative;width:100%;margin:0 auto 34px;overflow:clip;perspective:1500px}
+.method-stage-track{position:relative;width:66.666%;margin:0 auto;aspect-ratio:1}
+.method-card{position:absolute;inset:0;transform-origin:50% 50%;transition:transform .68s cubic-bezier(.22,.75,.15,1),opacity .45s ease,filter .45s ease;opacity:0;visibility:hidden;pointer-events:none}
+.method-card[data-pos="0"]{transform:translateX(0) scale(1);opacity:1;visibility:visible;z-index:10;pointer-events:auto;filter:none}
+.method-card[data-pos="-1"]{transform:translateX(-45%) scale(.9);opacity:.95;visibility:visible;z-index:5;filter:saturate(.8) brightness(.75)}
+.method-card[data-pos="1"]{transform:translateX(45%) scale(.9);opacity:.95;visibility:visible;z-index:5;filter:saturate(.8) brightness(.75)}
+.method-stage-frame{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#101418;box-shadow:0 24px 72px rgba(23,35,50,.18)}
+.method-stage-frame video{width:100%;height:100%;object-fit:cover}
+.method-stage-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 68%,rgba(0,0,0,.5));pointer-events:none}
+.method-stage-meta{position:absolute;left:18px;right:18px;bottom:16px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff;transition:opacity .4s ease}
+.method-card:not([data-pos="0"]) .method-stage-meta{opacity:0}
+.method-stage-meta strong{font-size:16px;letter-spacing:-.01em}
+.method-stage-meta span{font-size:13px;opacity:.82}
+.method-stage-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:20;display:flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:#17232e;line-height:1;box-shadow:0 8px 20px rgba(23,35,50,.22)}
+.method-stage-nav:hover{background:#fff}
+.method-stage-nav.prev{left:10px}.method-stage-nav.next{right:10px}
+.method-stage-dots{display:flex;justify-content:center;gap:6px;margin:-14px 0 28px}
+.method-stage-dots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#cbd0d6;transition:.2s}
+.method-stage-dots button[aria-selected="true"]{width:26px;background:var(--dark)}
+@media(max-width:760px){
+  .method-stage-track{width:100%}
+  .method-card[data-pos="-1"],.method-card[data-pos="1"]{opacity:0;visibility:hidden}
+}
+
+.sync-player{max-width:min(var(--page),100% - 48px);margin:0 auto 40px}
+.sync-controls{display:flex;align-items:center;gap:12px;max-width:min(760px,100%);margin:0 auto 18px;padding:9px 14px;border:1px solid var(--line2);border-radius:99px;background:#fff}
+.sync-play{flex:0 0 34px;width:34px;height:34px;border:0;border-radius:50%;background:var(--dark);color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.sync-play svg{width:16px;height:16px;display:block}
+.sync-range{flex:1;min-width:120px;accent-color:var(--dark);cursor:pointer}
+.sync-time{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:88px;text-align:right;white-space:nowrap}
+.sync-controls.stage-controls{margin:-8px auto 26px;max-width:560px;padding:8px 14px}
+.sync-grid{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:14px;max-width:100%;margin:0 auto}
+.sync-card{border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(23,35,50,.06);display:flex;flex-direction:column}
+.sync-card-head{padding:11px 13px 9px;border-bottom:1px solid var(--line2)}
+.sync-card-head strong{display:block;font-size:14.5px;font-weight:750;letter-spacing:-.015em}
+.sync-media{position:relative;aspect-ratio:1/1;background:#0b0e13;overflow:hidden}
+.sync-media video{width:100%;height:100%;object-fit:contain;display:block;cursor:pointer}
+@media(max-width:760px){.sync-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sync-time{min-width:auto;font-size:11.5px}}
+.source-visual{display:block;position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#101418;box-shadow:0 10px 26px rgba(23,35,50,.10)}
+.source-visual video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.source-card:hover .source-visual{box-shadow:0 16px 38px rgba(23,35,50,.17)}
+.source-meta span{color:var(--muted);font-size:13.5px}
+.official-board{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
+.official-metric{border:1px solid var(--line2);border-radius:14px;background:#fff;padding:15px 16px}
+.official-metric span{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.07em;font-weight:800}
+.official-metric strong{display:block;margin-top:6px;font-size:21px;letter-spacing:-.02em}
+.official-table-wrap{overflow-x:auto;border:1px solid var(--line2);border-radius:12px;background:#fff}
+.official-table{width:100%;min-width:940px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.official-table th{background:#f7f8fa;color:#3a3d42;font-size:12.5px;font-weight:650;text-transform:none;letter-spacing:0;text-align:left;padding:19px 14px;white-space:nowrap}
+.official-table td{padding:17px 14px;border-top:1px solid #eceef0;font-size:15.5px;color:#2f3237;white-space:nowrap}
+.official-table tbody tr:first-child{background:#f5f8ff}
+.official-table tbody tr:hover{background:#f7f8fa}
+.official-table .rank{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:8px;background:#eef0f4;font-weight:800}
+.official-table .rank-1{background:#d8f2e8;color:#08694f}.official-table .rank-2{background:#e6eef9;color:#255f98}
+.official-method strong{display:block}.official-method span{display:block;color:var(--muted);font-size:13.5px;margin-top:3px}
+.official-num{font-variant-numeric:tabular-nums;font-weight:650}
+.official-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:500;margin-top:2px}
+.figure-card{border:1px solid var(--line2);border-radius:18px;background:#fff;box-shadow:0 10px 30px rgba(23,35,50,.05);overflow:hidden}
+.figure-card img{width:100%;height:auto;background:#f7f8fa;object-fit:contain}
+.figure-body{padding:20px 22px;border-top:1px solid #f0f2f6}
+.figure-body strong{display:block;font-size:18px;letter-spacing:-.02em}
+.figure-body span{display:block;margin-top:7px;color:var(--muted);font-size:16px;line-height:1.6}
+.figure-wide{max-width:min(var(--page),100% - 48px);margin:0 auto 62px}
+.figure-hero{max-width:min(var(--page),100% - 48px);margin:0 auto;padding:40px 0 0}
+.figure-hero .figure-card{border:0;box-shadow:none;border-radius:22px;overflow:hidden;aspect-ratio:1299/660;background:#fff}
+.figure-hero .figure-card img{width:138.57%;max-width:none;height:auto;margin-left:-12.17%;margin-top:-1.16%}
+.figure-duo{max-width:min(var(--page),100% - 48px);margin:48px auto 18px}
+.method-figure{max-width:min(var(--page),100% - 48px);margin:0 auto}
+.method-figure .figure-card{box-shadow:none}
+.method-layout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:52px}
+.method-layout.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.method-copy{border:1px solid var(--line2);border-radius:18px;background:#fff;padding:25px;box-shadow:0 10px 30px rgba(23,35,50,.05)}
+.method-copy h3{font-size:27px;letter-spacing:-.035em}
+.method-copy p{margin-top:13px;color:var(--muted);font-size:17px}
+.method-list{display:grid;gap:0;margin-top:18px}
+.method-list div{display:grid;gap:9px;padding:18px 0;border-top:1px solid #eceef0}
+.method-list b{display:inline-flex;width:27px;height:27px;align-items:center;justify-content:center;border-radius:99px;background:#eef3ff;color:#255f98;font-size:12px}
+.method-list strong{display:block;font-size:15px}
+.method-list small{display:block;color:var(--muted);margin-top:2px}
+.board-tabs{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 0 24px;padding:5px;border:1px solid var(--line2);border-radius:99px;background:#fff;width:max-content;max-width:100%;margin-inline:auto}
+.board-tabs button{border:0;border-radius:99px;padding:10px 19px;background:transparent;color:#383b40;font-size:14px;font-weight:700;transition:.2s}
+.board-tabs button.active{background:var(--dark);color:#fff}
+.board-tabs button:not(.active):hover{background:#f2f3f5}
+.board-tabs button[hidden]{display:none}
+.board-note{margin:13px 0 0;color:var(--muted);font-size:16px;text-align:center}
+.board-note strong{color:var(--ink)}
+
+.dimensions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.dimension{padding:25px;border:1px solid var(--line2);border-radius:16px;background:#fff}
+.dimension strong{display:block;font-size:22px;letter-spacing:-.025em}
+.dimension p{margin-top:10px;color:var(--muted);font-size:16.5px;line-height:1.65}
+.dimension span{display:inline-block;margin-top:18px;color:#08775d;background:rgba(18,177,139,.10);border-radius:99px;padding:5px 10px;font-size:12px;font-weight:700}
+
+
+footer{border-top:1px solid var(--line);padding:35px max(5%,calc((100vw - 1290px)/2));display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:14px;background:#fafbfc}
+footer nav{display:flex;gap:20px}
+footer a:hover{color:var(--ink)}
+.noscript{padding:30px;text-align:center;color:#a00}
+
+@media (max-width:760px){
+  .source-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .method-list div{grid-template-columns:1fr}
+}
+@media (max-width:1000px){
+  header{height:auto;min-height:68px;flex-wrap:wrap;padding-block:10px;gap:10px}
+    header nav{gap:14px;font-size:13px;margin-right:0}
+  .dimensions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .method-layout,.method-layout.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .system-tabs button{font-size:15px;padding:9px 14px}
+  .official-board{grid-template-columns:repeat(2,1fr)}
+  #hero-media.grid{grid-template-columns:1fr}
+  .carousel{padding:12px 0;perspective:1200px}
+  #hero-media{aspect-ratio:16/9}
+  .hero-card{width:100%;height:100%;left:0;top:0;aspect-ratio:auto}
+  .hero-card[data-pos="0"]{transform:none}
+  .hero-card[data-pos="-1"],.hero-card[data-pos="1"],.hero-card[data-pos="-2"],.hero-card[data-pos="2"],.hero-card[data-pos="-3"],.hero-card[data-pos="3"]{opacity:0;visibility:hidden}
+  .fade-badge{left:12px;right:12px;bottom:12px;font-size:11.5px}
+  .hero-card:not(.active) .fade-badge{opacity:0}
+  .hero-card small{display:none}
+  .hero-card-meta strong{font-size:16px}
+  .arrow.prev{left:4px}.arrow.next{right:4px}
+}
+@media (max-width:620px){
+  header{justify-content:center}
+  header nav{width:100%;justify-content:center}
+  .lang{position:absolute;right:10px;top:10px}
+  .hero h1{font-size:48px}
+  .tabs button{padding:9px 14px;font-size:13px}
+  .caption{padding-bottom:54px}
+  .section{padding-top:68px;padding-bottom:68px}
+  .row-head{align-items:flex-start;flex-direction:column}
+  header nav{flex-wrap:wrap;gap:8px 10px;font-size:12px}
+  header nav a:last-child{display:none}
+  .dimensions{grid-template-columns:1fr}
+  .method-layout,.method-layout.three{grid-template-columns:1fr}
+  .official-board{grid-template-columns:1fr}
+  footer{flex-direction:column;align-items:center;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+.mini-flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.mini-flow .mstep{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:#f8fafc;font-size:13.5px;font-weight:650;color:#3c4043;white-space:nowrap}
+.mini-flow .mstep.gate{background:#fff5f4;border-color:#f0cdc5;color:#8c2f26}
+.mini-flow .marr{color:#a8adb4;font-size:14px}
+
+
+.hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.hero-cta a.cta{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:99px;background:#fff;border:1px solid #dfe5ec;color:#202124;font-weight:650;font-size:13px;text-decoration:none;box-shadow:0 1px 2px rgba(23,35,50,.05)}
+.hero-cta a.cta svg{flex:0 0 14px;width:14px;height:14px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hero-cta a.cta svg.fill{fill:currentColor;stroke:none}
+.hero-cta a.cta:hover{border-color:#b9c6d8}
+.hero-cta a.cta.primary{background:#182335;border-color:#182335;color:#fff}
+.hero-cta a.cta.muted{border:0;background:transparent;box-shadow:none;color:#5c6066;padding:8px 6px}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 9px;margin-right:8px;vertical-align:1px}
+.badge.official{background:#e9f7f0;color:#0b7d72;border:1px solid #c4e8dd}
+.badge.diagnostic{background:#fff4e6;color:#8a5a00;border:1px solid #f0d9ad}
+.badge.exploratory{background:#f3efff;color:#5b3fb0;border:1px solid #ded2f7}
+.diag-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.diag-panel{border:1px solid var(--line);border-radius:14px;background:#fff;padding:15px 17px;box-shadow:0 8px 30px rgba(0,0,0,.04)}
+.diag-panel h3{margin:0;font-size:15px;letter-spacing:-.02em}
+.diag-panel .mini-note{color:var(--muted);font-size:13.5px;margin:5px 0 10px}
+.step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.step-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px 18px;box-shadow:0 8px 30px rgba(0,0,0,.04)}
+.step-card .step-no{display:inline-flex;width:26px;height:26px;border-radius:8px;background:#182335;color:#fff;font-weight:800;align-items:center;justify-content:center;font-size:13px}
+.step-card h3{margin:10px 0 6px;font-size:16px;letter-spacing:-.02em}
+.step-card p{margin:0;color:var(--muted);font-size:14.5px}
+.step-card .pending-chip,.pending-chip{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:700;color:#8a5a00;background:#fff4e6;border:1px solid #f0d9ad;border-radius:99px;padding:3px 9px}
+.news-list{margin:14px 0 0;padding:0;list-style:none}
+.news-list li{display:flex;gap:14px;padding:11px 2px;border-top:1px solid var(--line);font-size:15px}
+.news-list time{color:var(--muted);min-width:92px;font-variant-numeric:tabular-nums}
+.bib{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:#f6f8fa;border:1px solid var(--line);border-radius:10px;padding:14px 16px;white-space:pre-wrap;overflow:auto}
+.btn{display:inline-block;padding:9px 16px;border-radius:9px;background:#182335;color:#fff;font-weight:700;font-size:13.5px;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:#eaf2fb;color:#1d5fa7}
+.note{color:var(--muted);font-size:15px}
+a.more{display:inline-block;padding:9px 14px;border-radius:9px;background:#eef2f6;color:#1d5fa7;font-weight:700;font-size:13px;text-decoration:none}
+a.more:hover{background:#e2eaf5}
+.viz-chip{font-size:13px;font-weight:700;color:#1d5fa7;margin-left:8px;white-space:nowrap}
+.viz-chip:hover{text-decoration:underline}
+@media(max-width:900px){.diag-grid{grid-template-columns:minmax(0,1fr)}.step-grid{grid-template-columns:1fr}.news-list li{flex-direction:column;gap:2px}}
+
+.hero-authors sup,.hero-affil sup{font-weight:700;font-size:.72em;line-height:0;vertical-align:.42em}
+.authors-bottom{max-width:min(var(--page),100% - 48px);margin:44px auto 0;padding:30px 0 4px;border-top:1px solid var(--line);text-align:left}
+.authors-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.authors-head h2{font-size:28px;letter-spacing:-.03em}
+.authors-head .hero-author-note{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5;text-align:left}
+.authors-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px;margin:22px 0 0;padding:0;list-style:none}
+.authors-grid li{display:flex;flex-direction:column;align-items:flex-start;padding-top:13px;border-top:1px solid var(--line)}
+.authors-grid strong{font-size:16.5px;font-weight:650;letter-spacing:-.015em;line-height:1.35;color:var(--ink)}
+.authors-grid strong sup{font-weight:700;font-size:.68em;line-height:0;vertical-align:.5em;margin-left:1px}
+.authors-grid .affiliation{margin-top:4px;font-size:13px;color:var(--muted);line-height:1.45}
+.authors-grid .affiliation a:hover{text-decoration:underline;text-underline-offset:2px}
+.hero-author-note{margin:0;color:var(--muted);font-size:13px;line-height:1.5;text-align:left}
+@media(max-width:900px){
+  .authors-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+}
+@media(max-width:560px){
+  .authors-grid{grid-template-columns:1fr;gap:14px}
+}
+/* citation & links block at the bottom */
+.citation-block{max-width:min(var(--page),100% - 48px);margin:26px auto 0;padding:0 0 54px}
+.citation-shell{display:block;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.citation-main{max-width:860px}
+.citation-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.citation-shell h2{margin-top:0;font-size:28px;letter-spacing:-.03em}
+.citation-note{margin-top:8px;color:var(--muted);font-size:14.5px;line-height:1.6}
+.citation-main .bib{margin-top:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.6;background:#fff;border:1px solid var(--line2);border-radius:12px;padding:14px 16px;white-space:pre-wrap;overflow:auto;color:var(--sub)}
+.cite-copy{display:inline-flex;align-items:center;gap:7px;border:1px solid #d5dce6;border-radius:9px;background:#fff;color:var(--ink);padding:6px 11px;font-size:12.5px;font-weight:700;transition:.15s}
+.cite-copy:hover{border-color:#9fb0c6;background:#fafcff}
+.cite-copy.copied{border-color:#9fd8c3;background:#eaf8f2;color:#0b7d72}
+.cite-link-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.cite-link-grid a{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line2);border-radius:12px;background:#fff;text-decoration:none;transition:.15s}
+.cite-link-grid a:hover{border-color:#b9c6d8;box-shadow:0 8px 22px rgba(23,35,50,.06)}
+.cite-link-grid strong{font-size:14px;color:var(--ink)}
+.cite-link-grid span{font-size:12.5px;color:var(--muted);line-height:1.45;text-wrap:balance}
+
+@media(max-width:560px){.cite-link-grid{grid-template-columns:1fr}}
+.hero-affil a:hover{text-decoration:underline;text-underline-offset:2px}
+.footnotes{margin-top:14px;color:var(--muted);font-size:13.5px;line-height:1.6}
+.footnotes div{display:flex;gap:8px}
+.footnotes div>span:first-child{min-width:12px;font-weight:700;color:var(--muted)}
+.footnotes sup,.official-table sup,.row-notes sup{color:var(--muted);font-weight:700}
+
+/* dark theme: colours only, no geometry */
+html[data-theme="dark"]{
+  --ink:#e6e7ea;--sub:#d3d7dd;--muted:#cfd4db;--line:#2b2f36;--line2:#333842;
+  --blue:#74a9ff;--dark:#3a3f47;--soft:#15181d;--hero-card:#15181d;
+  --shadow:0 20px 65px rgba(0,0,0,.5);
+}
+html[data-theme="dark"] body{background:#0f1115;color:var(--ink)}
+html[data-theme="dark"] .hero-sub{color:#d3d7dd}
+html[data-theme="dark"] .lang,html[data-theme="dark"] .view-tabs,html[data-theme="dark"] .slice-tabs,
+html[data-theme="dark"] .method-tabs,html[data-theme="dark"] .board-tabs,html[data-theme="dark"] .resource,
+html[data-theme="dark"] .method-empty,html[data-theme="dark"] .method-copy,html[data-theme="dark"] .official-metric,
+html[data-theme="dark"] .official-table-wrap,html[data-theme="dark"] .figure-card,html[data-theme="dark"] .diag-panel,
+html[data-theme="dark"] .step-card,html[data-theme="dark"] .row-controls button,html[data-theme="dark"] .source-controls button,
+html[data-theme="dark"] .hero-cta a.cta{background:#181b20;border-color:var(--line2);color:var(--ink)}
+html[data-theme="dark"] .hero-side{border-left-color:var(--line)}
+html[data-theme="dark"] .logo-circle{background:#fff;border-color:#3a4150;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+html[data-theme="dark"] .logo-circle img{filter:none}
+html[data-theme="dark"] .logo-bar img{filter:brightness(0) invert(1)}
+html[data-theme="dark"] .link-btn{background:#181b20;border-color:var(--line2);color:var(--ink)}
+html[data-theme="dark"] .link-btn:hover{background:#22262d;border-color:#4a5260}
+html[data-theme="dark"] .link-btn.primary{background:#dfe3e8;border-color:#dfe3e8;color:#14171c}
+html[data-theme="dark"] .link-btn.primary:hover{background:#dfe3e8;border-color:#dfe3e8}
+html[data-theme="dark"] .link-btn.disabled{background:transparent;color:#7d8592;border-color:#454c58}
+html[data-theme="dark"] .citation-main .bib,html[data-theme="dark"] .cite-link-grid a{background:#181b20;border-color:var(--line2);color:var(--sub)}
+html[data-theme="dark"] .cite-link-grid strong{color:var(--ink)}
+html[data-theme="dark"] .cite-copy{background:#181b20;border-color:var(--line2);color:var(--ink)}
+html[data-theme="dark"] .cite-copy:hover{background:#22262d;border-color:#4a5260}
+html[data-theme="dark"] .cite-copy.copied{background:#16332a;border-color:#2f5a4a;color:#7fd9ba}
+html[data-theme="dark"] .official-table th,html[data-theme="dark"] html[data-theme="dark"] .official-table th{background:#1d2127}
+html[data-theme="dark"] .official-table td{color:#e0e4e9;border-top-color:#2b2f36}
+html[data-theme="dark"] .official-table tbody tr:first-child{background:#181f2b}
+html[data-theme="dark"] .official-table tbody tr:hover{background:#1b1f25}
+html[data-theme="dark"] .official-table .rank:not(.rank-1):not(.rank-2):not(.rank-3){background:#2a2f36}
+html[data-theme="dark"] .official-table th{color:#cfd4db}
+html[data-theme="dark"] .board-tabs button:not(.active),html[data-theme="dark"] .method-tabs button:not(.active),html[data-theme="dark"] .view-tabs button:not(.active),html[data-theme="dark"] .slice-tabs button:not(.active),html[data-theme="dark"] .system-tabs button:not(.active){color:#d3d7dd}
+html[data-theme="dark"] .system-tabs button[disabled]{color:#7d8592}
+html[data-theme="dark"] html[data-theme="dark"] html[data-theme="dark"] html[data-theme="dark"] html[data-theme="dark"] html[data-theme="dark"] html[data-theme="dark"] html[data-theme="dark"] html[data-theme="dark"] .mini-flow .mstep{background:#1d2127;border-color:#333842;color:#d3d7dd}
+html[data-theme="dark"] .mini-flow .mstep.gate{background:#2a1c1a;border-color:#5a322c;color:#f0a79b}
+html[data-theme="dark"] .bib{background:#15181d;border-color:#333842;color:#d3d7dd}
+html[data-theme="dark"] .btn.ghost{background:#233247;color:#a9c8ff}
+html[data-theme="dark"] a.more{background:#22262d;color:#a9c8ff}
+html[data-theme="dark"] .hero-cta a.cta.primary{background:#dfe3e8;border-color:#dfe3e8;color:#14171c}
+html[data-theme="dark"] footer{background:#0c0e12;border-top-color:var(--line)}
+html[data-theme="dark"] .fade-progress{background:#333842}
+html[data-theme="dark"] .hero-dots button{background:#3a3f47}
+html[data-theme="dark"] .hero-dots button[aria-selected="true"]{background:#e6e7ea}
+html[data-theme="dark"] .method-stage-dots button{background:#3a3f47}
+html[data-theme="dark"] .method-stage-dots button[aria-selected="true"]{background:#e6e7ea}
+html[data-theme="dark"] .hero-replay{background:#dfe3e8;color:#14171c}
+html[data-theme="dark"] .arrow{background:#22262d;color:#e6e7ea}
+html[data-theme="dark"] .arrow:hover{background:#dfe3e8;color:#14171c}
+html[data-theme="dark"] .badge.official{background:#16332a;color:#7fd9ba;border-color:#2f5a4a}
+html[data-theme="dark"] .sync-card,html[data-theme="dark"] .sync-controls{background:#181b20;border-color:var(--line2)}
+html[data-theme="dark"] .sync-card-head{border-bottom-color:var(--line2)}
+html[data-theme="dark"] .source-stat.hot3d{background:linear-gradient(135deg,#1a2436,#20304a)}
+html[data-theme="dark"] .source-stat.hoi4d{background:linear-gradient(135deg,#152720,#1a3329)}
+html[data-theme="dark"] .source-stat.h2o{background:linear-gradient(135deg,#2a2114,#33291a)}
+html[data-theme="dark"] .source-stat.fpha{background:linear-gradient(135deg,#231d33,#2c2440)}
+html[data-theme="dark"] .source-stat strong{color:#f0f3f7}
+html[data-theme="dark"] .badge.diagnostic{background:#332a17;color:#e8b96b;border-color:#5a4726}
+html[data-theme="dark"] .badge.exploratory{background:#26203a;color:#b7a3f0;border-color:#453a6b}
+
+
+#richness{padding-top:52px;padding-bottom:48px}
+#richness .heading{margin-bottom:26px}
+#showcase-rows{display:flex;flex-direction:column;gap:12px}
+.source-row{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:10px;align-items:stretch;margin:0}
+.source-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;min-width:0}
+.source-card{min-width:0;display:block;border:0;padding:0;background:none}
+.source-visual{display:block;position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#101418;box-shadow:0 8px 22px rgba(23,35,50,.09)}
+.source-visual video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.source-card:hover .source-visual{box-shadow:0 14px 32px rgba(23,35,50,.16)}
+.source-stat{border-radius:12px;padding:8px 4px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(23,35,50,.07);border-top:3px solid transparent;overflow:hidden}
+.source-stat strong{writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;line-height:1;font-size:20px;font-weight:750;letter-spacing:.02em;color:var(--ink)}
+.source-stat.hot3d{background:linear-gradient(135deg,#eef4ff,#d6e5fd);border-top-color:#4285ff}
+.source-stat.hoi4d{background:linear-gradient(135deg,#e9f7f0,#d0edde);border-top-color:#0f9d8f}
+.source-stat.h2o{background:linear-gradient(135deg,#fff4e6,#ffe2c4);border-top-color:#f29900}
+.source-stat.fpha{background:linear-gradient(135deg,#f3efff,#e2d8fc);border-top-color:#7c5cd6}
+.source-stat.hot3d .stat-clips{color:#2563c9}
+.source-stat.hoi4d .stat-clips{color:#0b7d72}
+.source-stat.h2o .stat-clips{color:#c77800}
+.source-stat.fpha .stat-clips{color:#6446c8}
+
+/* motivation & findings */
+.why-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;padding:42px 46px;border:1px solid #e2eaf7;border-radius:26px;background:linear-gradient(135deg,#f5f9ff 0%,#fff 55%,#f8f5ff 100%);box-shadow:0 18px 50px rgba(23,35,50,.05)}
+.why-lede h2{margin-top:0;font-size:clamp(30px,3.2vw,42px);letter-spacing:-.045em;line-height:1.08}
+.why-lede p{margin-top:16px;color:var(--sub);font-size:16.5px;line-height:1.78}
+.why-points{display:flex;flex-direction:column;justify-content:center}
+.why-point{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid #e4ebf5}
+.why-point:first-child{border-top:0;padding-top:0}
+.why-point:last-child{padding-bottom:0}
+.why-point .idx{display:inline-flex;align-items:center;justify-content:center;width:34px;height:26px;border-radius:99px;background:#e8f1ff;color:#2457d6;font-size:11.5px;font-weight:800;margin-top:2px}
+.why-point h3{font-size:18px;letter-spacing:-.02em;line-height:1.35}
+.why-point p{margin-top:5px;color:var(--muted);font-size:14.5px;line-height:1.68}
+.findings-head{max-width:820px;margin:0 0 28px}
+.findings-head h2{margin-top:0;font-size:clamp(30px,3.2vw,42px);letter-spacing:-.045em;line-height:1.08}
+.findings-head p{margin-top:14px;color:var(--sub);font-size:17px;line-height:1.65}
+.findings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.finding{position:relative;border:1px solid var(--line2);border-radius:20px;background:#fff;padding:24px 26px 22px 28px;box-shadow:0 14px 40px rgba(23,35,50,.055);overflow:hidden}
+.finding::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#4285ff}
+.finding:nth-child(2)::before{background:#0f9d8f}
+.finding:nth-child(3)::before{background:#f29900}
+.finding:nth-child(4)::before{background:#7c5cd6}
+.finding .num{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#2563c9;background:#eef4ff;border-radius:99px;padding:4px 10px;line-height:1.2}
+.finding:nth-child(2) .num{color:#0b7d72;background:#e9f7f0}
+.finding:nth-child(3) .num{color:#a86500;background:#fff4e6}
+.finding:nth-child(4) .num{color:#5b3fb0;background:#f3efff}
+.finding h3{margin-top:12px;font-size:19px;letter-spacing:-.02em;line-height:1.35}
+.finding p{margin-top:8px;color:var(--muted);font-size:15px;line-height:1.72}
+.finding p + p{margin-top:9px}
+.finding p b{color:var(--ink);font-weight:700}
+.finding-note{margin-top:20px;padding:18px 22px;border-radius:16px;border:1px solid #dfe8f7;border-left:4px solid #4285ff;background:linear-gradient(90deg,#f3f8ff,#f8f5ff);color:var(--sub);font-size:15.5px;line-height:1.7}
+@media(max-width:900px){
+  .why-shell{grid-template-columns:1fr;gap:28px;padding:30px 26px}
+  .why-point:first-child{border-top:1px solid #e4ebf5;padding-top:18px}
+  .findings{grid-template-columns:1fr}
+}
+html[data-theme="dark"] .why-shell{background:linear-gradient(135deg,#171c26,#121419 55%,#1b1728);border-color:#2b3340;box-shadow:none}
+html[data-theme="dark"] .why-point{border-top-color:#2b3340}
+html[data-theme="dark"] .why-point:first-child{border-top-color:transparent}
+html[data-theme="dark"] .why-point .idx{background:#233247;color:#a9c8ff}
+html[data-theme="dark"] .finding{background:#181b20;border-color:var(--line2)}
+html[data-theme="dark"] .finding .num{background:#233247;color:#a9c8ff}
+html[data-theme="dark"] .finding-note{background:linear-gradient(90deg,#18202d,#1c1828);border-color:#2b3340;border-left-color:#74a9ff}
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+
+<main>
+<section class="hero" id="overview">
+  <div class="hero-top">
+    <div class="hero-copy">
+      <h1>EgoHOIR</h1>
+      <p class="hero-sub" data-i18n data-en="A Benchmark for Hand–Object Interaction Recovery from Egocentric Video" data-zh="面向第一人称视频的手–物交互恢复基准">A Benchmark for Hand–Object Interaction Recovery from Egocentric Video</p>
+    </div>
+    <aside class="hero-side" aria-label="Affiliations and links">
+      <div class="hero-circles" aria-label="Affiliations">
+        <a class="logo-circle logo-tsinghua" href="https://www.tsinghua.edu.cn" target="_blank" rel="noopener noreferrer" aria-label="Tsinghua University"><img src="assets/affiliations/tsinghua.png" alt="Tsinghua University"></a>
+        <a class="logo-circle logo-berkeley" href="https://www.berkeley.edu" target="_blank" rel="noopener noreferrer" aria-label="University of California, Berkeley"><img src="assets/affiliations/berkeley-seal.svg" alt="University of California, Berkeley"></a>
+        <a class="logo-circle logo-hkust" href="https://www.hkust-gz.edu.cn/" target="_blank" rel="noopener noreferrer" aria-label="The Hong Kong University of Science and Technology (Guangzhou)"><img src="assets/affiliations/hkust-gz-emblem.png" alt="The Hong Kong University of Science and Technology (Guangzhou)"></a>
+      </div>
+      <div class="hero-barlogos" aria-label="Affiliations">
+        <a class="logo-bar" href="https://www.motphys.com" target="_blank" rel="noopener noreferrer" aria-label="Motphys"><img class="logo-motphys" src="assets/affiliations/motphys.svg" alt="Motphys"></a>
+        <a class="logo-bar" href="https://mbzuai.ac.ae" target="_blank" rel="noopener noreferrer" aria-label="Mohamed bin Zayed University of Artificial Intelligence"><img src="assets/affiliations/mbzuai.png" alt="Mohamed bin Zayed University of Artificial Intelligence"></a>
+      </div>
+      <div class="hero-links" aria-label="Project links">
+        <a class="link-btn primary" href="https://github.com/EgoHOIR/EgoHOIR" target="_blank" rel="noopener noreferrer"><svg class="fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>
+        <a class="link-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeUbbw3ZUBiHxwHdXaFiCBV2E1_sadKvu1mtPHKzLoEZgmikg/viewform" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M9 2h5v5M14 2L7.5 8.5"/></svg><span data-i18n data-en="Submit" data-zh="提交">Submit</span></a>
+        <a class="link-btn" href="https://arxiv.org/pdf/2612.20864" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h7l3 3v8H3z"/><path d="M10 2.5v3h3M5.5 8.5h5M5.5 11h5"/></svg><span>arXiv</span></a>
+      </div>
+    </aside>
+  </div>
+  <p class="hero-tldr" data-i18n data-en="&lt;b&gt;TL;DR&lt;/b&gt; — existing benchmarks mostly test components or assume object annotations. EgoHOIR is a system-level 522-clip benchmark: given an egocentric RGB video and an object name, a system must recover 3D hands, object geometry and motion, and their interaction, scored on accuracy and availability across four datasets." data-zh="&lt;b&gt;TL;DR&lt;/b&gt; — 现有基准多评测单个环节，或假定已有物体标注。EgoHOIR 是 522 片段的系统级基准：仅给第一视角 RGB 视频和物体名，系统需恢复三维手部、物体几何与运动及二者的交互，并按精度和可得性在四个数据集上评分。"><b>TL;DR</b> — existing benchmarks mostly test components or assume object annotations. EgoHOIR is a system-level 522-clip benchmark: given an egocentric RGB video and an object name, a system must recover 3D hands, object geometry and motion, and their interaction, scored on accuracy and availability across four datasets.</p>
+  <div class="hero-tools">
+    <div class="view-tabs" role="tablist" aria-label="Hero presentation mode">
+      <button type="button" id="mode-fade" class="active" role="tab" aria-selected="true" data-i18n data-en="Card carousel" data-zh="卡片轮播">Card carousel</button>
+      <button type="button" id="mode-grid" role="tab" aria-selected="false" data-i18n data-en="2 × 2 grid" data-zh="2 × 2 网格">2 × 2 grid</button>
+    </div>
+  </div>
+  <div class="hero-show">
+  <div class="carousel" id="carousel" tabindex="0" aria-roledescription="carousel">
+    <div id="hero-media"></div>
+    <button class="arrow prev" id="prev" aria-label="Previous slice" data-i18n-aria data-en-aria="Previous slice" data-zh-aria="上一个片段"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4l-8 8 8 8"/></svg></button>
+    <button class="arrow next" id="next" aria-label="Next slice" data-i18n-aria data-en-aria="Next slice" data-zh-aria="下一个片段"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></button>
+  </div>
+  <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Slice position"></div>
+  </div>
+</section>
+
+<section class="figure-hero">
+  <article class="figure-card"><img src="paper_media/teaser.jpg" alt="EgoHOIR benchmark overview: an egocentric RGB video and object name are turned into a hand–object interaction trajectory for robot retargeting, evaluated on 522 clips from HOT3D, HOI4D, H2O and FPHA." loading="lazy"></article>
+</section>
+
+
+<section class="section" id="why">
+  <div class="why-shell">
+    <div class="why-lede">
+      <h2 data-i18n data-en="Why EgoHOIR?" data-zh="为什么做 EgoHOIR？">Why EgoHOIR?</h2>
+      <p data-i18n data-en="Egocentric human videos are a scalable source of demonstrations for dexterous robot learning. Turning them into 3D interaction data for simulation, policy learning and analysis requires recovering the hands, the manipulated object, and how they move relative to each other. Existing benchmarks mostly test individual components or assume object annotations such as masks or 3D models; it remains unclear whether complete recovery pipelines work reliably across diverse, uncurated videos." data-zh="第一人称人类视频为灵巧机器人学习提供了可规模化扩展的示范数据来源。要把这些视频转化为可用于仿真、策略学习与分析的三维交互数据，需要同时恢复手部、被操作物体，以及二者之间的相对运动。现有基准大多只评测单个环节，或假定已经给定物体掩码、三维模型等标注；完整恢复流水线能否在不同来源、未经整理的第一人称视频上稳定工作，仍缺少系统检验。">Egocentric human videos are a scalable source of demonstrations for dexterous robot learning. Turning them into 3D interaction data requires recovering the hands, the manipulated object, and how they move relative to each other. Existing benchmarks mostly test individual components or assume object annotations such as masks or 3D models.</p>
+      <p data-i18n data-en="EgoHOIR is a system-level benchmark for complete hand–object interaction recovery. Starting from an egocentric RGB video and an object name, it evaluates 21-joint hand pose, object geometry and per-frame 6D motion, hand–object spatial relationships, and whether valid outputs are produced at all — on one fixed population of 522 clips from four public datasets." data-zh="EgoHOIR 是一个面向完整手–物交互恢复的系统级基准。它从第一人称 RGB 视频和物体名称出发，在来自四个公开数据集的固定 522 个片段上，统一评测 21 关节手部姿态、物体几何与逐帧 6D 运动、手–物空间关系，以及方法是否真的产出了可用结果。">EgoHOIR is a system-level benchmark for complete hand–object interaction recovery — evaluating hand pose, object geometry and motion, hand–object relationships, and output availability on one fixed 522-clip population.</p>
+    </div>
+    <div class="why-points">
+      <article class="why-point">
+        <span class="idx">01</span>
+        <div>
+          <h3 data-i18n data-en="Not only hands, not only objects" data-zh="不只是手，也不只是物体">Not only hands, not only objects</h3>
+          <p data-i18n data-en="Benchmarks often evaluate hand pose or object reconstruction in isolation. A method can recover each component plausibly yet fail to place them in a shared space or preserve their contact over time. EgoHOIR makes the hand–object interaction a first-class evaluation target." data-zh="现有基准往往把手部姿态或物体重建分开评测。方法可能对每个部件都给出看似合理的结果，却无法把它们放进同一空间，或无法保持随时间变化的接触关系。EgoHOIR 把手–物交互本身作为核心评测对象。">Benchmarks often evaluate hand pose or object reconstruction in isolation. A method can recover each component plausibly yet fail to place them in a shared space or preserve their contact over time. EgoHOIR makes the hand–object interaction a first-class evaluation target.</p>
+        </div>
+      </article>
+      <article class="why-point">
+        <span class="idx">02</span>
+        <div>
+          <h3 data-i18n data-en="From RGB video to complete hand–object interaction" data-zh="从 RGB 视频到完整手–物交互">From RGB video to complete hand–object interaction</h3>
+          <p data-i18n data-en="Given an egocentric RGB video and an object name, a system must recover 3D hands, object geometry and motion, and their relative geometry — without masks, depth, camera intrinsics or pre-scanned object models. The benchmark evaluates the complete recovery path rather than an isolated stage." data-zh="仅给定第一人称 RGB 视频和物体名称，系统需要恢复三维手部、物体几何与运动，以及二者之间的相对关系——不使用掩码、深度、相机内参或预扫描物体模型。基准评测的是完整恢复路径，而不是孤立环节。">Given an egocentric RGB video and an object name, a system must recover 3D hands, object geometry and motion, and their relative geometry — without masks, depth, camera intrinsics or pre-scanned object models. The benchmark evaluates the complete recovery path rather than an isolated stage.</p>
+        </div>
+      </article>
+      <article class="why-point">
+        <span class="idx">03</span>
+        <div>
+          <h3 data-i18n data-en="Four complementary datasets, one common evaluation" data-zh="四个互补数据集，同一套评测">Four complementary datasets, one common evaluation</h3>
+          <p data-i18n data-en="The clips come from HOT3D, HOI4D, H2O and FPHA, spanning egocentric manipulation, object-centric indoor scenes, tabletop actions and first-person activity. Evaluating across cameras, resolutions, frame rates and interaction types exposes whether a method generalizes beyond a single collection setup." data-zh="评测片段来自 HOT3D、HOI4D、H2O 和 FPHA，覆盖第一人称操作、以物体为中心的室内场景、桌面动作和第一人称活动。跨相机、分辨率、帧率和交互类型的统一评测，可以检验方法是否真正泛化到单一采集设置之外。">The clips come from HOT3D, HOI4D, H2O and FPHA, spanning egocentric manipulation, object-centric indoor scenes, tabletop actions and first-person activity. Evaluating across cameras, resolutions, frame rates and interaction types exposes whether a method generalizes beyond a single collection setup.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section align" id="richness">
+  <div class="heading">
+    <h2 data-i18n data-en="Four complementary datasets." data-zh="四个互补的数据集。">Four complementary datasets.</h2>
+    <p data-i18n data-en="The benchmark spans egocentric manipulation, object-centric indoor scenes, tabletop actions, and first-person activity." data-zh="基准覆盖第一人称操作、物体中心室内场景、桌面动作和第一人称活动。">The benchmark spans egocentric manipulation, object-centric indoor scenes, tabletop actions, and first-person activity.</p>
+  </div>
+  <div id="showcase-rows"></div>
+</section>
+
+<section class="section" id="explore" style="padding-left:0;padding-right:0">
+  <span id="gallery"></span>
+  <div class="heading">
+    <h2 data-i18n data-en="Explore method outputs." data-zh="浏览方法输出。">Explore method outputs.</h2>
+    <p data-i18n data-en="Switch between hand-only recovery, complete hand–object recovery, and exploratory agentic recovery." data-zh="在纯手部恢复、完整手–物恢复和探索性 agentic 恢复之间切换。">Switch between hand-only recovery, complete hand–object recovery, and exploratory agentic recovery.</p>
+  </div>
+  <div class="method-tabs" id="method-tabs" role="tablist" aria-label="Method output group"></div>
+  <div class="system-tabs" id="method-systems" role="tablist" aria-label="Method"></div>
+  <div id="method-panel" role="tabpanel"></div>
+</section>
+
+<section class="section align" id="method">
+  <div class="heading">
+    <h2 data-i18n data-en="What the benchmark measures." data-zh="基准评测什么。">What the benchmark measures.</h2>
+    <p data-i18n data-en="A system receives an egocentric RGB video and an object name, and returns 3D hands and a metric object mesh. EgoHOIR scores the hands, the object, and their interaction." data-zh="系统接收第一视角 RGB 视频和物体名称，输出三维手部和米制物体网格。EgoHOIR 对手部、物体及二者的交互进行评分。">A system receives an egocentric RGB video and an object name, and returns 3D hands and a metric object mesh.</p>
+  </div>
+  <div class="method-layout three">
+    <aside class="method-copy">
+      <h3 data-i18n data-en="Hands" data-zh="手部">Hands</h3>
+      <p data-i18n data-en="Coverage, global pose, and wrist-relative articulation." data-zh="覆盖率、全局位姿和腕相对关节。">Coverage, global pose, and wrist-relative articulation.</p>
+    </aside>
+    <aside class="method-copy">
+      <h3 data-i18n data-en="Object" data-zh="物体">Object</h3>
+      <p data-i18n data-en="Object grounding, shape, scale, and motion in one coordinate frame." data-zh="在同一坐标系下检查物体 grounding、形状、尺度和运动。">Object grounding, shape, scale, and motion in one coordinate frame.</p>
+    </aside>
+    <aside class="method-copy">
+      <h3 data-i18n data-en="Interaction" data-zh="交互">Interaction</h3>
+      <p data-i18n data-en="Relative hand–object displacement and separation." data-zh="手–物相对位移与分离。">Relative hand–object displacement and separation.</p>
+    </aside>
+  </div>
+  <article class="figure-card" style="margin-top:34px">
+    <img src="paper_media/method.jpg" alt="EgoHOIR evaluation pipeline: RGB video and object name produce 21 hand joints, an object mesh and per-frame object poses, followed by scale alignment and ICP registration against ground truth, a geometric pass/reject gate, and hand, object and interaction scores." loading="lazy">
+    <div class="figure-body">
+      <strong data-i18n data-en="Evaluation pipeline" data-zh="评测流程">Evaluation pipeline</strong>
+      <div class="mini-flow">
+        <span class="mstep" data-i18n data-en="RGB + object name" data-zh="RGB + 物体名称">RGB + object name</span>
+        <span class="marr">→</span>
+        <span class="mstep" data-i18n data-en="hands · 21 joints + object mesh" data-zh="手部 · 21 关节 + 物体 mesh">hands · 21 joints + object mesh</span>
+        <span class="marr">→</span>
+        <span class="mstep" data-i18n data-en="scale align + ICP · vs GT" data-zh="尺度对齐 + ICP · vs GT">scale align + ICP · vs GT</span>
+        <span class="marr">→</span>
+        <span class="mstep gate" data-i18n data-en="gate: pass / reject · 0" data-zh="门控：通过 / 拒绝 · 0 分">gate: pass / reject · 0</span>
+        <span class="marr">→</span>
+        <span class="mstep" data-i18n data-en="score: hand · object · interaction" data-zh="评分：手部 · 物体 · 交互">score: hand · object · interaction</span>
+      </div>
+    </div>
+  </article>
+  <p style="margin-top:16px"><a class="more" href="benchmark.html"><span data-i18n data-en="Metrics &amp; protocol →" data-zh="指标与协议 →">Metrics &amp; protocol →</span></a></p>
+</section>
+
+
+<section class="section align" id="findings">
+  <div class="findings-head">
+    <h2 data-i18n data-en="What EgoHOIR finds." data-zh="EgoHOIR 的发现。">What EgoHOIR finds.</h2>
+    <p data-i18n data-en="Evaluating the complete recovery path reveals gaps that component benchmarks do not show — in coverage, interaction fidelity and efficiency." data-zh="对完整恢复路径的评测，揭示了单部件评测看不到的差距——覆盖率、交互保真度与计算效率。">Evaluating the complete recovery path reveals gaps that component benchmarks do not show — in coverage, interaction fidelity and efficiency.</p>
+  </div>
+  <div class="findings">
+    <article class="finding">
+      <span class="num">01</span>
+      <h3 data-i18n data-en="Quality ≠ coverage" data-zh="质量 ≠ 覆盖率">Quality ≠ coverage</h3>
+      <p data-i18n data-en="A system can achieve higher conditional quality on accepted clips while covering fewer clips. On the hand–object track, CHORD e2e passes 52.7% of clips but has lower conditional quality (q = 0.512), whereas DAI e2e passes 24.3% yet reaches q = 0.645 on its accepted clips. High quality ≠ high coverage, and reporting only S hides this trade-off." data-zh="系统可以在通过的片段上取得更高的条件质量，但覆盖的片段更少。在手–物赛道，CHORD e2e 通过 52.7% 的片段，条件质量 q = 0.512；DAI e2e 只通过 24.3% 的片段，但在通过的片段上 q = 0.645。质量 ≠ 覆盖率，仅看总分 S 会掩盖这一权衡。">A system can achieve higher conditional quality on accepted clips while covering fewer clips. On the hand–object track, CHORD e2e passes 52.7% of clips but has lower conditional quality (q = 0.512), whereas DAI e2e passes 24.3% yet reaches q = 0.645 on its accepted clips. High quality ≠ high coverage, and reporting only S hides this trade-off.</p>
+    </article>
+    <article class="finding">
+      <span class="num">02</span>
+      <h3 data-i18n data-en="Interaction accuracy remains limited" data-zh="交互精度仍然有限">Interaction accuracy remains limited</h3>
+      <p data-i18n data-en="On the accepted clips of the hand–object track, mean hand–object displacement errors remain 158.5–249.9 mm and relative distance errors 97.0–156.8 mm for DAI e2e and CHORD e2e. Passing the geometric gate validates object geometry but does not guarantee accurate contact-level interaction." data-zh="在手–物赛道通过门控的片段上，DAI e2e 与 CHORD e2e 的手–物相对位移误差仍为 158.5–249.9 mm，相对距离误差为 97.0–156.8 mm。通过几何门控说明物体几何有效，但并不意味着达到准确的接触级交互。">On the accepted clips of the hand–object track, mean hand–object displacement errors remain 158.5–249.9 mm and relative distance errors 97.0–156.8 mm for DAI e2e and CHORD e2e. Passing the geometric gate validates object geometry but does not guarantee accurate contact-level interaction.</p>
+    </article>
+    <article class="finding">
+      <span class="num">03</span>
+      <h3 data-i18n data-en="Agentic workflows show targeted gains" data-zh="Agentic 流程带来局部增益">Agentic workflows show targeted gains</h3>
+      <p data-i18n data-en="&lt;b&gt;AGILE&lt;/b&gt; uses a VLM agent to coordinate tools and revise object generation, raising gate pass to 71.3% and S to 0.373 on 80 clips. &lt;b&gt;RoboSkills&lt;/b&gt; adds iterative agent workflows, reaching q = 0.701 (pass 31.3%); &lt;b&gt;AgentSTAR&lt;/b&gt; uses analysis-by-synthesis (median D_V = 35.3 mm on 20 object-only clips). Agentic recovery remains exploratory but promising as cost drops." data-zh="&lt;b&gt;AGILE&lt;/b&gt; 用 VLM agent 协调工具并修正物体生成，在 80 片段上将门控通过率提升到 71.3%、S 达到 0.373。&lt;b&gt;RoboSkills&lt;/b&gt; 通过 agent 工作流迭代精炼，取得最高 q = 0.701（通过率 31.3%）；&lt;b&gt;AgentSTAR&lt;/b&gt; 用 analysis-by-synthesis 优化物体形状与位姿（20 个纯物体片段中位 D_V = 35.3 mm）。Agentic 恢复仍属探索，但随着成本下降有望成为关键组件。"><b>AGILE</b> uses a VLM agent to coordinate tools and revise object generation, raising gate pass to 71.3% and S to 0.373 on 80 clips. <b>RoboSkills</b> adds iterative agent workflows, reaching q = 0.701 (pass 31.3%); <b>AgentSTAR</b> uses analysis-by-synthesis (median D_V = 35.3 mm on 20 object-only clips). Agentic recovery remains exploratory but promising as cost drops.</p>
+    </article>
+    <article class="finding">
+      <span class="num">04</span>
+      <h3 data-i18n data-en="Computational cost remains high" data-zh="计算成本仍然很高">Computational cost remains high</h3>
+      <p data-i18n data-en="Complete pipelines are far slower than hand-only estimators: on one RTX 5090, hand-only methods process 8–188 clips/hour, CHORD 4.7, DAI 0.58, and AGILE 0.36. Faster hand-only estimators do not recover object geometry or interaction, so efficient complete recovery is a prerequisite for scaling real-to-sim data." data-zh="完整流水线远慢于纯手部估计器：在单张 RTX 5090 上，纯手部方法可处理 8–188 片段/小时，CHORD 为 4.7，DAI 为 0.58，AGILE 为 0.36。纯手部估计器更快，但不恢复物体几何或交互；要实现规模化的 real-to-sim 数据生成，必须提升完整恢复的效率。">Complete pipelines are far slower than hand-only estimators: on one RTX 5090, hand-only methods process 8–188 clips/hour, CHORD 4.7, DAI 0.58, and AGILE 0.36. Faster hand-only estimators do not recover object geometry or interaction, so efficient complete recovery is a prerequisite for scaling real-to-sim data.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section align" id="leaderboard">
+  <div class="heading">
+    <h2><span data-i18n data-en="Leaderboard." data-zh="排行榜。">Leaderboard.</span></h2>
+    <p><span id="board-lede">—</span></p>
+  </div>
+  <div class="board-tabs" role="tablist" aria-label="Leaderboard track">
+    <button type="button" class="active" data-preview-track="native_hand" role="tab" aria-selected="true" data-i18n data-en="Hand-only" data-zh="纯手部">Hand-only</button>
+    <button type="button" data-preview-track="native_hoi" role="tab" aria-selected="false" data-i18n data-en="Hand–Object" data-zh="手–物">Hand–Object</button>
+    <button type="button" data-preview-track="exploratory_agentic" role="tab" aria-selected="false" data-i18n data-en="Agentic" data-zh="Agentic">Agentic</button>
+  </div>
+  <div class="official-board">
+    <div class="official-metric"><span data-i18n data-en="Population" data-zh="样本数">Population</span><strong id="official-population">—</strong></div>
+    <div class="official-metric"><span data-i18n data-en="Track" data-zh="赛道">Track</span><strong id="official-scope">—</strong></div>
+    <div class="official-metric"><span id="official-leader-label">Leader</span><strong id="official-leader">—</strong></div>
+    <div class="official-metric"><span id="official-highlight-label">Highlight</span><strong id="official-highlight">—</strong></div>
+  </div>
+  <div class="official-table-wrap">
+    <table class="official-table">
+      <thead id="board-head"></thead>
+      <tbody id="board-body"></tbody>
+    </table>
+  </div>
+  <div class="footnotes" id="board-footnotes"></div>
+  <p style="margin-top:16px"><a class="more" href="leaderboard.html"><span data-i18n data-en="Open the full leaderboard →" data-zh="打开完整排行榜 →">Open the full leaderboard →</span></a></p>
+</section>
+
+
+<section class="section align" id="unified-control">
+  <div class="heading">
+    <h2 data-i18n data-en="Qualitative results." data-zh="定性结果。">Qualitative results.</h2>
+  </div>
+  <div style="border:1px solid #e6e7e9;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 8px 30px rgba(0,0,0,.05)">
+    <iframe id="ucFrame" src="unified-control-embed.html?v=20261214a" title="Qualitative results showcase" loading="lazy" style="display:block;width:100%;height:1200px;border:0"></iframe>
+  </div>
+  <script>
+  (function(){var f=document.getElementById('ucFrame');
+   window.addEventListener('message',function(e){if(e.data&&e.data.type==='uc-height'&&f&&e.source===f.contentWindow){f.style.height=Math.max(600,e.data.h+16)+'px'}});
+   f.addEventListener('load',function(){try{f.contentWindow.postMessage({type:'uc-ping'},'*')}catch(e){}});})();
+  </script>
+  <p style="margin-top:16px"><a class="more" href="qualitative.html"><span data-i18n data-en="Open the qualitative results page →" data-zh="打开定性结果页 →">Open the qualitative results page →</span></a></p>
+</section>
+
+<section class="authors-bottom" aria-label="Authors and affiliations">
+  <div class="authors-head">
+    <h2 data-i18n data-en="Authors." data-zh="作者。">Authors.</h2>
+    <p class="hero-author-note" data-i18n data-en="* Equal contribution. † Corresponding authors." data-zh="* 共同一作。† 通讯作者。">* Equal contribution. † Corresponding authors.</p>
+  </div>
+  <ul class="authors-grid">
+    <li><strong>Junzhe Wu<sup>*</sup></strong><span class="affiliation"><a href="https://www.tsinghua.edu.cn" target="_blank" rel="noopener noreferrer">Tsinghua University</a></span></li>
+    <li><strong>Mingrui Yu<sup>*</sup></strong><span class="affiliation"><a href="https://www.berkeley.edu" target="_blank" rel="noopener noreferrer">University of California, Berkeley</a></span></li>
+    <li><strong>Tiao Tan</strong><span class="affiliation"><a href="https://www.tsinghua.edu.cn" target="_blank" rel="noopener noreferrer">Tsinghua University</a></span></li>
+    <li><strong>Zheng Li</strong><span class="affiliation"><a href="https://www.hkust-gz.edu.cn/" target="_blank" rel="noopener noreferrer">The Hong Kong University of Science and Technology (Guangzhou)</a></span></li>
+    <li><strong>Jiaqi Sun</strong><span class="affiliation"><a href="https://www.motphys.com" target="_blank" rel="noopener noreferrer">Motphys</a></span></li>
+    <li><strong>Bokui Chen<sup>&dagger;</sup></strong><span class="affiliation"><a href="https://www.tsinghua.edu.cn" target="_blank" rel="noopener noreferrer">Tsinghua University</a></span></li>
+    <li><strong>Xingxing Zuo<sup>&dagger;</sup></strong><span class="affiliation"><a href="https://mbzuai.ac.ae" target="_blank" rel="noopener noreferrer">Mohamed bin Zayed University of Artificial Intelligence</a></span></li>
+    <li><strong>Hanqing Cui<sup>&dagger;</sup></strong><span class="affiliation"><a href="https://www.motphys.com" target="_blank" rel="noopener noreferrer">Motphys</a></span></li>
+    <li><strong>Yufei Jia<sup>&dagger;</sup></strong><span class="affiliation"><a href="https://www.tsinghua.edu.cn" target="_blank" rel="noopener noreferrer">Tsinghua University</a></span></li>
+  </ul>
+</section>
+
+<section class="citation-block" id="citation" aria-label="Citation and links">
+  <div class="citation-shell">
+    <div class="citation-main">
+      <div class="citation-head">
+        <h2 data-i18n data-en="Cite" data-zh="引用">Cite</h2>
+        <button type="button" class="cite-copy" id="copy-cite" data-i18n data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+      </div>
+      <pre class="bib" id="cite-bib">@misc{wu2026egohoir,
+  title={EgoHOIR: A Benchmark for Hand-Object Interaction Recovery from Egocentric Video},
+  author={Wu, Junzhe and Yu, Mingrui and Tan, Tiao and Li, Zheng and Sun, Jiaqi and Chen, Bokui and Zuo, Xingxing and Cui, Hanqing and Jia, Yufei},
+  year={2026},
+  month={Dec},
+  eprint={2612.20864},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2612.20864},
+  howpublished={\url{https://egohoir.github.io}}
+}</pre>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<script src="assets/site.js?v=20261215a"></script>
+<script src="leaderboard-data.js?v=20261214c"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const heroStages=[
+  {id:'rgb',short:'Reference RGB',shortZh:'原始 RGB',title:'Reference RGB',copy:'The unmodified egocentric source stream for the selected interaction.'},
+  {id:'overlay',short:'GT overlay',shortZh:'真值叠加',title:'GT hand–object overlay',copy:'Ground-truth hand surfaces and object pose are projected onto the same RGB interval.'},
+  {id:'interaction',short:'Interaction',shortZh:'交互',title:'Shaded GT interaction',copy:'The shaded renderer separates hand and object geometry from the RGB background.'},
+  {id:'retarget',short:'Robot replay',shortZh:'机器人复现',title:'Optimized robot replay',copy:'The selected interaction is mapped to a robot motion when that result is available.'}
+];
+const OBJECT_NAMES={
+  bottle_ranch:['Dressing bottle','沙拉酱瓶'],holder_black:['Phone holder','手机支架'],can_tomato_sauce:['Tomato-sauce can','番茄酱罐'],
+  vase:['Vase','花瓶'],mug_patterned:['Mug','马克杯'],mug_white:['Mug','马克杯'],spatula_red:['Red spatula','红锅铲'],
+  carton_milk:['Milk carton','牛奶盒'],carton_oj:['Juice carton','果汁盒'],puzzle_toy:['Puzzle','拼图'],
+  bottle_mustard:['Mustard bottle','芥末瓶'],cellphone:['Phone','手机'],mouse:['Mouse','鼠标'],plate_bamboo:['Plate','盘子'],
+  dumbbell_5lb:['Dumbbell','哑铃'],potato_masher:['Masher','压泥器'],kettle:['Kettle','水壶'],toy_car:['Toy car','玩具车'],
+  bottle:['Bottle','瓶子'],mug:['Mug','马克杯']
+};
+function objName(code,lang){const v=OBJECT_NAMES[code];return v?(lang==='zh'?v[1]:v[0]):code}
+const langNow=()=>window.EgoHOIR.i18n.current;
+const heroSlices=[
+  {slug:'002644-puzzle-toy',object:'puzzle_toy',robot:true},
+  {slug:'003310-bottle-mustard',object:'bottle_mustard',robot:true},
+  {slug:'002977-vase',object:'vase',robot:true},
+  {slug:'002427-cellphone',object:'cellphone',robot:true},
+  {slug:'002897-mouse',object:'mouse',robot:true},
+  {slug:'002443-carton-oj',object:'carton_oj',robot:true},
+  {slug:'003038-plate-bamboo',object:'plate_bamboo',robot:true},
+  {slug:'002381-dumbbell-5lb',object:'dumbbell_5lb',robot:true}
+];
+let heroSlice=heroSlices.findIndex(s=>s.slug==='002443-carton-oj'),heroMode='fade',fadeStage=0,fadeTimer=null,heroArmSeq=0;
+const METHOD_CLIPS=[
+  {clip:'002254',object:'bottle_ranch'},{clip:'002577',object:'holder_black'},{clip:'002757',object:'carton_milk'},
+  {clip:'002803',object:'mug_patterned'},{clip:'002965',object:'can_tomato_sauce'},
+  {clip:'003000',object:'spatula_red'},{clip:'003187',object:'bottle_ranch'},{clip:'003206',object:'vase'},{clip:'003279',object:'potato_masher'}
+];
+const CLIP_OBJECT=Object.fromEntries(METHOD_CLIPS.map(c=>[c.clip,c.object]));
+const METHOD_DEFAULT_ORDER=['002803','002577','002254','003206','003000','002965','002757','003279','003187'];
+const METHOD_ORDERS={
+  'ace-ego-hand':['003206','002803','003000','002965','002254','002577','002757','003279','003187']
+};
+function methodMediaItems(method){
+  const order=METHOD_ORDERS[method]||METHOD_DEFAULT_ORDER;
+  return order.map(clip=>({object:CLIP_OBJECT[clip],src:`method_media/${method}/${clip}.mp4?v=20261130ad`,meta:'150 frames · e2e'}))}
+const AGENTIC_MEDIA={
+  agile:[
+                        {slice:'hoi4d__H1_C7_N34_S61_s01_T1',dataset:'HOI4D'},
+    {slice:'hoi4d__H2_C7_N23_S79_s04_T1',dataset:'HOI4D'},
+    {slice:'hoi4d__H2_C7_N30_S81_s02_T1',dataset:'HOI4D'},
+    {slice:'hot3d-002045',dataset:'HOT3D'},
+    {slice:'hot3d-002063',dataset:'HOT3D'},
+    {slice:'hot3d-002069',dataset:'HOT3D'},
+    {slice:'hot3d-002180',dataset:'HOT3D'},
+    {slice:'hot3d-002393',dataset:'HOT3D'},
+    {slice:'hot3d-002427',dataset:'HOT3D'},
+    {slice:'hot3d-002476',dataset:'HOT3D'},
+    {slice:'hot3d-002644',dataset:'HOT3D'},
+    {slice:'hot3d-002755',dataset:'HOT3D'},
+    {slice:'hot3d-002924',dataset:'HOT3D'},
+    {slice:'hot3d-003217',dataset:'HOT3D'},
+    {slice:'hot3d-003288',dataset:'HOT3D'}
+  ],
+  roboskills:[
+            {slice:'hoi4d__H1_C2_N39_S63_s04_T1',dataset:'HOI4D'},
+    {slice:'hoi4d__H1_C7_N34_S61_s01_T1',dataset:'HOI4D'},
+    {slice:'hot3d-002045',dataset:'HOT3D'},
+    {slice:'hot3d-002063',dataset:'HOT3D'},
+    {slice:'hot3d-002069',dataset:'HOT3D'},
+    {slice:'hot3d-002180',dataset:'HOT3D'},
+    {slice:'hot3d-002393',dataset:'HOT3D'},
+    {slice:'hot3d-002417',dataset:'HOT3D'},
+    {slice:'hot3d-002427',dataset:'HOT3D'},
+    {slice:'hot3d-002476',dataset:'HOT3D'},
+    {slice:'hot3d-002644',dataset:'HOT3D'},
+    {slice:'hot3d-002755',dataset:'HOT3D'},
+    {slice:'hot3d-002981',dataset:'HOT3D'},
+    {slice:'hot3d-003118',dataset:'HOT3D'},
+    {slice:'hot3d-003217',dataset:'HOT3D'},
+    {slice:'hot3d-003288',dataset:'HOT3D'},
+  ],
+  agentstar:[
+                {slice:'hot3d-002063',dataset:'HOT3D'},
+    {slice:'hot3d-002069',dataset:'HOT3D'},
+    {slice:'hot3d-002393',dataset:'HOT3D'},
+    {slice:'hot3d-002644',dataset:'HOT3D'},
+    {slice:'hot3d-002755',dataset:'HOT3D'},
+    {slice:'hot3d-002981',dataset:'HOT3D'},
+    {slice:'hot3d-003205',dataset:'HOT3D'},
+    {slice:'hot3d-003217',dataset:'HOT3D'},
+    {slice:'hot3d-003320',dataset:'HOT3D'},
+    {slice:'hoi4d__H1_C2_N39_S63_s04_T1',dataset:'HOI4D'},
+    {slice:'hoi4d__H1_C7_N16_S59_s02_T1',dataset:'HOI4D'},
+    {slice:'hoi4d__H1_C7_N31_S60_s04_T1',dataset:'HOI4D'},
+    {slice:'hoi4d__H1_C7_N34_S61_s01_T1',dataset:'HOI4D'},
+    {slice:'hoi4d__H1_C7_N39_S61_s03_T1',dataset:'HOI4D'},
+    {slice:'hoi4d__H2_C1_N48_S89_s04_T3',dataset:'HOI4D'},
+    {slice:'hoi4d__H2_C7_N14_S64_s02_T1',dataset:'HOI4D'},
+    {slice:'hoi4d__H2_C7_N30_S81_s02_T1',dataset:'HOI4D'},
+    {slice:'hoi4d__H2_C7_N48_S58_s03_T1',dataset:'HOI4D'}
+  ]
+};
+function agenticOverlayItems(method){return AGENTIC_MEDIA[method].filter(x=>x.dataset==='HOT3D'||x.dataset==='HOI4D').map(x=>({object:x.dataset,src:`method_media/${method === 'agile' ? 'agile' : method + '-overlay'}/${x.slice}.mp4?v=20261130ad`,meta:'agentic probe'}))}
+
+const methodRows=[
+  {
+    id:'hand',title:'Hand-only',labelZh:'纯手部',
+    copy:{en:'Five standalone hand estimators recover hand trajectories without object geometry. Outputs are shown on source RGB.',zh:'五个独立的纯手部估计器在没有物体几何的情况下恢复手部轨迹；结果叠加在原始 RGB 上。'},
+    systems:[
+      {name:'WiLoR',available:true,items:methodMediaItems('wilor')},
+      {name:'Dyn-HaMR',available:true,items:methodMediaItems('dynhamr')},
+      {name:'MINT',available:true,items:methodMediaItems('mint')},
+      {name:'ACE-Ego-Hand',available:true,items:methodMediaItems('ace-ego-hand')},
+      {name:'EgoForce',available:true,items:methodMediaItems('egoforce')}
+    ]
+  },
+  {
+    id:'hand-object',title:'Hand–object',labelZh:'手–物',
+    copy:{en:'Complete recovery pipelines recover both hand trajectories and object geometry.',zh:'完整恢复流水线同时恢复手部轨迹和物体几何。'},
+    systems:[
+      {name:'Do As I Do',available:true,items:[
+        {object:'bottle',src:'full_cells/hoi4d__H2_C5_N29_S41_s02_T1/dai/overlay.mp4?v=20261211',meta:'150 frames'},
+        {object:'mug',src:'full_cells/hoi4d__H2_C2_N45_S29_s03_T3/dai/overlay.mp4?v=20261211',meta:'150 frames'},
+        {object:'bottle',src:'full_cells/hoi4d__H2_C5_N15_S121_s03_T1/dai/overlay.mp4?v=20261211',meta:'150 frames'},
+        {object:'bottle',src:'full_cells/hoi4d__H2_C5_N27_S41_s01_T1/dai/overlay.mp4?v=20261211',meta:'150 frames'},
+        {object:'cellphone',src:'full_cells/hot3d_002315/dai/overlay.mp4?v=20261211',meta:'150 frames'},
+        {object:'dumbbell_5lb',src:'full_cells/hot3d_002807/dai/overlay.mp4?v=20261211',meta:'150 frames'}
+      ]},
+      {name:'CHORD',available:true,items:[
+        {object:'bottle',src:'full_cells/hoi4d__H2_C5_N29_S41_s02_T1/v2d-shared/overlay.mp4?v=20261211',meta:'150 frames'},
+        {object:'mug',src:'full_cells/hoi4d__H2_C2_N45_S29_s03_T3/v2d-shared/overlay.mp4?v=20261211',meta:'150 frames'},
+        {object:'bottle',src:'full_cells/hoi4d__H2_C5_N15_S121_s03_T1/v2d-shared/overlay.mp4?v=20261211',meta:'150 frames'},
+        {object:'bottle',src:'full_cells/hoi4d__H2_C5_N27_S41_s01_T1/v2d-shared/overlay.mp4?v=20261211',meta:'150 frames'},
+        {object:'cellphone',src:'full_cells/hot3d_002315/v2d-shared/overlay.mp4?v=20261211',meta:'150 frames'},
+        {object:'dumbbell_5lb',src:'full_cells/hot3d_002807/v2d-shared/overlay.mp4?v=20261211',meta:'150 frames'}
+      ]}
+    ]
+  },
+  {
+    id:'agentic',title:'Agentic recovery',labelZh:'Agentic 恢复',
+    copy:{en:'RoboSkills and AGILE are evaluated as exploratory agentic probes; AgentSTAR is evaluated separately as an object-only diagnostic. H2O and FPHA probe clips are omitted here.',zh:'RoboSkills 与 AGILE 作为探索性 agentic 探针评测；AgentSTAR 单独作为 object-only 诊断评测。H2O 与 FPHA 的探针片段不在此展示。'},
+    systems:[
+      {name:'AGILE',available:true,items:agenticOverlayItems('agile')},
+      {name:'RoboSkills',available:true,items:agenticOverlayItems('roboskills')},
+      {name:'AgentSTAR',available:true,items:agenticOverlayItems('agentstar')}
+    ]
+  }
+];
+
+const showcaseRows=[
+  {source:'HOT3D',items:[
+    {object:'bottle_ranch',id:'002254',src:'source_media_preview/hot3d/wave8_002254.mp4?v=20261130ad'},
+    {object:'holder_black',id:'002577',src:'source_media_preview/hot3d/wave8_002577.mp4?v=20261130ad'},
+    {object:'can_tomato_sauce',id:'002965',src:'source_media_preview/hot3d/wave8_002965.mp4?v=20261130ad'},
+    {object:'vase',id:'003206',src:'source_media_preview/hot3d/wave8_003206.mp4?v=20261130ad'}
+  ]},
+  {source:'HOI4D',items:[
+    {en:'Mug',zh:'马克杯',id:'H2_C2_N45_S29_s03_T3',src:'source_media_preview/hoi4d/hoi4d__H2_C2_N45_S29_s03_T3.mp4'},
+    {en:'Bottle',zh:'瓶子',id:'H2_C5_N22_S56_s04_T1',src:'source_media_preview/hoi4d/hoi4d__H2_C5_N22_S56_s04_T1.mp4'},
+    {en:'Bottle',zh:'瓶子',id:'H2_C5_N29_S41_s02_T1',src:'source_media_preview/hoi4d/hoi4d__H2_C5_N29_S41_s02_T1.mp4'},
+    {en:'Toy car',zh:'玩具车',id:'H1_C1_N36_S100_s02_T1',src:'source_media_preview/hoi4d/hoi4d__H1_C1_N36_S100_s02_T1.mp4'}
+  ]},
+  {source:'H2O',items:[
+    {en:'Kitchen 1',zh:'厨房 1',id:'h2o-s1-k2-4-id04',src:'source_media_preview/h2o/h2o-s1-k2-4-id04.mp4'},
+    {en:'Object 4',zh:'物体 4',id:'h2o-s1-o2-4-id07',src:'source_media_preview/h2o/h2o-s1-o2-4-id07.mp4'},
+    {en:'Hand sequence',zh:'手部序列',id:'h2o-s3-h2-3-id03',src:'source_media_preview/h2o/h2o-s3-h2-3-id03.mp4'},
+    {en:'Kitchen sequence',zh:'厨房序列',id:'h2o-s3-k1-6-id06',src:'source_media_preview/h2o/h2o-s3-k1-6-id06.mp4'}
+  ]},
+  {source:'FPHA',items:[
+    {en:'Pour liquid soap 2',zh:'挤洗手液 2',id:'fpha-s_1-pour-liquid-soap-2',src:'source_media_preview/fpha/fpha-s_1-pour-liquid-soap-2.mp4'},
+    {en:'Pour liquid soap 2b',zh:'挤洗手液 2b',id:'fpha-s_2-pour-liquid-soap-2',src:'source_media_preview/fpha/fpha-s_2-pour-liquid-soap-2.mp4'},
+    {en:'Put salt 4',zh:'放盐 4',id:'fpha-s_6-put-salt-4',src:'source_media_preview/fpha/fpha-s_6-put-salt-4.mp4'},
+    {en:'Put salt 6',zh:'放盐 6',id:'fpha-s_6-put-salt-6',src:'source_media_preview/fpha/fpha-s_6-put-salt-6.mp4'}
+  ]}
+];
+let activeMethodRow='hand',activeMethodSystem='WiLoR';
+let activeClipKey=null,methodStageIndex=0,stageProgress=0,stagePlaying=true;
+let stageRaf=null,stageFrame=0;
+const SYNC_PLAY_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>';
+const SYNC_PAUSE_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+function itemKey(item){
+  const parts=String(item.src).split('?')[0].split('/');
+  if(parts[0]==='full_cells'&&parts.length>1)return parts[1];
+  return parts[parts.length-1].replace(/\.mp4$/,'');
+}
+const stageVideoPool=new Map();
+let stagePreloadEl=null;
+function stagePreloadRoot(){
+  if(!stagePreloadEl){
+    stagePreloadEl=document.createElement('div');
+    stagePreloadEl.id='stage-preload';
+    stagePreloadEl.style.cssText='position:fixed;left:-9999px;top:0;width:320px;height:180px;opacity:0;pointer-events:none;overflow:hidden';
+    document.body.appendChild(stagePreloadEl);
+  }
+  return stagePreloadEl;
+}
+function stageVideoEl(src){
+  let v=stageVideoPool.get(src);
+  if(v)return v;
+  v=document.createElement('video');
+  v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';
+  v.disablePictureInPicture=true;
+  v.setAttribute('controlslist','nodownload noplaybackrate');
+  v.setAttribute('playsinline','');
+  v.src=src;
+  v.addEventListener('loadedmetadata',()=>{try{v.currentTime=0.02;}catch(e){}},{once:true});
+  stageVideoPool.set(src,v);
+  stagePreloadRoot().appendChild(v);
+  return v;
+}
+function prefetchStageForClip(key){
+  const row=currentMethodRow();
+  if(!row||!key)return;
+  for(const system of row.systems||[]){
+    if(!system.available||!Array.isArray(system.items))continue;
+    const item=system.items.find(it=>itemKey(it)===key);
+    if(item)stageVideoEl(item.src);
+  }
+}
+function currentMethodRow(){return methodRows.find(x=>x.id===activeMethodRow)}
+function currentMethodSystem(){
+  const row=currentMethodRow();
+  return row?.systems?.find(x=>x.name===activeMethodSystem)||row?.systems?.find(x=>x.available)||row?.systems?.[0];
+}
+function stagePeriod(){return activeMethodRow==='hand-object'?10:5}
+function stageVideo(){return $('#method-panel .method-card[data-pos="0"] video')}
+function fmtTime(s){s=Math.max(0,s);const m=Math.floor(s/60),sec=Math.min(59,Math.round(s-m*60));return `${m}:${String(sec).padStart(2,'0')}`}
+function updateStageUI(){
+  const period=stagePeriod();
+  const range=$('#method-panel .stage-controls .sync-range');
+  const time=$('#method-panel .stage-controls .sync-time');
+  const btn=$('#method-panel .stage-controls .sync-play');
+  if(range){const val=String(Math.round(stageProgress*1000));if(range.value!==val)range.value=val;}
+  if(time){const txt=`${fmtTime(stageProgress*period)} / ${fmtTime(period)}`;if(time.textContent!==txt)time.textContent=txt;}
+  if(btn){
+    const state=stagePlaying?'pause':'play';
+    if(btn.dataset.state!==state){
+      btn.dataset.state=state;
+      btn.innerHTML=stagePlaying?SYNC_PAUSE_ICON:SYNC_PLAY_ICON;
+      btn.setAttribute('aria-label',stagePlaying?(langNow()==='zh'?'暂停':'Pause'):(langNow()==='zh'?'播放':'Play'));
+    }
+  }
+}
+function captureStageState(){
+  const v=stageVideo();
+  if(v&&Number.isFinite(v.duration)&&v.duration>0){
+    const p=v.currentTime/v.duration;
+    if(Number.isFinite(p))stageProgress=p%1;
+  }
+  const items=currentMethodSystem()?.items||[];
+  if(items[methodStageIndex])activeClipKey=itemKey(items[methodStageIndex]);
+}
+function renderMethodTabs(){
+  $('#method-tabs').innerHTML=methodRows.map(row=>`<button type="button" role="tab" data-method-row="${esc(row.id)}" aria-selected="${row.id===activeMethodRow}">${esc(langNow()==='zh'?(row.labelZh||row.title||row.label):(row.title||row.label))}</button>`).join('');
+  syncMethodTabs();
+}
+function chooseMethodRow(id){
+  if(!id||id===activeMethodRow)return;
+  captureStageState();
+  activeMethodRow=id;
+  const row=currentMethodRow();
+  activeMethodSystem=row?.systems?.find(x=>x.available)?.name||row?.systems?.[0]?.name||'';
+  methodStageIndex=0;activeClipKey=null;stageProgress=0;stagePlaying=true;
+  syncMethodTabs();renderMethodSystemTabs();renderMethodPanel();observeMethodVideos();
+}
+function renderMethodSystemTabs(){
+  const row=currentMethodRow();
+  $('#method-systems').innerHTML=(row?.systems||[]).map(system=>`<button type="button" role="tab" data-method-system="${esc(system.name)}" aria-selected="${system.name===activeMethodSystem}" ${system.available?'':'disabled'}>${esc(system.name)}${system.available?'':(langNow()==='zh'?' · 媒体待发布':' · media pending')}</button>`).join('');
+  syncMethodTabs();
+}
+function chooseMethodSystem(name){
+  if(!name||name===activeMethodSystem)return;
+  captureStageState();
+  const oldKey=activeClipKey;
+  activeMethodSystem=name;
+  const system=currentMethodSystem();
+  const items=system?.items||[];
+  let idx=items.findIndex(it=>itemKey(it)===oldKey);
+  if(idx<0)idx=0;
+  methodStageIndex=idx;
+  activeClipKey=items[idx]?itemKey(items[idx]):null;
+  syncMethodTabs();renderMethodPanel();observeMethodVideos();
+}
+function toggleStagePlay(){
+  stagePlaying=!stagePlaying;
+  const v=stageVideo();
+  if(v){if(stagePlaying)v.play().catch(()=>{});else v.pause();}
+  updateStageUI();
+}
+function bindMethodDelegates(){
+  if(bindMethodDelegates.done)return;
+  bindMethodDelegates.done=true;
+  const tabsEl=$('#method-tabs');
+  if(tabsEl)tabsEl.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-method-row]');
+    if(b&&tabsEl.contains(b))chooseMethodRow(b.dataset.methodRow);
+  });
+  const sysEl=$('#method-systems');
+  if(sysEl)sysEl.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-method-system]');
+    if(!b||b.disabled||!sysEl.contains(b))return;
+    chooseMethodSystem(b.dataset.methodSystem);
+  });
+  const panelEl=$('#method-panel');
+  if(panelEl){
+    panelEl.addEventListener('click',e=>{
+      if(e.target.closest('.stage-controls .sync-play')){toggleStagePlay();return;}
+      const nav=e.target.closest('.method-stage-nav');
+      if(nav){gotoStageIndex(methodStageIndex+ +nav.dataset.methodStage);return;}
+      const dot=e.target.closest('[data-method-dot]');
+      if(dot)gotoStageIndex(+dot.dataset.methodDot);
+    });
+    panelEl.addEventListener('input',e=>{
+      if(!e.target.matches('.stage-controls .sync-range'))return;
+      stageProgress=+e.target.value/1000;
+      const v=stageVideo();
+      if(v&&Number.isFinite(v.duration)&&v.duration>0)v.currentTime=stageProgress*v.duration;
+      updateStageUI();
+    });
+  }
+}
+function syncMethodTabs(){
+  $$('#method-tabs button').forEach(b=>{const on=b.dataset.methodRow===activeMethodRow;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on))});
+  $$('#method-systems button').forEach(b=>{const on=b.dataset.methodSystem===activeMethodSystem;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on))});
+}
+function renderMethodPanel(){
+  const row=currentMethodRow();
+  const system=currentMethodSystem();
+  if(!row||!system)return;
+  if(stageRaf){cancelAnimationFrame(stageRaf);stageRaf=null;}
+  const zh=langNow()==='zh';
+  const intro=`<div class="method-intro">${esc(system.note||(typeof row.copy==='string'?row.copy:row.copy[zh?'zh':'en']))}</div>`;
+  if(!system.available||!system.items?.length){
+    $('#method-panel').innerHTML=`${intro}<div class="method-empty"><strong>${esc(system.name)}</strong><p>${esc(system.note||(zh?'浏览器可播放的产物尚未发布。':'Browser-ready visual artifacts are not yet published.'))}</p></div>`;
+    return;
+  }
+  if(!activeClipKey&&system.items[methodStageIndex])activeClipKey=itemKey(system.items[methodStageIndex]);
+  $('#method-panel').innerHTML=`${intro}${methodStageTemplate(system)}`;
+  $$('#method-panel .method-stage-frame').forEach(frame=>{
+    const v=stageVideoEl(frame.dataset.stageSrc);
+    const meta=frame.querySelector('.method-stage-meta');
+    frame.insertBefore(v,meta);
+  });
+  for(const v of stageVideoPool.values()){
+    if(!v.isConnected){v.pause();if(!stagePreloadRoot().contains(v))stagePreloadRoot().appendChild(v);}
+  }
+  prefetchStageForClip(activeClipKey);
+  applyStagePositions();
+  prepareActiveVideo();
+  if(!stageRaf)stageRaf=requestAnimationFrame(stageTick);
+}
+function methodStageTemplate(system){
+  const zh=langNow()==='zh';
+  return `
+  <div class="method-stage">
+    <div class="method-stage-track">
+      ${system.items.map((item,i)=>`
+        <div class="method-card" data-method-card="${i}" data-pos="${i===methodStageIndex?0:99}">
+          <div class="method-stage-frame" data-stage-src="${esc(item.src)}">
+            <div class="method-stage-meta"><strong>${esc(system.name)} · ${esc(objName(item.object,langNow()))}</strong></div>
+          </div>
+        </div>`).join('')}
+    </div>
+    <button class="method-stage-nav prev" type="button" data-method-stage="-1" aria-label="${zh?'上一个片段':'Previous clip'}">${zh?'←':'←'}</button>
+    <button class="method-stage-nav next" type="button" data-method-stage="1" aria-label="${zh?'下一个片段':'Next clip'}">${zh?'→':'→'}</button>
+  </div>
+  <div class="method-stage-dots" role="tablist" aria-label="${esc(system.name)}${zh?' 片段':' clips'}"></div>
+  <div class="sync-controls stage-controls">
+    <button class="sync-play" type="button" aria-label="${zh?'暂停':'Pause'}">${SYNC_PAUSE_ICON}</button>
+    <input class="sync-range" type="range" min="0" max="1000" value="0" step="1" aria-label="${zh?'时间条':'Timeline'}">
+    <span class="sync-time">0:00 / 0:05</span>
+  </div>`.trim();
+}
+function applyStagePositions(){
+  const system=currentMethodSystem();
+  const items=system?.items||[];
+  const count=items.length;
+  if(!count)return;
+  methodStageIndex=((methodStageIndex%count)+count)%count;
+  $$('#method-panel .method-card').forEach(card=>{
+    const i=+card.dataset.methodCard;
+    let d=i-methodStageIndex;
+    if(d>count/2)d-=count;
+    if(d<-count/2)d+=count;
+    if(d<-1)d=-2;
+    if(d>1)d=2;
+    card.dataset.pos=String(d);
+    card.classList.toggle('active',d===0);
+  });
+  const dots=$('#method-panel .method-stage-dots');
+  if(dots){
+    dots.innerHTML=items.map((_,i)=>`<button type="button" role="tab" class="${i===methodStageIndex?'active':''}" aria-selected="${i===methodStageIndex}" aria-label="${langNow()==='zh'?'片段':'Clip'} ${i+1}" data-method-dot="${i}"></button>`).join('');
+  }
+}
+function gotoStageIndex(i){
+  const items=currentMethodSystem()?.items||[];
+  if(!items.length)return;
+  methodStageIndex=((i%items.length)+items.length)%items.length;
+  activeClipKey=itemKey(items[methodStageIndex]);
+  stageProgress=0;
+  applyStagePositions();
+  prepareActiveVideo();
+}
+function syncHiddenVideos(){
+  const row=currentMethodRow();
+  const visible=stageVideo();
+  if(!row||!activeClipKey||!visible)return;
+  const period=stagePeriod();
+  const activeSet=new Set();
+  for(const system of row.systems||[]){
+    if(!system.available||!Array.isArray(system.items))continue;
+    const item=system.items.find(it=>itemKey(it)===activeClipKey);
+    if(!item)continue;
+    const v=stageVideoEl(item.src);
+    activeSet.add(v);
+    if(v===visible)continue;
+    if(!Number.isFinite(v.duration)||v.duration<=0)continue;
+    const rate=Math.min(16,Math.max(0.0625,v.duration/period));
+    if(v.playbackRate!==rate)v.playbackRate=rate;
+    const target=stageProgress*v.duration;
+    if(Math.abs(v.currentTime-target)>0.05*v.duration){try{v.currentTime=target}catch(e){}}
+    if(stagePlaying){if(v.paused)v.play().catch(()=>{});}
+    else if(!v.paused)v.pause();
+  }
+  for(const v of stageVideoPool.values()){
+    if(v===visible||activeSet.has(v))continue;
+    if(!v.paused)v.pause();
+  }
+}
+function prepareActiveVideo(){
+  const system=currentMethodSystem();
+  const items=system?.items||[];
+  const item=items[methodStageIndex];
+  if(item)activeClipKey=itemKey(item);
+  prefetchStageForClip(activeClipKey);
+  const period=stagePeriod();
+  const active=stageVideo();
+  $$('#method-panel .method-card:not([data-pos="0"]) video').forEach(v=>{v.pause();try{v.currentTime=.001}catch(e){}});
+  if(!active){updateStageUI();return;}
+  active.muted=true;
+  const apply=()=>{
+    if(!active.isConnected)return;
+    if(Number.isFinite(active.duration)&&active.duration>0){
+      active.playbackRate=Math.min(16,Math.max(0.0625,active.duration/period));
+      const t=Math.min(Math.max(0,active.duration-0.02),stageProgress*active.duration);
+      if(Math.abs(active.currentTime-t)>0.04){try{active.currentTime=t;}catch(e){}}
+    }
+    if(stagePlaying)active.play().catch(()=>{});else active.pause();
+    updateStageUI();
+  };
+  if(active.readyState>=2)apply();else active.addEventListener('loadeddata',apply,{once:true});
+  updateStageUI();
+  syncHiddenVideos();
+}
+function stageTick(){
+  if(!$('#method-panel .method-stage')){stageRaf=null;return;}
+  const v=stageVideo();
+  if(v&&Number.isFinite(v.duration)&&v.duration>0){
+    const p=(v.currentTime/v.duration)%1;
+    if(Number.isFinite(p)){stageProgress=p;updateStageUI();}
+  }
+  stageFrame++;
+  if(stageFrame%6===0)syncHiddenVideos();
+  stageRaf=requestAnimationFrame(stageTick);
+}
+function observeMethodVideos(){
+  if(!stageRaf)stageRaf=requestAnimationFrame(stageTick);
+}
+
+function video(url){return `<video src="${esc(url)}" muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate"></video>`}
+function heroVideo(url,loop){return `<video src="${esc(url)}" muted ${loop?'loop':''} playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate"></video>`}
+function arrowIcon(dir){
+  return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${dir<0?'M16 4l-8 8 8 8':'M8 4l8 8-8 8'}"/></svg>`;
+}
+const REPLAY_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
+function heroPath(slice,stage){return `interaction_media_groups/${esc(slice.slug)}/${stage.id}.mp4?v=20261130ah`}
+function renderHero(){
+  $('#mode-fade').onclick=()=>setHeroMode('fade');
+  $('#mode-grid').onclick=()=>setHeroMode('grid');
+  syncHeroDots();
+  setHeroMode(heroMode,true);
+}
+function buildFade(){
+  // All slices are created once. Navigation only changes depth position;
+  // no DOM is rebuilt during a transition, so a delayed timer cannot bounce the
+  // front card back to an older center.
+  const lang=langNow(),zh=lang==='zh';
+  $('#hero-media').innerHTML=heroSlices.map((slice,i)=>`
+    <button type="button" class="hero-card" data-hero-index="${i}" data-pos="${i===heroSlice?0:99}" aria-current="${i===heroSlice}" aria-label="${esc(objName(slice.object,lang))}">
+      <span class="hero-card-frame">
+        ${heroVideo(`interaction_media_groups_sequential/${encodeURIComponent(slice.slug)}.mp4?v=20261130ah`,false)}
+        <span class="fade-badge"><i></i>${zh?'RGB → 叠加 → 交互 → 机器人':'RGB → overlay → interaction → robot'} · ${esc(objName(slice.object,lang))}</span>
+      </span>
+      <span class="hero-card-meta"><strong>${esc(objName(slice.object,lang))}</strong></span>
+      <small data-i18n data-en="RGB / overlay / interaction / robot demo" data-zh="RGB / 叠加 / 交互 / 机器人">${zh?'RGB / 叠加 / 交互 / 机器人':'RGB / overlay / interaction / robot'}</small>
+    </button>`).join('');
+  $$('#hero-media .hero-card').forEach(card=>{
+    card.onclick=()=>{
+      const i=+card.dataset.heroIndex;
+      if(i===heroSlice)armFadeStage();else setHeroSlice(i);
+    };
+    card.addEventListener('click',e=>{
+      const replay=e.target.closest('.hero-replay');
+      if(replay){
+        e.stopImmediatePropagation();
+        armFadeStage();
+      }
+    },true);
+  });
+  syncHeroDepth();
+}
+function heroSignedDelta(i,j){
+  const n=heroSlices.length;let d=i-j;
+  if(d>n/2)d-=n;if(d<-n/2)d+=n;return d;
+}
+function syncHeroDepth(){
+  $$('#hero-media .hero-card').forEach(card=>{
+    const i=+card.dataset.heroIndex;
+    let d=heroSignedDelta(i,heroSlice);
+    if(d<-3)d=-3;if(d>3)d=3;
+    card.dataset.pos=String(d);
+    card.classList.toggle('active',i===heroSlice);
+    card.setAttribute('aria-current',String(i===heroSlice));
+    let replay=card.querySelector('.hero-replay');
+    if(i===heroSlice&&!replay)card.insertAdjacentHTML('beforeend',`<span class="hero-replay" role="button" aria-label="${langNow()==='zh'?'重播当前片段':'Replay current slice'}">${REPLAY_ICON}</span>`);
+    if(i!==heroSlice&&replay)replay.remove();
+    const v=card.querySelector('video');
+    if(!v)return;
+    // Background cards remain on their opening frame. They never advance to the
+    // robot-replay quarter while waiting behind the front card.
+    v.pause();
+    if(i!==heroSlice)v.currentTime=.001;
+  });
+}
+let gridObserver=null,gridLock=false;
+function gridVideos(){return $('#hero-media')?[...$('#hero-media').querySelectorAll('.grid-cell video')]:[]}
+function restartGrid(){
+  if(heroMode!=='grid')return;
+  const vids=gridVideos();if(!vids.length)return;
+  gridLock=true;
+  vids.forEach(v=>{try{v.currentTime=0}catch(e){}});
+  vids.forEach(v=>v.play().catch(()=>{}));
+  setTimeout(()=>{gridLock=false},180);
+}
+function startGrid(){
+  const vids=gridVideos();if(!vids.length)return;
+  let started=false;
+  const go=()=>{if(started)return;started=true;restartGrid()};
+  let pending=vids.filter(v=>v.readyState<3).length;
+  if(pending===0)go();else vids.forEach(v=>{if(v.readyState<3)v.addEventListener('canplay',()=>{pending--;if(pending<=0)go()},{once:true})});
+  setTimeout(go,1600);
+  vids.forEach(v=>v.addEventListener('ended',restartGrid));
+  gridObserver?.disconnect();
+  gridObserver=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(gridLock)return;
+      if(e.isIntersecting&&e.intersectionRatio>.18)e.target.play().catch(()=>{});
+      else e.target.pause();
+    });
+  },{threshold:[0,.18,.5]});
+  vids.forEach(v=>gridObserver.observe(v));
+}
+function buildGrid(){
+  const slice=heroSlices[heroSlice],zh=langNow()==='zh';
+  $('#hero-media').innerHTML=heroStages.map(stage=>`
+    <div class="grid-cell">
+      ${heroVideo(heroPath(slice,stage),false)}
+      <span class="grid-label">${esc(zh?stage.shortZh:stage.short)}${stage.id==='retarget'&&!slice.robot?(zh?' · 待发布':' · pending'):''}</span>
+    </div>`).join('');
+  startGrid();
+}
+function syncHeroDots(){
+  $('#hero-dots').innerHTML=heroSlices.map((slice,i)=>`<button type="button" role="tab" data-index="${i}" aria-selected="${i===heroSlice}" aria-label="${esc(objName(slice.object,langNow()))}"></button>`).join('');
+  $$('#hero-dots button').forEach(b=>b.onclick=()=>setHeroSlice(+b.dataset.index));
+}
+function heroCaption(){}
+function stopFadeTimer(){if(fadeTimer){clearTimeout(fadeTimer);fadeTimer=null}}
+function armFadeStage(){
+  stopFadeTimer();
+  // Manual carousel contract: the current 5 s cut ends on its final temporal
+  // quarter and waits. A slice changes only through arrows, chips, dots, cards,
+  // or drag. No unrelated slice is substituted automatically.
+  const active=$('#hero-media .hero-card.active video');
+  if(!active)return;
+  const card=active.closest('.hero-card');
+  heroArmSeq++;
+  const play=()=>{
+    window.requestAnimationFrame(()=>{
+      // Restarting a played-out cut dips to the dark card base instead of
+      // hard-jumping from the robot end frame back to the RGB opening frame.
+      if(active.currentTime<0.1||matchMedia('(prefers-reduced-motion: reduce)').matches){active.play().catch(()=>{});return}
+      const card=active.closest('.hero-card');
+      if(!card){active.currentTime=0;active.play().catch(()=>{});return}
+      active.style.opacity='0';
+      window.setTimeout(()=>{
+        if(!card.classList.contains('active'))return;
+        active.currentTime=0;active.style.opacity='';active.play().catch(()=>{});
+      },190);
+    });
+  };
+  // Keep the outgoing and moving cards paused while the selected card is still
+  // traveling toward center. Start only after that card owns data-pos="0".
+  if(!card||card.dataset.pos==='0'||matchMedia('(prefers-reduced-motion: reduce)').matches){play();return}
+  const seq=String(heroArmSeq);
+  let done=false;
+  const start=()=>{
+    if(done||card.dataset.heroArm!==seq)return;
+    done=true;delete card.dataset.heroArm;
+    card.removeEventListener('transitionend',onTransitionEnd);
+    if(card.dataset.pos==='0')play();
+  };
+  const onTransitionEnd=e=>{
+    if(e.target===card&&e.propertyName==='transform')start();
+  };
+  card.dataset.heroArm=seq;
+  card.addEventListener('transitionend',onTransitionEnd);
+  window.setTimeout(start,750);
+  active.pause();
+  active.currentTime=0;
+}
+function setHeroStage(i,fromTimer){heroCaption()}
+function setHeroSlice(i,direction){
+  const n=heroSlices.length;
+  const next=((i%n)+n)%n;
+  if(next===heroSlice){
+    if(heroMode==='grid')restartGrid();else armFadeStage();
+    return;
+  }
+  heroSlice=next;
+  syncHeroDots();
+  if(heroMode==='grid'){buildGrid();return}
+  syncHeroDepth();heroCaption();
+  window.requestAnimationFrame(()=>armFadeStage());
+}
+function setHeroMode(mode,initial){
+  heroMode=mode;stopFadeTimer();
+  const media=$('#hero-media');media.classList.toggle('grid',mode==='grid');
+  media.style.removeProperty('--card-outer');
+  $('#mode-fade').classList.toggle('active',mode==='fade');$('#mode-grid').classList.toggle('active',mode==='grid');
+  $('#mode-fade').setAttribute('aria-selected',String(mode==='fade'));$('#mode-grid').setAttribute('aria-selected',String(mode==='grid'));
+  $('#prev').style.display=$('#next').style.display='inline-flex';
+  if(mode==='fade'){gridObserver?.disconnect();buildFade();heroCaption();syncHeroDots();armFadeStage()}
+  else{buildGrid();heroCaption();stopFadeTimer()}
+}
+$('#prev').onclick=()=>setHeroSlice(heroSlice-1,-1);$('#next').onclick=()=>setHeroSlice(heroSlice+1,1);
+$('#carousel').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setHeroSlice(heroSlice+(e.key==='ArrowLeft'?-1:1),e.key==='ArrowLeft'?-1:1)}};;
+function renderShowcase(){
+  $('#showcase-rows').innerHTML=showcaseRows.map(row=>`
+    <div class="source-row">
+      <div class="source-grid">${row.items.map(item=>`
+        <div class="source-card"><span class="source-visual">${video(item.src)}</span></div>`).join('')}
+      </div>
+      <aside class="source-stat ${esc(row.source.toLowerCase())}">
+        <strong>${esc(row.source)}</strong>
+      </aside>
+    </div>`).join('');
+}
+function enableLazyMedia(){
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      const v=entry.target;
+      if(entry.isIntersecting&&entry.intersectionRatio>.18){v.play().catch(()=>{})}
+      else v.pause();
+    });
+  },{threshold:[0,.18,.5]});
+  $$('video').forEach(v=>{if(v.closest('#hero-media')||v.closest('#method-panel')||v.closest('#stage-preload'))return;io.observe(v);v.muted=true});
+  const click=()=>document.body.classList.remove('no-autoplay');
+  document.addEventListener('pointerdown',click,{once:true});
+}
+
+let TRACKS=window.LEADERBOARD_DATA.tracks;
+let activePreviewTrack='native_hand';
+function fmt(v,f){
+  if(v===null||v===undefined)return '—';
+  if(f==='pct')return (v*100).toFixed(1)+'%';
+  if(f==='mm')return v.toFixed(1)+' mm';
+  if(f==='score2')return v.toFixed(2);
+  if(f==='score3')return v.toFixed(3);
+  if(f==='rate')return v>=10?v.toFixed(0):(v>=1?v.toFixed(1):v.toFixed(2));
+  return String(v);
+}
+// One leaderboard module on the homepage: the tracks are tabs of the same table.
+const PREVIEW_META={
+ native_hoi:{badge:'official',en:{badge:'Official',scope:'Hand–object',lede:'Paper-reported results on the fixed 522-clip population.',leader:'Leader · by S',hl:'Most gate passes'},zh:{badge:'正式',scope:'手–物',lede:'论文报告的结果，固定 522 片段总体。',leader:'榜首 · 按 S',hl:'过门最多'}},
+ native_hand:{badge:'official',en:{badge:'Official',scope:'Hand-only',lede:'Paper-reported results on the fixed 522-clip population.',leader:'Leader · by Hand Score',hl:'Lowest global MPJPE'},zh:{badge:'正式',scope:'纯手部',lede:'论文报告的结果，固定 522 片段总体。',leader:'榜首 · 按 Hand Score',hl:'全局 MPJPE 最低'}},
+ exploratory_agentic:{badge:'exploratory',en:{badge:'Exploratory',scope:'Agentic',lede:'Paper-reported exploratory probe on an 80-clip subset — not a submission track.',leader:'Leader · by S',hl:'Highest pass rate'},zh:{badge:'探索',scope:'Agentic',lede:'论文报告的探索性结果，80 片段子集，不作为提交赛道。',leader:'榜首 · 按 S',hl:'通过率最高'}}
+};
+// A track shows one source at a time: the organizers' re-evaluation where there is one, otherwise the rows the paper reports.
+function sourceOf(key){const track=TRACKS[key];return track.views&&track.views.organizer?'organizer':(track.default_view||'paper')}
+function viewOf(key){const track=TRACKS[key],view=track.views&&track.views[sourceOf(key)];return view||{rows:track.rows,lede:null,updated:null}}
+function ledeOf(key){
+  const lang=window.EgoHOIR.i18n.current,view=viewOf(key),raw=view.lede;
+  const text=raw&&typeof raw[lang]==='string'?raw[lang]:PREVIEW_META[key][lang].lede;
+  return text;
+}
+function noteOf(r){const n=r.note;return !n?'':typeof n==='string'?n:(n[window.EgoHOIR.i18n.current]||n.en||'')}
+const SUB_LABEL={D_N:'D<sub>N</sub>',D_V:'D<sub>V</sub>',D_L:'D<sub>L</sub>','D_HO,V':'D<sub>HO,V</sub>','D_HO,L':'D<sub>HO,L</sub>'};
+const ZH_LABEL={method_name:'方法',pass_rate:'通过率',coverage:'覆盖率',global_mpjpe_mm:'全局 MPJPE',wrist_mpjpe_mm:'腕部 MPJPE',hand_score:'手部得分',runtime_clips_per_hour:'片段/小时'};
+function headerLabel(c,lang){
+  const raw=c.label||'';
+  const dir=/↓/.test(raw)?' ↓':(/↑/.test(raw)?' ↑':'');
+  if(SUB_LABEL[c.key])return SUB_LABEL[c.key]+dir;
+  if(lang==='zh'&&ZH_LABEL[c.key])return ZH_LABEL[c.key]+dir;
+  return esc(raw);
+}
+function renderPreview(){
+  const lang=window.EgoHOIR.i18n.current,key=activePreviewTrack,track=TRACKS[key],m=PREVIEW_META[key][lang],rows=viewOf(key).rows,leader=rows[0];
+  const lede=ledeOf(key);$('#board-lede').textContent=lede;$('#board-lede').parentElement.hidden=!lede;
+  $('#official-population').textContent=track.population+(lang==='zh'?' 片段':' clips');
+  $('#official-scope').textContent=m.scope;
+  $('#official-leader-label').textContent=m.leader;
+  $('#official-leader').textContent=leader?leader.method_name:'—';
+  $('#official-highlight-label').textContent=m.hl;
+  let hl='—';
+  if(rows.length){
+    const best=key==='native_hoi'
+      ?rows.reduce((a,b)=>((b.gate_passed||0)>(a?.gate_passed||0)?b:a),rows[0])
+      :(key==='native_hand'
+        ?rows.reduce((a,b)=>((b.global_mpjpe_mm??1e9)<(a?.global_mpjpe_mm??1e9)?b:a),rows[0])
+        :rows.reduce((a,b)=>((b.pass_rate??-1)>(a?.pass_rate??-1)?b:a),rows[0]));
+    if(key==='native_hoi')hl=`${best.method_name} · ${best.gate_passed} / ${track.population}`;
+    else if(key==='native_hand')hl=`${best.method_name} · ${fmt(best.global_mpjpe_mm,'mm')}`;
+    else hl=`${best.method_name} · ${fmt(best.pass_rate,'pct')}`;
+  }
+  $('#official-highlight').textContent=hl;
+  $('#board-head').innerHTML='<tr>'+track.columns.map(c=>`<th>${headerLabel(c,lang)}</th>`).join('')+'</tr>';
+  const notes=[];
+  $('#board-body').innerHTML=rows.map(r=>'<tr>'+track.columns.map(c=>{
+    // Rank badges exist for the official tracks only; a row carries a line only
+    // for what is special about it.
+    if(c.key==='method_name'){
+      let sup='';
+      if(r.note){notes.push(r);sup=`<sup>${notes.length}</sup>`}
+      return `<td><div class="official-method"><strong>${track.tier==='official'?`<span class="rank rank-${r.rank<=2?r.rank:''}">${r.rank}</span> `:''}${esc(r.method_name)}${sup}</strong></div></td>`;
+    }
+    return `<td><span class="official-num">${fmt(r[c.key],c.fmt)}</span></td>`;
+  }).join('')+'</tr>').join('');
+  $('#board-footnotes').innerHTML=notes.map((r,i)=>`<div><span>${i+1}</span><span>${esc(noteOf(r))}</span></div>`).join('');
+  $$('[data-preview-track]').forEach(x=>{const on=x.dataset.previewTrack===key;x.classList.toggle('active',on);x.setAttribute('aria-selected',String(on))});
+}
+$$('[data-preview-track]').forEach(b=>b.onclick=()=>{activePreviewTrack=b.dataset.previewTrack;renderPreview()});
+function initCiteCopy(){
+  const btn=$('#copy-cite');
+  if(!btn)return;
+  btn.onclick=async()=>{
+    const bib=$('#cite-bib')?.textContent||'';
+    let ok=false;
+    try{await navigator.clipboard.writeText(bib);ok=true}catch(e){
+      const ta=document.createElement('textarea');ta.value=bib;ta.style.cssText='position:fixed;left:-9999px';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy')}catch(_){}ta.remove();
+    }
+    const zh=langNow()==='zh';
+    btn.classList.add('copied');
+    btn.textContent=ok?(zh?'已复制':'Copied'):(zh?'复制失败':'Copy failed');
+    setTimeout(()=>{btn.classList.remove('copied');btn.textContent=zh?'复制 BibTeX':'Copy BibTeX';},1500);
+  };
+}
+function init(){
+  window.EgoHOIR.chrome.mount({active:'home'});
+  bindMethodDelegates();initCiteCopy();
+  renderHero();renderShowcase();renderPreview();
+  renderMethodTabs();renderMethodSystemTabs();renderMethodPanel();observeMethodVideos();
+  enableLazyMedia();
+  document.addEventListener('egohoir:lang',()=>{
+    renderPreview();renderHero();renderShowcase();enableLazyMedia();
+    renderMethodTabs();renderMethodSystemTabs();renderMethodPanel();observeMethodVideos();
+  });
+  document.addEventListener('egohoir:data',()=>{TRACKS=window.LEADERBOARD_DATA.tracks;renderPreview()});   // a new payload arrived from data/leaderboard.json
+  window.EgoHOIR.i18n.init();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+
+</script>
+<script src="assets/leaderboard-loader.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+{
+ "schema": "egohoir.website.leaderboard.v1",
+ "benchmark_id": "egohoir-v1-native-hoi",
+ "tier": "official",
+ "dataset_version": "egohoir-v1",
+ "population": 522,
+ "notes": "Official native hand–object recovery. Errors are means over gate passes; S is computed over all 522 clips. Values are the paper's (Tables 2 and 3: pass/D_N/D_V/D_L/D_HO,V/D_HO,L/q/S) at full precision, the figures its printed cells were rounded from. No entry may be added without a real experiment record.",
+ "notes_cn": "正式 native 手-物恢复。误差为过门片段的均值；S 在全部 522 片段上计算。数值取自论文（表 2 与表 3：pass/D_N/D_V/D_L/D_HO,V/D_HO,L/q/S），为论文印出值舍入前的全精度数。没有真实实验记录的条目不得加入。",
+ "entries": [
+  {
+   "entry_id": "chord-e2e-native-hoi-v1",
+   "method_id": "chord",
+   "method_name": "CHORD e2e",
+   "method_version": null,
+   "benchmark_id": "egohoir-v1-native-hoi",
+   "dataset_version": "egohoir-v1",
+   "evaluator_version": null,
+   "population": 522,
+   "scores": {
+    "S": 0.2697310768279281,
+    "a": null,
+    "q": 0.5119986258333763
+   },
+   "metrics_mm": {
+    "pass_rate": 0.52682,
+    "D_N": 256.5535,
+    "D_V": 104.5813,
+    "D_L": 33.2498,
+    "D_HO,V": 249.8985,
+    "D_HO,L": 156.7638
+   },
+   "metric_counts": {
+    "gate_passed": 275,
+    "gate_failed": 137,
+    "failures_grounding": 92,
+    "failures_registration_gate": 137,
+    "failures_execution": 18,
+    "interaction_error_clips": 270,
+    "notes": "Paper Table 3: 92 grounding / 137 reg-gate / 18 execution failures; 5 gate-passing clips without usable interaction outputs (interaction-error means over 270 clips, paper Table 2 caption)."
+   },
+   "per_dataset": null,
+   "verification": "paper_reported",
+   "paper_url": null,
+   "code_url": null,
+   "visualization_ids": [
+    "v2d-shared"
+   ],
+   "paper_display": {
+    "pass": "52.7",
+    "D_N": "256.6",
+    "D_V": "104.6",
+    "D_L": "33.2",
+    "D_HO,V": "249.9",
+    "D_HO,L": "156.8",
+    "q": "0.51",
+    "S": "0.27"
+   },
+   "protocol_version": null
+  },
+  {
+   "entry_id": "dai-e2e-native-hoi-v1",
+   "method_id": "dai",
+   "method_name": "DAI e2e",
+   "method_version": null,
+   "benchmark_id": "egohoir-v1-native-hoi",
+   "dataset_version": "egohoir-v1",
+   "evaluator_version": null,
+   "population": 522,
+   "scores": {
+    "S": 0.15698524635002903,
+    "a": null,
+    "q": 0.6452464456276784
+   },
+   "metrics_mm": {
+    "pass_rate": 0.243295,
+    "D_N": 183.4884,
+    "D_V": 91.4875,
+    "D_L": 14.941,
+    "D_HO,V": 158.4791,
+    "D_HO,L": 97.0217
+   },
+   "metric_counts": {
+    "gate_passed": 127,
+    "gate_failed": 62,
+    "failures_grounding": 290,
+    "failures_registration_gate": 62,
+    "failures_execution": 43,
+    "interaction_error_clips": 127,
+    "notes": "Paper Table 3: 290 grounding / 62 reg-gate / 43 execution failures; interaction-error means over all 127 gate passes."
+   },
+   "per_dataset": null,
+   "verification": "paper_reported",
+   "paper_url": null,
+   "code_url": null,
+   "visualization_ids": [
+    "dai"
+   ],
+   "paper_display": {
+    "pass": "24.3",
+    "D_N": "183.5",
+    "D_V": "91.5",
+    "D_L": "14.9",
+    "D_HO,V": "158.5",
+    "D_HO,L": "97.0",
+    "q": "0.65",
+    "S": "0.16"
+   },
+   "protocol_version": null
+  }
+ ],
+ "view": {
+  "updated": "2026-12-13"
+ }
+}

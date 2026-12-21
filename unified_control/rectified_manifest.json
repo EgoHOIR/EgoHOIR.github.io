@@ -1,0 +1,25 @@
+{
+  "schema": "egovideo2data.unified_control_rectified.v1",
+  "source": "Aria 214-1 FISHEYE624 (wave5/6 preflight probe) \u2192 pinhole fx=843.069@1408\u00b2 \u2192 720\u00b2",
+  "claimCeiling": "PRESENTATION_ONLY / NO_METHOD_RERUN / NO_METRIC_RECOMPUTE",
+  "clips": [
+    {
+      "slug": "002063-mug-white",
+      "bytes": 131947,
+      "relevelRollDeg": -100.0,
+      "rollSource": "visual calibration (no wave6 gravity artifact)"
+    },
+    {
+      "slug": "002381-dumbbell-5lb",
+      "bytes": 157432,
+      "relevelRollDeg": -120.0,
+      "rollSource": "gravity.json (negated, AI-verified sign)"
+    },
+    {
+      "slug": "003310-bottle-mustard",
+      "bytes": 205381,
+      "relevelRollDeg": -120.0,
+      "rollSource": "gravity.json (negated, AI-verified sign)"
+    }
+  ]
+}

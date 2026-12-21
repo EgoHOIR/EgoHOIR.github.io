@@ -1,0 +1,147 @@
+{
+ "schema": "egohoir.website.organizer-sources.v1",
+ "note": "Which organizer record feeds which leaderboard row, and how the organizer view of each track is described. The records themselves are not part of this repository; scripts/export_organizer_rows.py reads them with --records DIR and writes data/organizer/rows/<track>.json. Every number of a row comes from its record.",
+ "tracks": {
+  "native_hoi": {
+   "benchmark_id": "egohoir-v1-native-hoi",
+   "tier": "official",
+   "population": 522,
+   "lede": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  "native_hand": {
+   "benchmark_id": "egohoir-v1-native-hand",
+   "tier": "official",
+   "population": 522,
+   "lede": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  "exploratory_agentic": {
+   "benchmark_id": "egohoir-v1-exploratory-agentic",
+   "tier": "exploratory",
+   "population": 80,
+   "lede": {
+    "en": "",
+    "zh": ""
+   }
+  }
+ },
+ "rows": {
+  "native_hoi": [
+   {
+    "kind": "run",
+    "run": "dai-e2e",
+    "method_id": "dai",
+    "method_name": "DAI e2e",
+    "entry_id": "dai-e2e-native-hoi-organizer"
+   },
+   {
+    "kind": "run",
+    "run": "chord-e2e",
+    "method_id": "chord",
+    "method_name": "CHORD e2e",
+    "entry_id": "chord-e2e-native-hoi-organizer"
+   }
+  ],
+  "native_hand": [
+   {
+    "kind": "hand",
+    "report_method": "DAI end-to-end",
+    "method_id": "dai",
+    "method_name": "DAI e2e",
+    "entry_id": "dai-e2e-native-hand-organizer",
+    "note": ""
+   },
+   {
+    "kind": "hand",
+    "report_method": "CHORD end-to-end",
+    "method_id": "chord",
+    "method_name": "CHORD e2e",
+    "entry_id": "chord-e2e-native-hand-organizer",
+    "note": "",
+    "record_key_sha256": "14e74b1d0a61e3c9fb1f37e832a056197c6d11508bae947f0cdeca677ce1a9f8"
+   },
+   {
+    "kind": "hand",
+    "report_method": "Dyn-HaMR",
+    "method_id": "dyn-hamr",
+    "method_name": "Dyn-HaMR",
+    "entry_id": "dyn-hamr-native-hand-organizer",
+    "note": ""
+   },
+   {
+    "kind": "hand",
+    "report_method": "ACE-Ego-Hand",
+    "method_id": "ace-ego-hand",
+    "method_name": "ACE-Ego-Hand",
+    "entry_id": "ace-ego-hand-native-hand-organizer",
+    "note": ""
+   },
+   {
+    "kind": "hand",
+    "report_method": "MINT",
+    "method_id": "mint",
+    "method_name": "MINT",
+    "entry_id": "mint-native-hand-organizer",
+    "note": ""
+   },
+   {
+    "kind": "hand",
+    "report_method": "WiLoR (camera estimated from the video)",
+    "method_id": "wilor",
+    "method_name": "WiLoR",
+    "entry_id": "wilor-native-hand-organizer",
+    "note": {
+     "en": "The method delivers the hand's lateral position and a relative depth but no camera; the depth is converted with a focal length estimated from the video alone, not from the dataset.",
+     "zh": "该方法交付手的横向位置和相对深度，但不交付相机；深度按只从视频估计的焦距换算，不使用数据集的相机参数。"
+    }
+   },
+   {
+    "kind": "hand",
+    "report_method": "EgoForce",
+    "method_id": "egoforce",
+    "method_name": "EgoForce",
+    "entry_id": "egoforce-native-hand-organizer",
+    "note": ""
+   }
+  ],
+  "exploratory_agentic": [
+   {
+    "kind": "agentic",
+    "report_key": "agentic_agile_detector_side",
+    "method_id": "agile",
+    "method_name": "AGILE",
+    "entry_id": "agile-agentic-organizer",
+    "note": ""
+   },
+   {
+    "kind": "agentic",
+    "report_key": "references_same_80_clips/CHORD e2e",
+    "method_id": "chord",
+    "method_name": "CHORD e2e",
+    "entry_id": "chord-e2e-agentic-organizer",
+    "note": ""
+   },
+   {
+    "kind": "agentic",
+    "report_key": "agentic_roboskills",
+    "method_id": "robo-skills",
+    "method_name": "RoboSkills",
+    "entry_id": "robo-skills-agentic-organizer",
+    "note": ""
+   },
+   {
+    "kind": "agentic",
+    "report_key": "references_same_80_clips/DAI e2e",
+    "method_id": "dai",
+    "method_name": "DAI e2e",
+    "entry_id": "dai-e2e-agentic-organizer",
+    "note": ""
+   }
+  ]
+ }
+}

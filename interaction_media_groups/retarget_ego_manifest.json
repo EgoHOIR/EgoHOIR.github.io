@@ -1,0 +1,182 @@
+{
+  "schema": "egovideo2data.retarget_ego.v1",
+  "claimCeiling": "PRESENTATION_ONLY / NO_METHOD_RERUN / NO_METRIC_RECOMPUTE",
+  "camera": "data-derived egocentric pose: view along object<-hands reach direction (elevation -30), azimuth solved by two probe renders so the right hand reads on the image right and hands sit at the frame bottom",
+  "groups": [
+    {
+      "slug": "002063-mug-white",
+      "pack": "002063/0",
+      "camera": {
+        "lookat": [
+          0.0673,
+          0.0505,
+          0.1992
+        ],
+        "elevation": -30.0,
+        "distance": 0.616,
+        "azimuth": 40.0,
+        "rollDegCW": -174.8,
+        "reachDir": [
+          -0.115,
+          -0.04,
+          -0.144
+        ],
+        "layoutProbe": {
+          "angleAt0": null,
+          "angleAt90": null
+        }
+      },
+      "bytes": 163155
+    },
+    {
+      "slug": "002443-carton-oj",
+      "pack": "002443/0",
+      "camera": {
+        "lookat": [
+          -0.1006,
+          -0.1699,
+          0.3202
+        ],
+        "elevation": -30.0,
+        "distance": 1.0,
+        "azimuth": 120.0,
+        "rollDegCW": -124.0,
+        "reachDir": [
+          0.034,
+          0.17,
+          0.005
+        ],
+        "layoutProbe": {
+          "angleAt0": null,
+          "angleAt90": null
+        }
+      },
+      "bytes": 129597
+    },
+    {
+      "slug": "002644-puzzle-toy",
+      "pack": "002644/0",
+      "camera": {
+        "lookat": [
+          0.0062,
+          -0.0547,
+          0.2382
+        ],
+        "elevation": -30.0,
+        "distance": 0.927,
+        "azimuth": 100.0,
+        "rollDegCW": -175.6,
+        "reachDir": [
+          -0.034,
+          0.04,
+          -0.167
+        ],
+        "layoutProbe": {
+          "angleAt0": null,
+          "angleAt90": null
+        }
+      },
+      "bytes": 121098
+    },
+    {
+      "slug": "002897-mouse",
+      "pack": "002897/0",
+      "camera": {
+        "lookat": [
+          0.0105,
+          -0.0897,
+          0.1576
+        ],
+        "elevation": -30.0,
+        "distance": 0.737,
+        "azimuth": 220.0,
+        "rollDegCW": -108.5,
+        "reachDir": [
+          -0.068,
+          0.127,
+          -0.032
+        ],
+        "layoutProbe": {
+          "angleAt0": null,
+          "angleAt90": null
+        }
+      },
+      "bytes": 118415
+    },
+    {
+      "slug": "002977-vase",
+      "pack": "002977/0",
+      "camera": {
+        "lookat": [
+          0.0078,
+          0.0936,
+          0.3352
+        ],
+        "elevation": -30.0,
+        "distance": 1.0,
+        "azimuth": 80.0,
+        "rollDegCW": 128.3,
+        "reachDir": [
+          0.022,
+          -0.049,
+          -0.099
+        ],
+        "layoutProbe": {
+          "angleAt0": null,
+          "angleAt90": null
+        }
+      },
+      "bytes": 109815
+    },
+    {
+      "slug": "003038-plate-bamboo",
+      "pack": "003038/0",
+      "camera": {
+        "lookat": [
+          0.0314,
+          -0.1506,
+          0.3868
+        ],
+        "elevation": -30.0,
+        "distance": 1.0,
+        "azimuth": 90.0,
+        "rollDegCW": 158.6,
+        "reachDir": [
+          -0.099,
+          0.11,
+          -0.206
+        ],
+        "layoutProbe": {
+          "angleAt0": null,
+          "angleAt90": null
+        }
+      },
+      "bytes": 172381
+    },
+    {
+      "slug": "003310-bottle-mustard",
+      "pack": "003310/0",
+      "camera": {
+        "lookat": [
+          0.0682,
+          0.0163,
+          0.2531
+        ],
+        "elevation": -5.0,
+        "distance": 0.9,
+        "azimuth": 105.0,
+        "rollDegCW": 146.7,
+        "reachDir": [
+          -0.124,
+          0.065,
+          -0.141
+        ],
+        "layoutProbe": {
+          "angleAt0": null,
+          "angleAt90": null
+        }
+      },
+      "bytes": 149914
+    }
+  ]
+}

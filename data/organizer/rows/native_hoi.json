@@ -1,0 +1,121 @@
+{
+ "schema": "egohoir.website.organizer-rows.v1",
+ "benchmark_id": "egohoir-v1-native-hoi",
+ "tier": "official",
+ "population": 522,
+ "generated_by": "scripts/export_organizer_rows.py",
+ "generated_utc": "2026-12-13T16:44:04+00:00",
+ "view": {
+  "key": "organizer",
+  "verification": "organizer_scored",
+  "lede": {
+   "en": "",
+   "zh": ""
+  },
+  "updated": "2026-12-13"
+ },
+ "records": {
+  "runs/chord-e2e/results/summary.json": "b814b203d44acdd6a3aab692fb68451f892ab7aaee4bca9b063d626e10c0c6a0",
+  "runs/chord-e2e/run.json": "87c1cd4b42a121070b94b5eede947bcfbaf86b9081172396920d933126552639",
+  "runs/dai-e2e/results/summary.json": "a3da3839e416b12b25e3c3bd5cfa898c5dedfb9b4daa6865f19fcab726860a34",
+  "runs/dai-e2e/run.json": "3918a7c775fc9c64c0c2000f66ee063bfba351083b8d6bdc674009468e55c608"
+ },
+ "entries": [
+  {
+   "entry_id": "dai-e2e-native-hoi-organizer",
+   "method_id": "dai",
+   "method_name": "DAI e2e",
+   "benchmark_id": "egohoir-v1-native-hoi",
+   "benchmark_version": "v1",
+   "dataset_version": "v1",
+   "evaluator_version": "v1",
+   "protocol_version": null,
+   "population": 522,
+   "scores": {
+    "S": 0.1569847653741866,
+    "a": 0.24329501915708812,
+    "q": 0.6452444687033496
+   },
+   "metrics_mm": {
+    "pass_rate": 0.243295,
+    "D_N": 183.4892,
+    "D_V": 91.4901,
+    "D_L": 14.9409,
+    "D_HO,V": 158.4813,
+    "D_HO,L": 97.0234
+   },
+   "metric_counts": {
+    "gate_passed": 127,
+    "gate_failed": 62,
+    "not_delivered": 333,
+    "notes": "Errors are means over gate passes; S is computed over the whole population."
+   },
+   "per_dataset": null,
+   "verification": "organizer_scored",
+   "source": {
+    "kind": "official_run",
+    "run_id": "sub-20261213T082319Z-cd77b627",
+    "submission_sha256": "cd77b627a1b67779efa1e2f5ebea446caf24792dc3474a16311b0c0807bbadd5",
+    "seed_set": "official-v1",
+    "packed_clips": 189,
+    "finished_at": "2026-12-13T08:43:43+00:00",
+    "note": ""
+   },
+   "paper_url": null,
+   "code_url": null,
+   "evaluation_date": "2026-12-13",
+   "paper_display": null,
+   "visualization_ids": [
+    "dai"
+   ]
+  },
+  {
+   "entry_id": "chord-e2e-native-hoi-organizer",
+   "method_id": "chord",
+   "method_name": "CHORD e2e",
+   "benchmark_id": "egohoir-v1-native-hoi",
+   "benchmark_version": "v1",
+   "dataset_version": "v1",
+   "evaluator_version": "v1",
+   "protocol_version": null,
+   "population": 522,
+   "scores": {
+    "S": 0.26972834131604634,
+    "a": 0.5268199233716475,
+    "q": 0.5119934333344589
+   },
+   "metrics_mm": {
+    "pass_rate": 0.52682,
+    "D_N": 256.5567,
+    "D_V": 104.5824,
+    "D_L": 33.2513,
+    "D_HO,V": 249.8975,
+    "D_HO,L": 156.7651
+   },
+   "metric_counts": {
+    "gate_passed": 275,
+    "gate_failed": 137,
+    "not_delivered": 110,
+    "notes": "Errors are means over gate passes; S is computed over the whole population."
+   },
+   "per_dataset": null,
+   "verification": "organizer_scored",
+   "source": {
+    "kind": "official_run",
+    "run_id": "sub-20261213T082320Z-8d8fe401",
+    "submission_sha256": "8d8fe40119b948da33fd5ab2fee05d5a669a7497e453eb76f4d5b39c343a6edb",
+    "seed_set": "official-v1",
+    "packed_clips": 412,
+    "finished_at": "2026-12-13T09:05:20+00:00",
+    "note": ""
+   },
+   "paper_url": null,
+   "code_url": null,
+   "evaluation_date": "2026-12-13",
+   "paper_display": null,
+   "visualization_ids": [
+    "v2d-shared"
+   ]
+  }
+ ]
+}

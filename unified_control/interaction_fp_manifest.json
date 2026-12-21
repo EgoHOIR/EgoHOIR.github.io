@@ -1,0 +1,23 @@
+{
+  "schema": "egovideo2data.unified_control_interaction_fp.v1",
+  "view": "first-person \u00b7 rectified pinhole fx=431.11@720\u00b2 \u00b7 re-levelled per clip",
+  "hands": "neutral skin tone (no L/R colour)",
+  "claimCeiling": "PRESENTATION_ONLY / NO_METHOD_RERUN / NO_METRIC_RECOMPUTE",
+  "clips": [
+    {
+      "slug": "002063-mug-white",
+      "bytes": 96217,
+      "rollDeg": -100.0
+    },
+    {
+      "slug": "003310-bottle-mustard",
+      "bytes": 77200,
+      "rollDeg": -120.0
+    },
+    {
+      "slug": "002381-dumbbell-5lb",
+      "bytes": 50255,
+      "rollDeg": -120.0
+    }
+  ]
+}

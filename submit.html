@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EgoHOIR | Submit Predictions &amp; Request Evaluation</title>
+<meta name="description" content="Submit predictions to the official EgoHOIR benchmark: hand joints, object mesh and pose, toolkit validation and packaging, and manual organizer evaluation.">
+<link rel="canonical" href="https://egohoir.github.io/submit.html">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EgoHOIR">
+<meta property="og:title" content="EgoHOIR | Submit Predictions &amp; Request Evaluation">
+<meta property="og:description" content="Submit predictions to the official EgoHOIR benchmark: hand joints, object mesh and pose, toolkit validation and packaging, and manual organizer evaluation.">
+<meta property="og:url" content="https://egohoir.github.io/submit.html">
+<meta property="og:image" content="https://egohoir.github.io/paper_media/teaser.jpg">
+<meta property="og:image:width" content="1800">
+<meta property="og:image:height" content="686">
+<meta property="og:image:alt" content="EgoHOIR benchmark overview across four datasets and 522 clips.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EgoHOIR | Submit Predictions &amp; Request Evaluation">
+<meta name="twitter:description" content="Submit predictions to the official EgoHOIR benchmark and request organizer evaluation.">
+<meta name="twitter:image" content="https://egohoir.github.io/paper_media/teaser.jpg">
+<script>try{if(localStorage.getItem('egohoir_theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="stylesheet" href="assets/subpage.css">
+<style>
+/* submit-specific */
+.rulelist{margin:10px 0 0;padding:0;list-style:none;font-size:16px;line-height:1.75}
+.rulelist li{margin:2px 0}
+.rulelist li::before{content:"· ";color:var(--muted)}
+.rulelist a{text-decoration:underline;text-underline-offset:3px}
+.subhead{margin:26px 0 0;font-size:19px;letter-spacing:-.02em}
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main class="page">
+
+<header class="page-head">
+  <h1><span data-i18n data-en="Request an official evaluation" data-zh="申请正式评测">Request an official evaluation</span></h1>
+  <p class="lede" data-i18n data-en="EgoHOIR v1 accepts a prediction bundle under manual review: the organizers run the frozen evaluator on your predictions and verify the submitted artifact. Every submission must state its method source and provide a runnable verification package (method name, version, artifact, inference entrypoint, and inputs/preprocessing); the organizers sample clips and re-run it. There is no online API, upload endpoint, or automatic queue." data-zh="EgoHOIR v1 接收预测包并人工审核：组织方用冻结的评测器在你的预测上运行评测，并验证提交的产物。每次提交都需要说明方法来源并提供可运行的验证包（方法名、版本、产物、推理入口和输入/预处理）；组织方会自行抽样并复跑。没有在线 API、上传端点或自动队列。">Predictions in, frozen evaluator; each submission states its method source and a runnable verification package.</p>
+  <div class="head-actions"><a class="btn" id="to-form" href="#" target="_blank" rel="noopener noreferrer" style="display:none" data-i18n data-en="Open the submission form →" data-zh="打开提交表单 →">Open the submission form →</a></div>
+</header>
+
+<section class="panel"><div class="pad">
+  <h2 data-i18n data-en="What you submit" data-zh="提交内容">What you submit</h2>
+<pre id="layout-example">submission.zip
+├── manifest.json                 <span data-i18n data-en="# written by the packager (egohoir-eval.submission.v1)" data-zh="# 由打包器写出（egohoir-eval.submission.v1）"># written by the packager (egohoir-eval.submission.v1)</span>
+└── predictions/
+    ├── slice_id.npz              <span data-i18n data-en="# one NPZ per clip, named by the manifest's slice_id" data-zh="# 每个片段一个 NPZ，文件名取清单的 slice_id"># one NPZ per clip, named by the manifest's slice_id</span>
+    ├── another_slice_id.npz
+    └── …</pre>
+  <p class="note" style="margin-top:10px" data-i18n data-en="One submission.zip per method and track; the packager writes this flat layout, and a missing clip is legal." data-zh="每个方法每条赛道一个 submission.zip；打包器写成这种平铺结构，缺失的片段是合法的。">One submission.zip per method and track; a missing clip is legal.</p>
+  <p class="note" style="margin-top:10px" data-i18n data-en="Every submission must state its method source and provide a complete verification package: method name, version, paper URL if available, artifact (Docker image, or code repository + weights), inference entrypoint, and inputs/preprocessing. The organizers choose the verification clips themselves, from the manifest or held-out clips; verified results are listed on the official leaderboard." data-zh="每次提交都需要说明方法来源并提供完整的验证包：方法名、版本、论文链接（如有）、产物（Docker 镜像，或代码仓库 + 权重）、推理入口以及输入/预处理。验证片段由组织方自行选择，取自 manifest 或 held-out 片段；通过验证的结果会列入正式榜单。">Every submission states its method source and verification package; verified results are listed on the official leaderboard.</p>
+  <table style="margin-top:10px"><thead><tr><th data-i18n data-en="Track" data-zh="赛道">Track</th><th data-i18n data-en="NPZ contents" data-zh="NPZ 内容">NPZ contents</th></tr></thead><tbody>
+    <tr><td><b>Hand–Object</b></td><td data-i18n data-en="all six arrays in one NPZ per clip: <code class='inline'>hand_joints</code> (T, 2, 21, 3), <code class='inline'>hand_valid</code> (T, 2), <code class='inline'>object_vertices</code> (V, 3), <code class='inline'>object_faces</code> (F, 3), <code class='inline'>object_pose</code> (T, 4, 4), <code class='inline'>object_valid</code> (T,) — camera frame in metres, the object mesh in its local frame with a local-to-camera pose" data-zh="每个 NPZ 里的全部六个数组：<code class='inline'>hand_joints</code> (T, 2, 21, 3)、<code class='inline'>hand_valid</code> (T, 2)、<code class='inline'>object_vertices</code> (V, 3)、<code class='inline'>object_faces</code> (F, 3)、<code class='inline'>object_pose</code> (T, 4, 4)、<code class='inline'>object_valid</code> (T,)——相机系、米制，物体网格在自身坐标系中，另给局部到相机的位姿">all six arrays</td></tr>
+    <tr><td><b>Hand-only</b></td><td data-i18n data-en="the first two only: <code class='inline'>hand_joints</code> (T, 2, 21, 3) and <code class='inline'>hand_valid</code> (T, 2) — same hand conventions as the hand–object track" data-zh="只用前两个：<code class='inline'>hand_joints</code> (T, 2, 21, 3) 和 <code class='inline'>hand_valid</code> (T, 2)——手部约定与手–物赛道相同">hand_joints and hand_valid</td></tr>
+  </tbody></table>
+  <h3 class="subhead" data-i18n data-en="Pack and submit" data-zh="打包并提交">Pack and submit</h3>
+  <pre id="pack-example" style="margin-top:10px"></pre>
+  <p class="note" style="margin-top:14px" data-i18n data-en="The link must give the file itself to a plain download, with no sign-in and no page in between; <code class='inline'>curl -L -o check.zip LINK</code> must save your bundle as check.zip. The organizers review every bundle, run the frozen evaluator, and send the report to the e-mail you gave." data-zh="链接要能直接下载到文件本身：不要求登录，也不隔着一个网页；<code class='inline'>curl -L -o check.zip LINK</code> 要能把提交包存成 check.zip。组织方会审核每一个提交包，运行冻结的评测器，并把报告发到你填的邮箱。">A direct, signed-out download link; the report goes to your e-mail.</p>
+  <h3 class="subhead" data-i18n data-en="Rules" data-zh="规则">Rules</h3>
+  <ul class="rulelist">
+    <li data-i18n data-en="Inputs: RGB; the hand–object track also uses the official object name." data-zh="输入：RGB；手–物赛道另加官方物体名。">Inputs: RGB; the hand–object track also uses the official object name.</li>
+    <li data-i18n data-en="Predictions must come from your method, not from source-dataset ground truth." data-zh="预测必须来自你的方法，不能由源数据集真值转换而来。">Predictions must come from your method, not from source GT.</li>
+    <li data-i18n data-en="Fill in the training-data declaration truthfully." data-zh="训练数据声明如实填写。">Fill in the training-data declaration truthfully.</li>
+    <li data-i18n data-en="By submitting, you confirm you have read and accept &lt;a href='https://github.com/EgoHOIR/EgoHOIR/blob/main/PROTOCOL.md' target='_blank' rel='noopener noreferrer'&gt;PROTOCOL.md&lt;/a&gt;, &lt;a href='https://github.com/EgoHOIR/EgoHOIR/blob/main/SPEC.md' target='_blank' rel='noopener noreferrer'&gt;SPEC.md&lt;/a&gt;, and each source dataset's license." data-zh="提交即表示你已阅读并接受 &lt;a href='https://github.com/EgoHOIR/EgoHOIR/blob/main/PROTOCOL.md' target='_blank' rel='noopener noreferrer'&gt;PROTOCOL.md&lt;/a&gt;、&lt;a href='https://github.com/EgoHOIR/EgoHOIR/blob/main/SPEC.md' target='_blank' rel='noopener noreferrer'&gt;SPEC.md&lt;/a&gt; 及每个源数据集的许可。">By submitting, you confirm you have read and accept <a href="https://github.com/EgoHOIR/EgoHOIR/blob/main/PROTOCOL.md" target="_blank" rel="noopener noreferrer">PROTOCOL.md</a>, <a href="https://github.com/EgoHOIR/EgoHOIR/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">SPEC.md</a>, and each source dataset's license.</li>
+    <li data-i18n data-en="Every submission states its method source and provides a runnable verification package; verified results are listed on the official leaderboard." data-zh="每次提交都需要说明方法来源并提供可运行的验证包；通过验证的结果会列入正式榜单。">Every submission states its method source and verification package; verified results are listed.</li>
+    <li data-i18n data-en="To withdraw a submission, reply to your report e-mail." data-zh="撤回请回复报告邮件。">To withdraw a submission, reply to your report e-mail.</li>
+  </ul>
+</div></section>
+
+</main>
+<script src="assets/site.js?v=20261215a"></script>
+<script src="leaderboard-data.js?v=20261214c"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const REG=(window.LEADERBOARD_DATA&&window.LEADERBOARD_DATA.registry)||[];
+function bench(id){return REG.find(b=>b.benchmark_id===id)}
+const B=bench('egohoir-v1-native-hoi');
+function packExample(b,zh){
+  // The toolkit's commands, as the updated GitHub README gives them.
+  const id=b?b.benchmark_id:'—';
+  return (zh?[
+    '# 安装公开工具包（基础环境）',
+    'uv sync --locked',
+    '',
+    '# 1. 对照冻结的 Source Manifest 做格式检查：不需要真值。',
+    '#    缺失的切片会被列出（合法）；无效文件和未知切片 id 会被拒。',
+    'uv run egohoir-validate-predictions \\',
+    '    --predictions ./predictions \\',
+    '    --manifest src/egohoir_eval/datasets/manifests/source_manifest.tsv \\',
+    '    --benchmark '+id,
+    '',
+    '# 2. 训练数据声明：复制模板并如实填写。',
+    '#    模板带占位符，license_acknowledged 为 false；打包器拒绝未填写的声明，也绝不代填。',
+    'cp src/egohoir_eval/schemas/declaration.example.json declaration.json',
+    '',
+    '# 纯手部赛道用 egohoir-v1-native-hand',
+    '# 3. 对照冻结的 Source Manifest 生成 submission.zip——先校验，再对成品压缩包复验',
+    'uv run egohoir-pack \\',
+    '    --predictions ./predictions \\',
+    '    --manifest src/egohoir_eval/datasets/manifests/source_manifest.tsv \\',
+    '    --benchmark '+id+' \\',
+    '    --method-name "my-method" --contact "me@example.org" \\',
+    '    --declaration declaration.json \\',
+    '    --method-version "1.0" --paper-url "https://..." --code-url "https://..." \\',
+    '    --output submission.zip',
+    '',
+    '# 4. 对成品压缩包再跑一遍提交包校验——与组织方使用的是同一道门',
+    'uv run egohoir-validate-submission submission.zip \\',
+    '    --manifest src/egohoir_eval/datasets/manifests/source_manifest.tsv'
+  ]:[
+    '# install the public toolkit (base environment)',
+    'uv sync --locked',
+    '',
+    '# 1. debug a prediction directory: a format check against the manifest, no GT.',
+    '#    Missing clips are listed (legal); invalid files and unknown clip ids are rejected.',
+    'uv run egohoir-validate-predictions \\',
+    '    --predictions ./predictions \\',
+    '    --manifest src/egohoir_eval/datasets/manifests/source_manifest.tsv \\',
+    '    --benchmark '+id,
+    '',
+    '# 2. your training-data declaration: copy the template and fill it in truthfully.',
+    '#    It ships with placeholders and license_acknowledged false; the packager',
+    '#    refuses it unfilled and never fills anything in for you.',
+    'cp src/egohoir_eval/schemas/declaration.example.json declaration.json',
+    '',
+    '# hand-only track: use egohoir-v1-native-hand',
+    '# 3. build submission.zip against the frozen Source Manifest — validates first,',
+    '#    then re-verifies the finished archive',
+    'uv run egohoir-pack \\',
+    '    --predictions ./predictions \\',
+    '    --manifest src/egohoir_eval/datasets/manifests/source_manifest.tsv \\',
+    '    --benchmark '+id+' \\',
+    '    --method-name "my-method" --contact "me@example.org" \\',
+    '    --declaration declaration.json \\',
+    '    --method-version "1.0" --paper-url "https://..." --code-url "https://..." \\',
+    '    --output submission.zip',
+    '',
+    '# 4. the bundle gate on the finished ZIP — the same check the organizers run',
+    'uv run egohoir-validate-submission submission.zip \\',
+    '    --manifest src/egohoir_eval/datasets/manifests/source_manifest.tsv'
+  ]).join('\n');
+}
+function applyPage(){
+  const zh=window.EgoHOIR.i18n.current==='zh';
+  $('#pack-example').textContent=packExample(B,zh);
+  // The form of the first open official track that names one; nothing is linked while every track is closed.
+  const open=REG.find(b=>window.EgoHOIR.status._isOpen(b)&&/^https?:\/\//.test(b.submission_url||''));
+  const form=open?open.submission_url:'';
+  const a=$('#to-form');a.style.display=form?'':'none';if(form)a.href=form;
+}
+window.EgoHOIR.chrome.mount({active:'submit'});
+document.addEventListener('egohoir:lang',applyPage);
+applyPage();
+window.EgoHOIR.i18n.init();
+</script>
+</body>
+</html>

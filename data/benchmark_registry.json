@@ -1,0 +1,76 @@
+{
+ "schema": "egohoir.website.benchmark_registry.v1",
+ "site_data_version": "2026-12-14",
+ "notes": "Single source of truth for which evaluations are official, diagnostic, or exploratory. The website never recomputes scores; it only presents entries recorded under data/leaderboard/.",
+ "benchmarks": [
+  {
+   "benchmark_id": "egohoir-v1-native-hoi",
+   "display_name": "Native Hand–Object Recovery",
+   "tier": "official",
+   "population": 522,
+   "dataset_version": "egohoir-v1",
+   "inputs": "RGB video + official object name",
+   "headline_metric": "S",
+   "submission_status": "manual evaluation requests (no online API)",
+   "description": "Official end-to-end hand–object recovery benchmark on the fixed 522-clip corpus.",
+   "protocol_version": null,
+   "release_status": "open",
+   "submission_enabled": true,
+   "submission_mode": "manual",
+   "submission_url": "https://docs.google.com/forms/d/e/1FAIpQLSeUbbw3ZUBiHxwHdXaFiCBV2E1_sadKvu1mtPHKzLoEZgmikg/viewform"
+  },
+  {
+   "benchmark_id": "egohoir-v1-native-hand",
+   "display_name": "Native Hand-only Recovery",
+   "tier": "official",
+   "population": 522,
+   "dataset_version": "egohoir-v1",
+   "inputs": "RGB video",
+   "headline_metric": "hand_score",
+   "submission_status": "manual evaluation requests (no online API)",
+   "description": "Official hand-only recovery benchmark; coverage counts valid hand-frame predictions.",
+   "protocol_version": null,
+   "release_status": "open",
+   "submission_enabled": true,
+   "submission_mode": "manual",
+   "submission_url": "https://docs.google.com/forms/d/e/1FAIpQLSeUbbw3ZUBiHxwHdXaFiCBV2E1_sadKvu1mtPHKzLoEZgmikg/viewform"
+  },
+  {
+   "benchmark_id": "egohoir-v1-diagnostic-og",
+   "display_name": "Object-Grounded Evaluation",
+   "tier": "diagnostic",
+   "population": 522,
+   "dataset_version": "egohoir-v1",
+   "inputs": "RGB video + benchmark-provided object masks",
+   "headline_metric": "S",
+   "submission_status": "not open (diagnostic condition, no submission entry)",
+   "description": "Diagnostic condition from the paper: isolates downstream quality from object grounding.",
+   "protocol_version": null,
+   "release_status": "paper-reported only",
+   "submission_enabled": false,
+   "submission_mode": null
+  },
+  {
+   "benchmark_id": "egohoir-v1-exploratory-agentic",
+   "display_name": "Agentic Recovery Probe",
+   "tier": "exploratory",
+   "population": 80,
+   "dataset_version": "egohoir-v1",
+   "inputs": "RGB video + official object name; agentic policies with robot execution",
+   "headline_metric": "S",
+   "submission_status": "not open (exploratory, 20 clips per source)",
+   "description": "Exploratory 80-clip agentic probe; not a formal third track.",
+   "protocol_version": null,
+   "release_status": "paper-reported only",
+   "submission_enabled": false,
+   "submission_mode": null
+  }
+ ],
+ "protocol_version": null,
+ "prediction_spec": {
+  "name": "EgoHOIR prediction SPEC v1",
+  "source": "SPEC.md of the public toolkit, https://github.com/EgoHOIR/EgoHOIR",
+  "sha256": null,
+  "website_role": "quoted, not redefined; both native tracks frozen"
+ }
+}
