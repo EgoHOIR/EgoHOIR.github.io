@@ -56,19 +56,41 @@ window.LEADERBOARD_DATA = {
    "submission_mode": null
   },
   {
-   "benchmark_id": "egohoir-v1-exploratory-agentic",
-   "display_name": "Agentic Recovery Probe",
-   "tier": "exploratory",
+   "benchmark_id": "egohoir-v1-lite-hoi",
+   "display_name": "Lite",
+   "tier": "official",
    "population": 80,
    "dataset_version": "egohoir-v1",
-   "inputs": "RGB video + official object name; agentic policies with robot execution",
+   "inputs": "RGB video + official object name",
    "headline_metric": "S",
-   "submission_status": "not open (exploratory, 20 clips per source)",
-   "description": "Exploratory 80-clip agentic probe; not a formal third track.",
+   "submission_status": "manual evaluation requests (no online API)",
+   "description": "Official hand–object recovery on the original 80 Agentic clips, 20 from each source. All methods can enter.",
    "protocol_version": null,
-   "release_status": "paper-reported only",
-   "submission_enabled": false,
-   "submission_mode": null
+   "release_status": "open",
+   "submission_enabled": true,
+   "submission_mode": "manual",
+   "submission_url": "https://docs.google.com/forms/d/e/1FAIpQLSeUbbw3ZUBiHxwHdXaFiCBV2E1_sadKvu1mtPHKzLoEZgmikg/viewform",
+   "task": "hand_object",
+   "manifest": "lite80.tsv"
+  },
+  {
+   "benchmark_id": "egohoir-v1-stereo-hoi",
+   "display_name": "Stereo",
+   "tier": "official",
+   "population": 20,
+   "dataset_version": "egohoir-v1",
+   "inputs": "Synchronized HOT3D Aria grayscale streams 1201-1 and 1201-2, camera calibration, timestamps and the official object name",
+   "headline_metric": "S",
+   "submission_status": "manual evaluation requests (no online API)",
+   "description": "Hand–object recovery on 20 HOT3D clips with 3,000 synchronized stereo pairs. Ranked by the same S score as Hand–Object.",
+   "protocol_version": null,
+   "release_status": "open",
+   "submission_enabled": true,
+   "submission_mode": "manual",
+   "submission_url": "https://docs.google.com/forms/d/e/1FAIpQLSeUbbw3ZUBiHxwHdXaFiCBV2E1_sadKvu1mtPHKzLoEZgmikg/viewform",
+   "task": "hand_object",
+   "manifest": "stereo20.tsv",
+   "frame_pairs": 3000
   }
  ],
  "methods": [
@@ -934,10 +956,10 @@ window.LEADERBOARD_DATA = {
    "notes": "Official native hand–object recovery. Errors are means over gate passes; S is computed over all 522 clips. Values are the paper's (Tables 2 and 3: pass/D_N/D_V/D_L/D_HO,V/D_HO,L/q/S) at full precision, the figures its printed cells were rounded from. No entry may be added without a real experiment record.",
    "notes_cn": "正式 native 手-物恢复。误差为过门片段的均值；S 在全部 522 片段上计算。数值取自论文（表 2 与表 3：pass/D_N/D_V/D_L/D_HO,V/D_HO,L/q/S），为论文印出值舍入前的全精度数。没有真实实验记录的条目不得加入。"
   },
-  "diagnostic_og": {
-   "benchmark_id": "egohoir-v1-diagnostic-og",
-   "tier": "diagnostic",
-   "population": 522,
+  "lite_hoi": {
+   "benchmark_id": "egohoir-v1-lite-hoi",
+   "tier": "official",
+   "population": 80,
    "columns": [
     {
      "key": "method_name",
@@ -977,183 +999,6 @@ window.LEADERBOARD_DATA = {
      "key": "q",
      "label": "q ↑",
      "fmt": "score3"
-    },
-    {
-     "key": "S",
-     "label": "S ↑",
-     "fmt": "score3"
-    },
-    {
-     "key": "runtime_clips_per_hour",
-     "label": "Clips/hour ↑",
-     "fmt": "rate"
-    }
-   ],
-   "views": {
-    "paper": {
-     "key": "paper",
-     "verification": "paper_reported",
-     "lede": {
-      "en": "Paper-reported results of the object-grounded diagnostic condition.",
-      "zh": "论文报告的物体接地诊断条件结果。"
-     },
-     "rows": [
-      {
-       "method_id": "dai",
-       "method_name": "DAI og",
-       "entry_id": "dai-og-diagnostic-og-v1",
-       "verification": "paper_reported",
-       "evaluator_version": null,
-       "evaluation_date": null,
-       "runtime_clips_per_hour": 0.58,
-       "note": null,
-       "visualization_ids": [
-        "dai"
-       ],
-       "population": 522,
-       "pass_rate": 0.632184,
-       "D_N": 189.8293,
-       "D_V": 86.6287,
-       "D_L": 17.2745,
-       "D_HO,V": 155.1993,
-       "D_HO,L": 91.6882,
-       "q": 0.6490371269749037,
-       "S": 0.4103108273979276,
-       "leader_key": "S",
-       "gate_passed": 330,
-       "gate_failed": 172,
-       "a": null,
-       "rank": 1
-      },
-      {
-       "method_id": "chord",
-       "method_name": "CHORD og",
-       "entry_id": "chord-og-diagnostic-og-v1",
-       "verification": "paper_reported",
-       "evaluator_version": null,
-       "evaluation_date": null,
-       "runtime_clips_per_hour": 4.7,
-       "note": null,
-       "visualization_ids": [
-        "v2d-shared"
-       ],
-       "population": 522,
-       "pass_rate": 0.6341,
-       "D_N": 269.6138,
-       "D_V": 113.0176,
-       "D_L": 33.1657,
-       "D_HO,V": 256.3285,
-       "D_HO,L": 157.6378,
-       "q": 0.49686589660342073,
-       "S": 0.3150624746661537,
-       "leader_key": "S",
-       "gate_passed": 331,
-       "gate_failed": 173,
-       "a": null,
-       "rank": 2
-      }
-     ],
-     "updated": "2026-12-13"
-    }
-   },
-   "default_view": "paper",
-   "rows": [
-    {
-     "method_id": "dai",
-     "method_name": "DAI og",
-     "entry_id": "dai-og-diagnostic-og-v1",
-     "verification": "paper_reported",
-     "evaluator_version": null,
-     "evaluation_date": null,
-     "runtime_clips_per_hour": 0.58,
-     "note": null,
-     "visualization_ids": [
-      "dai"
-     ],
-     "population": 522,
-     "pass_rate": 0.632184,
-     "D_N": 189.8293,
-     "D_V": 86.6287,
-     "D_L": 17.2745,
-     "D_HO,V": 155.1993,
-     "D_HO,L": 91.6882,
-     "q": 0.6490371269749037,
-     "S": 0.4103108273979276,
-     "leader_key": "S",
-     "gate_passed": 330,
-     "gate_failed": 172,
-     "a": null,
-     "rank": 1
-    },
-    {
-     "method_id": "chord",
-     "method_name": "CHORD og",
-     "entry_id": "chord-og-diagnostic-og-v1",
-     "verification": "paper_reported",
-     "evaluator_version": null,
-     "evaluation_date": null,
-     "runtime_clips_per_hour": 4.7,
-     "note": null,
-     "visualization_ids": [
-      "v2d-shared"
-     ],
-     "population": 522,
-     "pass_rate": 0.6341,
-     "D_N": 269.6138,
-     "D_V": 113.0176,
-     "D_L": 33.1657,
-     "D_HO,V": 256.3285,
-     "D_HO,L": 157.6378,
-     "q": 0.49686589660342073,
-     "S": 0.3150624746661537,
-     "leader_key": "S",
-     "gate_passed": 331,
-     "gate_failed": 173,
-     "a": null,
-     "rank": 2
-    }
-   ],
-   "notes": "Object-grounded diagnostic condition (benchmark-provided object masks). Shown separately from the official native ranking; no submission entry in v1. Values are the paper's (Table 2, diagnostic block, and Table 3) at full precision, the figures its printed cells were rounded from.",
-   "notes_cn": "Object-grounded 诊断条件（基准提供物体掩码）。与正式 native 排名分开展示；v1 无提交入口。数值取自论文（表 2 诊断块与表 3），为论文印出值舍入前的全精度数。"
-  },
-  "exploratory_agentic": {
-   "benchmark_id": "egohoir-v1-exploratory-agentic",
-   "tier": "exploratory",
-   "population": 80,
-   "columns": [
-    {
-     "key": "method_name",
-     "label": "Method"
-    },
-    {
-     "key": "pass_rate",
-     "label": "Pass ↑",
-     "fmt": "pct"
-    },
-    {
-     "key": "D_N",
-     "label": "D_N ↓",
-     "fmt": "mm"
-    },
-    {
-     "key": "D_V",
-     "label": "D_V ↓",
-     "fmt": "mm"
-    },
-    {
-     "key": "D_L",
-     "label": "D_L ↓",
-     "fmt": "mm"
-    },
-    {
-     "key": "D_HO,V",
-     "label": "D_HO,V ↓",
-     "fmt": "mm"
-    },
-    {
-     "key": "D_HO,L",
-     "label": "D_HO,L ↓",
-     "fmt": "mm"
     },
     {
      "key": "S",
@@ -1286,8 +1131,8 @@ window.LEADERBOARD_DATA = {
      "key": "paper",
      "verification": "paper_reported",
      "lede": {
-      "en": "Paper-reported exploratory probe on an 80-clip subset — not a submission track.",
-      "zh": "论文报告的探索性结果，80 片段子集，不作为提交赛道。"
+      "en": "",
+      "zh": ""
      },
      "rows": [
       {
@@ -1505,8 +1350,260 @@ window.LEADERBOARD_DATA = {
      "rank": 4
     }
    ],
-   "notes": "Exploratory 80-clip agentic probe (20 clips per source); not a formal third track and not open for submission. Errors are means over gate-passing clips with usable outputs; S is computed over all 80 clips. Values are the paper's (Table 4) at full precision, the figures its printed cells were rounded from (AGILE S 0.373 displayed as 0.37; CHORD e2e S 0.352 displayed as 0.35; RoboSkills S 0.219 displayed as 0.22; DAI e2e S 0.126 displayed as 0.13).",
-   "notes_cn": "探索性 80 片段 agentic 探针（每源 20 段）；不是正式第三赛道，不开放提交。误差为过门且有可用输出的片段上的均值；S 在全部 80 片段上计算。数值取自论文（表 4），为论文印出值舍入前的全精度数（AGILE S 0.373 displayed as 0.37；CHORD e2e S 0.352 displayed as 0.35；RoboSkills S 0.219 displayed as 0.22；DAI e2e S 0.126 displayed as 0.13）。"
+   "notes": "Lite uses the 80 clips from the original Agentic evaluation. The paper results include the four original baselines. S is computed over all 80 clips. Mean errors include only clips that passed the gate and produced usable predictions.",
+   "notes_cn": "Lite 沿用原 Agentic 评测的 80 个片段。论文结果保留了最初 4 个基线方法的成绩。S 按全部 80 个片段计算，平均误差只统计通过评测门槛且有可用预测的片段。"
+  },
+  "stereo_hoi": {
+   "benchmark_id": "egohoir-v1-stereo-hoi",
+   "tier": "official",
+   "population": 20,
+   "columns": [
+    {
+     "key": "method_name",
+     "label": "Method"
+    },
+    {
+     "key": "pass_rate",
+     "label": "Pass ↑",
+     "fmt": "pct"
+    },
+    {
+     "key": "D_N",
+     "label": "D_N ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "D_V",
+     "label": "D_V ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "D_L",
+     "label": "D_L ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "D_HO,V",
+     "label": "D_HO,V ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "D_HO,L",
+     "label": "D_HO,L ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "q",
+     "label": "q ↑",
+     "fmt": "score3"
+    },
+    {
+     "key": "S",
+     "label": "S ↑",
+     "fmt": "score3"
+    },
+    {
+     "key": "runtime_clips_per_hour",
+     "label": "Clips/hour ↑",
+     "fmt": "rate"
+    }
+   ],
+   "views": {
+    "pending": {
+     "key": "pending",
+     "lede": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": []
+    }
+   },
+   "default_view": "pending",
+   "rows": [],
+   "notes": null,
+   "notes_cn": null
+  },
+  "diagnostic_og": {
+   "benchmark_id": "egohoir-v1-diagnostic-og",
+   "tier": "diagnostic",
+   "population": 522,
+   "columns": [
+    {
+     "key": "method_name",
+     "label": "Method"
+    },
+    {
+     "key": "pass_rate",
+     "label": "Pass ↑",
+     "fmt": "pct"
+    },
+    {
+     "key": "D_N",
+     "label": "D_N ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "D_V",
+     "label": "D_V ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "D_L",
+     "label": "D_L ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "D_HO,V",
+     "label": "D_HO,V ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "D_HO,L",
+     "label": "D_HO,L ↓",
+     "fmt": "mm"
+    },
+    {
+     "key": "q",
+     "label": "q ↑",
+     "fmt": "score3"
+    },
+    {
+     "key": "S",
+     "label": "S ↑",
+     "fmt": "score3"
+    },
+    {
+     "key": "runtime_clips_per_hour",
+     "label": "Clips/hour ↑",
+     "fmt": "rate"
+    }
+   ],
+   "views": {
+    "paper": {
+     "key": "paper",
+     "verification": "paper_reported",
+     "lede": {
+      "en": "Paper-reported results of the object-grounded diagnostic condition.",
+      "zh": "论文报告的物体接地诊断条件结果。"
+     },
+     "rows": [
+      {
+       "method_id": "dai",
+       "method_name": "DAI og",
+       "entry_id": "dai-og-diagnostic-og-v1",
+       "verification": "paper_reported",
+       "evaluator_version": null,
+       "evaluation_date": null,
+       "runtime_clips_per_hour": 0.58,
+       "note": null,
+       "visualization_ids": [
+        "dai"
+       ],
+       "population": 522,
+       "pass_rate": 0.632184,
+       "D_N": 189.8293,
+       "D_V": 86.6287,
+       "D_L": 17.2745,
+       "D_HO,V": 155.1993,
+       "D_HO,L": 91.6882,
+       "q": 0.6490371269749037,
+       "S": 0.4103108273979276,
+       "leader_key": "S",
+       "gate_passed": 330,
+       "gate_failed": 172,
+       "a": null,
+       "rank": 1
+      },
+      {
+       "method_id": "chord",
+       "method_name": "CHORD og",
+       "entry_id": "chord-og-diagnostic-og-v1",
+       "verification": "paper_reported",
+       "evaluator_version": null,
+       "evaluation_date": null,
+       "runtime_clips_per_hour": 4.7,
+       "note": null,
+       "visualization_ids": [
+        "v2d-shared"
+       ],
+       "population": 522,
+       "pass_rate": 0.6341,
+       "D_N": 269.6138,
+       "D_V": 113.0176,
+       "D_L": 33.1657,
+       "D_HO,V": 256.3285,
+       "D_HO,L": 157.6378,
+       "q": 0.49686589660342073,
+       "S": 0.3150624746661537,
+       "leader_key": "S",
+       "gate_passed": 331,
+       "gate_failed": 173,
+       "a": null,
+       "rank": 2
+      }
+     ],
+     "updated": "2026-12-13"
+    }
+   },
+   "default_view": "paper",
+   "rows": [
+    {
+     "method_id": "dai",
+     "method_name": "DAI og",
+     "entry_id": "dai-og-diagnostic-og-v1",
+     "verification": "paper_reported",
+     "evaluator_version": null,
+     "evaluation_date": null,
+     "runtime_clips_per_hour": 0.58,
+     "note": null,
+     "visualization_ids": [
+      "dai"
+     ],
+     "population": 522,
+     "pass_rate": 0.632184,
+     "D_N": 189.8293,
+     "D_V": 86.6287,
+     "D_L": 17.2745,
+     "D_HO,V": 155.1993,
+     "D_HO,L": 91.6882,
+     "q": 0.6490371269749037,
+     "S": 0.4103108273979276,
+     "leader_key": "S",
+     "gate_passed": 330,
+     "gate_failed": 172,
+     "a": null,
+     "rank": 1
+    },
+    {
+     "method_id": "chord",
+     "method_name": "CHORD og",
+     "entry_id": "chord-og-diagnostic-og-v1",
+     "verification": "paper_reported",
+     "evaluator_version": null,
+     "evaluation_date": null,
+     "runtime_clips_per_hour": 4.7,
+     "note": null,
+     "visualization_ids": [
+      "v2d-shared"
+     ],
+     "population": 522,
+     "pass_rate": 0.6341,
+     "D_N": 269.6138,
+     "D_V": 113.0176,
+     "D_L": 33.1657,
+     "D_HO,V": 256.3285,
+     "D_HO,L": 157.6378,
+     "q": 0.49686589660342073,
+     "S": 0.3150624746661537,
+     "leader_key": "S",
+     "gate_passed": 331,
+     "gate_failed": 173,
+     "a": null,
+     "rank": 2
+    }
+   ],
+   "notes": "Object-grounded diagnostic condition (benchmark-provided object masks). Shown separately from the official native ranking; no submission entry in v1. Values are the paper's (Table 2, diagnostic block, and Table 3) at full precision, the figures its printed cells were rounded from.",
+   "notes_cn": "Object-grounded 诊断条件（基准提供物体掩码）。与正式 native 排名分开展示；v1 无提交入口。数值取自论文（表 2 诊断块与表 3），为论文印出值舍入前的全精度数。"
   }
  }
 };

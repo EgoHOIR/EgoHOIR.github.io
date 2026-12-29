@@ -6,7 +6,7 @@
 DIR holds the records; none of them is copied into the repository (they carry internal paths):
   runs/<name>/run.json, runs/<name>/results/summary.json   one completed run of the public evaluator (run_official.py)
   hand_scores.json                                         the hand-only re-evaluation, one entry a method
-  agentic_report.json                                      the exploratory 80-clip probe, A semantics
+  agentic_report.json                                      the original 80-clip Lite baselines, A semantics
 
 data/organizer/sources.json says which record feeds which row and how the organizer view of a track is described.
 Every number of a row is read from its record.  The paper-reported rows in data/leaderboard/*.json are not touched.
@@ -73,7 +73,10 @@ class Exporter:
         _, summary = self.record(f"runs/{spec['run']}/results/summary.json")
         if run["status"] != "completed" or not run["evaluation_completed"]:
             raise SystemExit(f"{spec['run']}: the run did not complete")
-        if int(summary["population"]["expected_clips"]) != population or run["bundle"]["benchmark_id"] != self.sources["tracks"][track]["benchmark_id"]:
+        benchmark_id = self.sources["tracks"][track]["benchmark_id"]
+        if (int(summary["population"]["expected_clips"]) != population or run["bundle"]["benchmark_id"] != benchmark_id
+                or (track in ("lite_hoi", "stereo_hoi") and (summary["benchmark_id"] != benchmark_id
+                    or summary["track"] != "hand_object" or not summary["evaluation_completed"]))):
             raise SystemExit(f"{spec['run']}: not a run of {self.sources['tracks'][track]['benchmark_id']} over {population} clips")
         counts = summary["status_counts"]
         means = summary["metric_means"]
@@ -82,9 +85,11 @@ class Exporter:
             "entry_id": spec["entry_id"], "method_id": spec["method_id"], "method_name": spec["method_name"],
             "benchmark_id": run["bundle"]["benchmark_id"], "benchmark_version": "v1", "dataset_version": "v1",
             "evaluator_version": summary["evaluator_version"], "protocol_version": None, "population": population,
-            "scores": {"S": unit(summary["scores"]["S"]), "a": unit(summary["scores"]["a"]), "q": unit(summary["scores"]["q"])},
+            "scores": {"S": unit(summary["scores"]["S"]), "a": unit(summary["scores"]["a"]),
+                       "q": None if summary["scores"]["q"] is None else unit(summary["scores"]["q"])},
             "metrics_mm": {"pass_rate": round(counts.get("VALID", 0) / population, 6),
-                           **{SITE_KEYS.get(k, k): mm(means[k]["mean_m"] * 1000) for k in HOI_METRICS}},
+                           **{SITE_KEYS.get(k, k): mm(means[k]["mean_m"] * 1000) if means[k]["mean_m"] is not None else None
+                              for k in HOI_METRICS}},
             "metric_counts": {"gate_passed": counts.get("VALID", 0), "gate_failed": counts.get("GATE_FAILED", 0),
                               "not_delivered": counts.get("MISSING_PREDICTION", 0),
                               "notes": "Errors are means over gate passes; S is computed over the whole population."},
@@ -131,6 +136,8 @@ class Exporter:
 
     def from_agentic(self, spec: dict, track: str, population: int) -> dict:
         _, report = self.record("agentic_report.json")
+        if track == "lite_hoi" and self.used["agentic_report.json"] != self.sources["tracks"][track]["agentic_report_sha256"]:
+            raise SystemExit("Lite: unexpected Agentic baseline report")
         node = report
         for key in spec["report_key"].split("/"):
             node = node[key]
@@ -158,7 +165,11 @@ class Exporter:
     def track(self, track: str) -> dict:
         described = self.sources["tracks"][track]
         makers = {"run": self.from_run, "hand": self.from_hand, "agentic": self.from_agentic}
-        entries = [makers[spec["kind"]](spec, track, int(described["population"])) for spec in self.sources["rows"].get(track, [])]
+        allowed = {"lite_hoi": {"agentic", "run"}, "stereo_hoi": {"run"}}
+        specs = self.sources["rows"].get(track, [])
+        if track in allowed and any(spec["kind"] not in allowed[track] for spec in specs):
+            raise SystemExit(f"{track}: incompatible result source")
+        entries = [makers[spec["kind"]](spec, track, int(described["population"])) for spec in specs]
         if not entries:
             raise SystemExit(f"{track}: no row")
         dates = sorted(entry["evaluation_date"] for entry in entries)
@@ -176,6 +187,10 @@ def main(argv: list[str] | None = None) -> int:
     sources = read(ROOT / "data" / "organizer" / "sources.json")
     args.rows.mkdir(parents=True, exist_ok=True)
     for track in sources["tracks"]:
+        if track == "stereo_hoi" and not sources["rows"].get(track):
+            if (args.rows / f"{track}.json").exists():
+                raise SystemExit(f"{track}: leaderboard file present without source rows")
+            continue
         document = Exporter(args.records, sources).track(track)
         text = json.dumps(document, indent=1, ensure_ascii=False) + "\n"
         leaked = [needle for needle in INTERNAL if needle in text]

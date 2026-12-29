@@ -20,10 +20,20 @@
     "zh": ""
    }
   },
-  "exploratory_agentic": {
-   "benchmark_id": "egohoir-v1-exploratory-agentic",
-   "tier": "exploratory",
+  "lite_hoi": {
+   "benchmark_id": "egohoir-v1-lite-hoi",
+   "tier": "official",
    "population": 80,
+   "lede": {
+    "en": "",
+    "zh": ""
+   },
+   "agentic_report_sha256": "4cd72dbb682c8fe6ee2f6f5296c7e6447c4d76b949243ef31a66804a486ce08c"
+  },
+  "stereo_hoi": {
+   "benchmark_id": "egohoir-v1-stereo-hoi",
+   "tier": "official",
+   "population": 20,
    "lede": {
     "en": "",
     "zh": ""
@@ -109,7 +119,7 @@
     "note": ""
    }
   ],
-  "exploratory_agentic": [
+  "lite_hoi": [
    {
     "kind": "agentic",
     "report_key": "agentic_agile_detector_side",
@@ -142,6 +152,7 @@
     "entry_id": "dai-e2e-agentic-organizer",
     "note": ""
    }
-  ]
+  ],
+  "stereo_hoi": []
  }
 }

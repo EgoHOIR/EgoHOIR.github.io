@@ -11,7 +11,10 @@
   // A payload is taken only whole: every track must name a view it can show.
   function usable(data) {
     if (!data || SCHEMAS.indexOf(data.schema) < 0 || !Array.isArray(data.registry) || !data.tracks) return false;
+    // A cached payload from before a track launch must not replace the current tabs.
+    const embedded = window.LEADERBOARD_DATA && window.LEADERBOARD_DATA.tracks;
     const keys = Object.keys(data.tracks);
+    if (embedded && (Object.keys(embedded).length !== keys.length || keys.some(key => !embedded[key]))) return false;
     for (let i = 0; i < keys.length; i++) {
       const track = data.tracks[keys[i]];
       if (!track || !track.views || !track.default_view || !track.views[track.default_view]) return false;

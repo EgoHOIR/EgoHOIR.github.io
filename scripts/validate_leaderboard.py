@@ -40,13 +40,51 @@ def main() -> int:
     check(shipped_json == build.render_json(payload), "data/leaderboard.json is not the build of the data (re-run scripts/build_leaderboard.py)")
     embedded = json.loads(shipped_js.split("window.LEADERBOARD_DATA = ", 1)[1].rstrip().rstrip(";"))
     check(embedded == payload, "the embedded copy and the fetched copy do not carry the same payload")
+    official = {b["benchmark_id"].removeprefix("egohoir-v1-").replace("-", "_"): b
+                for b in payload["registry"] if b["tier"] == "official"}
+    check(set(official) == {"native_hand", "native_hoi", "lite_hoi", "stereo_hoi"}, "unexpected submission tracks")
+    check("exploratory_agentic" not in payload["tracks"] and
+          all(b["benchmark_id"] != "egohoir-v1-exploratory-agentic" for b in payload["registry"]),
+          "Agentic belongs to Lite, not a second leaderboard")
+    sources = build.load(build.DATA / "organizer" / "sources.json")
+    check(official["stereo_hoi"]["frame_pairs"] == 3000, "Stereo: incorrect number of image pairs")
+    for track, manifest in (("lite_hoi", "lite80.tsv"), ("stereo_hoi", "stereo20.tsv")):
+        benchmark = official[track]
+        check(benchmark["manifest"] == manifest, f"{track}: wrong submission manifest")
+        check(benchmark["task"] == "hand_object" and benchmark["headline_metric"] == "S" and
+              payload["tracks"][track]["columns"] == payload["tracks"]["native_hoi"]["columns"],
+              f"{track}: task, score and columns must match Hand–Object")
+    lite = build.load(build.DATA / "organizer" / "rows" / "lite_hoi.json")
+    check(lite["records"].get("agentic_report.json") == sources["tracks"]["lite_hoi"]["agentic_report_sha256"],
+          "Lite: unexpected baseline report")
+    baseline = [r for r in lite["entries"] if r["source"]["kind"] == "agentic_reevaluation"]
+    expected = {r["method_id"]: r["report_key"] for r in sources["rows"]["lite_hoi"] if r["kind"] == "agentic"}
+    check(len(baseline) == len(expected) == 4 and
+          all(r["source"]["semantics"] == "A" and expected.get(r["method_id"]) == r["source"]["report_key"]
+              for r in baseline), "Lite: incorrect baseline sources")
+    paper = {r["method_id"]: r for r in payload["tracks"]["lite_hoi"]["views"]["paper"]["rows"]}
+    check({r["method_id"] for r in baseline} == set(paper) == set(expected), "Lite: baseline method mismatch")
+    for entry in baseline:
+        row = paper[entry["method_id"]]
+        check(row["S"] == entry["scores"]["S"] and
+              all(row[k] == v for k, v in entry["metrics_mm"].items()),
+              f"Lite: published baseline changed for {entry['method_id']}")
     for track, body in payload["tracks"].items():
+        if track in official:
+            benchmark = official[track]
+            check(benchmark["benchmark_id"] == body["benchmark_id"], f"{track}: registry ID mismatch")
+            check(benchmark["headline_metric"] in {c["key"] for c in body["columns"]}, f"{track}: wrong metric columns")
+        if "pending" in body["views"]:
+            check(set(body["views"]) == {"pending"} and not body["rows"], f"{track}: pending board must be empty")
+        check(body["rows"] == body["views"][body["default_view"]]["rows"], f"{track}: inconsistent default rows")
         scored = [c["key"] for c in body["columns"] if c.get("fmt") in ("score2", "score3")]
         for key, view in body["views"].items():
             rows = view["rows"]
             check([r["rank"] for r in rows] == list(range(1, len(rows) + 1)), f"{track}/{key}: ranks do not run 1..{len(rows)}")
             for r in rows:
                 where = f"{track}/{key}: {r['method_name']}"
+                if track in official:
+                    check(r["leader_key"] == official[track]["headline_metric"], f"{where}: wrong ranking metric")
                 check(r.get(r["leader_key"]) is not None, f"{where}: no headline score")
                 check(r["population"] == body["population"], f"{where}: population {r['population']} is not {body['population']}")
                 for value in [r.get(c) for c in scored] + [r.get("a")]:

@@ -327,6 +327,8 @@ header nav a:hover{color:var(--ink)}
 .board-tabs button.active{background:var(--dark);color:#fff}
 .board-tabs button:not(.active):hover{background:#f2f3f5}
 .board-tabs button[hidden]{display:none}
+@media(max-width:680px){.official-table-wrap.no-results{display:none}}
+@media(max-width:560px){.board-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:22px;gap:4px}.board-tabs button{padding-inline:6px}}
 .board-note{margin:13px 0 0;color:var(--muted);font-size:16px;text-align:center}
 .board-note strong{color:var(--ink)}
 
@@ -769,10 +771,11 @@ html[data-theme="dark"] .finding-note{background:linear-gradient(90deg,#18202d,#
     <h2><span data-i18n data-en="Leaderboard." data-zh="排行榜。">Leaderboard.</span></h2>
     <p><span id="board-lede">—</span></p>
   </div>
-  <div class="board-tabs" role="tablist" aria-label="Leaderboard track">
+  <div class="board-tabs" role="tablist" aria-label="Leaderboard track" data-i18n-aria data-en-aria="Leaderboard track" data-zh-aria="排行榜赛道">
     <button type="button" class="active" data-preview-track="native_hand" role="tab" aria-selected="true" data-i18n data-en="Hand-only" data-zh="纯手部">Hand-only</button>
     <button type="button" data-preview-track="native_hoi" role="tab" aria-selected="false" data-i18n data-en="Hand–Object" data-zh="手–物">Hand–Object</button>
-    <button type="button" data-preview-track="exploratory_agentic" role="tab" aria-selected="false" data-i18n data-en="Agentic" data-zh="Agentic">Agentic</button>
+    <button type="button" data-preview-track="lite_hoi" role="tab" aria-selected="false" data-i18n data-en="Lite" data-zh="轻量手物">Lite</button>
+    <button type="button" data-preview-track="stereo_hoi" role="tab" aria-selected="false" data-i18n data-en="Stereo" data-zh="双目手物">Stereo</button>
   </div>
   <div class="official-board">
     <div class="official-metric"><span data-i18n data-en="Population" data-zh="样本数">Population</span><strong id="official-population">—</strong></div>
@@ -786,6 +789,7 @@ html[data-theme="dark"] .finding-note{background:linear-gradient(90deg,#18202d,#
       <tbody id="board-body"></tbody>
     </table>
   </div>
+  <p id="board-empty" class="board-note" hidden data-i18n data-en="No results published for this track yet." data-zh="该赛道暂无结果条目——结果发布后会显示在这里。"></p>
   <div class="footnotes" id="board-footnotes"></div>
   <p style="margin-top:16px"><a class="more" href="leaderboard.html"><span data-i18n data-en="Open the full leaderboard →" data-zh="打开完整排行榜 →">Open the full leaderboard →</span></a></p>
 </section>
@@ -849,7 +853,7 @@ html[data-theme="dark"] .finding-note{background:linear-gradient(90deg,#18202d,#
 
 
 <script src="assets/site.js?v=20261215a"></script>
-<script src="leaderboard-data.js?v=20261214c"></script>
+<script src="leaderboard-data.js?v=20261229d"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1534,7 +1538,8 @@ function fmt(v,f){
 const PREVIEW_META={
  native_hoi:{badge:'official',en:{badge:'Official',scope:'Hand–object',lede:'Paper-reported results on the fixed 522-clip population.',leader:'Leader · by S',hl:'Most gate passes'},zh:{badge:'正式',scope:'手–物',lede:'论文报告的结果，固定 522 片段总体。',leader:'榜首 · 按 S',hl:'过门最多'}},
  native_hand:{badge:'official',en:{badge:'Official',scope:'Hand-only',lede:'Paper-reported results on the fixed 522-clip population.',leader:'Leader · by Hand Score',hl:'Lowest global MPJPE'},zh:{badge:'正式',scope:'纯手部',lede:'论文报告的结果，固定 522 片段总体。',leader:'榜首 · 按 Hand Score',hl:'全局 MPJPE 最低'}},
- exploratory_agentic:{badge:'exploratory',en:{badge:'Exploratory',scope:'Agentic',lede:'Paper-reported exploratory probe on an 80-clip subset — not a submission track.',leader:'Leader · by S',hl:'Highest pass rate'},zh:{badge:'探索',scope:'Agentic',lede:'论文报告的探索性结果，80 片段子集，不作为提交赛道。',leader:'榜首 · 按 S',hl:'通过率最高'}}
+ lite_hoi:{en:{scope:'Lite',leader:'Leader · by S',hl:'Highest pass rate'},zh:{scope:'轻量手物（Lite）',leader:'榜首 · 按 S',hl:'通过率最高'}},
+ stereo_hoi:{en:{scope:'Stereo',leader:'Leader · by S',hl:'Most gate passes'},zh:{scope:'双目手物',leader:'榜首 · 按 S',hl:'通过评测的片段最多'}}
 };
 // A track shows one source at a time: the organizers' re-evaluation where there is one, otherwise the rows the paper reports.
 function sourceOf(key){const track=TRACKS[key];return track.views&&track.views.organizer?'organizer':(track.default_view||'paper')}
@@ -1559,17 +1564,21 @@ function renderPreview(){
   const lede=ledeOf(key);$('#board-lede').textContent=lede;$('#board-lede').parentElement.hidden=!lede;
   $('#official-population').textContent=track.population+(lang==='zh'?' 片段':' clips');
   $('#official-scope').textContent=m.scope;
+  $('#leaderboard a.more').href='leaderboard.html#'+key;
+  $('#board-empty').hidden=!!rows.length;
+  $('#leaderboard .official-table-wrap').classList.toggle('no-results',!rows.length);
   $('#official-leader-label').textContent=m.leader;
   $('#official-leader').textContent=leader?leader.method_name:'—';
   $('#official-highlight-label').textContent=m.hl;
   let hl='—';
   if(rows.length){
-    const best=key==='native_hoi'
+    const handObject=key==='native_hoi'||key==='stereo_hoi';
+    const best=handObject
       ?rows.reduce((a,b)=>((b.gate_passed||0)>(a?.gate_passed||0)?b:a),rows[0])
       :(key==='native_hand'
         ?rows.reduce((a,b)=>((b.global_mpjpe_mm??1e9)<(a?.global_mpjpe_mm??1e9)?b:a),rows[0])
         :rows.reduce((a,b)=>((b.pass_rate??-1)>(a?.pass_rate??-1)?b:a),rows[0]));
-    if(key==='native_hoi')hl=`${best.method_name} · ${best.gate_passed} / ${track.population}`;
+    if(handObject)hl=`${best.method_name} · ${best.gate_passed} / ${track.population}`;
     else if(key==='native_hand')hl=`${best.method_name} · ${fmt(best.global_mpjpe_mm,'mm')}`;
     else hl=`${best.method_name} · ${fmt(best.pass_rate,'pct')}`;
   }
@@ -1621,6 +1630,6 @@ function init(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 
 </script>
-<script src="assets/leaderboard-loader.js"></script>
+<script src="assets/leaderboard-loader.js?v=20261229b"></script>
 </body>
 </html>

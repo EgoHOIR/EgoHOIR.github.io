@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EgoHOIR | Leaderboard &amp; Results</title>
-<meta name="description" content="Official EgoHOIR leaderboard: hand-only and hand–object 3D interaction recovery results on 522 egocentric clips, with coverage, conditional quality, and score S.">
+<meta name="description" content="Official EgoHOIR leaderboard: Hand, Hand–Object, Lite and Stereo results with separate populations, coverage and scores.">
 <link rel="canonical" href="https://egohoir.github.io/leaderboard.html">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EgoHOIR">
 <meta property="og:title" content="EgoHOIR | Leaderboard &amp; Results">
-<meta property="og:description" content="Official EgoHOIR leaderboard: hand-only and hand–object 3D interaction recovery results on 522 egocentric clips, with coverage, conditional quality, and score S.">
+<meta property="og:description" content="Official EgoHOIR leaderboard: Hand, Hand–Object, Lite and Stereo results with separate populations, coverage and scores.">
 <meta property="og:url" content="https://egohoir.github.io/leaderboard.html">
 <meta property="og:image" content="https://egohoir.github.io/paper_media/teaser.jpg">
 <meta property="og:image:width" content="1800">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="EgoHOIR benchmark overview across four datasets and 522 clips.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EgoHOIR | Leaderboard &amp; Results">
-<meta name="twitter:description" content="Official EgoHOIR leaderboard for 3D hand–object interaction recovery and hand-only recovery on 522 egocentric clips.">
+<meta name="twitter:description" content="Official EgoHOIR leaderboard for Hand, Hand–Object, Lite and Stereo.">
 <meta name="twitter:image" content="https://egohoir.github.io/paper_media/teaser.jpg">
 <script>try{if(localStorage.getItem('egohoir_theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <link rel="stylesheet" href="assets/subpage.css">
@@ -27,7 +27,17 @@
 .head{padding:26px 26px 6px}
 .head h2{margin:0;font-size:28px}
 .toolbar{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:16px 26px 18px}
-.toolbar label{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:15px;font-weight:650}
+.toolbar label{display:flex;flex-wrap:wrap;align-items:center;gap:9px;color:var(--muted);font-size:15px;font-weight:650}
+.segment{flex-wrap:wrap;justify-content:center;border-radius:22px}
+.segment button{padding:9px 14px}
+@media(max-width:620px){
+ .head h2{font-size:clamp(18px,5.2vw,24px);text-wrap:balance}
+ #site-header{flex-wrap:wrap;gap:6px}
+ #site-header nav{order:3;width:100%;justify-content:space-between;margin:0;gap:6px;font-size:12px}
+ #site-header .header-tools{position:static}
+ .segment{display:grid;grid-template-columns:repeat(2,1fr);width:100%}
+ .segment button{padding:8px 5px}
+}
 .toolbar label[hidden],.segment button[hidden]{display:none}
 #group{border:1px solid #e3e5e8;border-radius:12px;background:#fff;padding:10px 12px;color:var(--ink);font-size:15px}
 #search{border:1px solid #e3e5e8;border-radius:99px;background:#fff;padding:10px 16px;color:var(--ink);font-size:15px;min-width:170px}
@@ -54,6 +64,7 @@ html[data-theme="dark"] #group,html[data-theme="dark"] #search{background:#181b2
 html[data-theme="dark"] .bar{background:#2a2f36}
 html[data-theme="dark"] .rank:not(.rank-1):not(.rank-2):not(.rank-3){background:#2a2f36}
 @media(max-width:640px){.toolbar{align-items:stretch;flex-direction:column}.toolbar>*{width:100%}}
+@media(max-width:680px){.table-scroll.no-results table{display:none}}
 </style>
 </head>
 <body>
@@ -68,7 +79,12 @@ html[data-theme="dark"] .rank:not(.rank-1):not(.rank-2):not(.rank-3){background:
 <section class="panel">
   <div class="head"><h2 id="table-title"><span id="table-name">—</span></h2></div>
   <div class="toolbar">
-    <label><span data-i18n data-en="Track" data-zh="赛道">Track</span><span class="segment" role="group"><button type="button" data-track="native_hand" class="active" data-i18n data-en="Hand-only" data-zh="纯手部">Hand-only</button><button type="button" data-track="native_hoi" data-i18n data-en="Hand–Object" data-zh="手–物">Hand–Object</button><button type="button" data-track="exploratory_agentic" data-i18n data-en="Agentic" data-zh="Agentic">Agentic</button></span></label>
+    <label><span data-i18n data-en="Track" data-zh="赛道">Track</span><span class="segment" role="group" aria-label="Track" data-i18n-aria data-en-aria="Track" data-zh-aria="赛道">
+      <button type="button" data-track="native_hand" data-i18n data-en="Hand-only" data-zh="纯手部">Hand-only</button>
+      <button type="button" data-track="native_hoi" data-i18n data-en="Hand–Object" data-zh="手–物">Hand–Object</button>
+      <button type="button" data-track="lite_hoi" data-i18n data-en="Lite" data-zh="轻量手物">Lite</button>
+      <button type="button" data-track="stereo_hoi" data-i18n data-en="Stereo" data-zh="双目手物">Stereo</button>
+    </span></label>
     <label id="group-label"><span data-i18n data-en="Group" data-zh="分组">Group</span><select id="group"><option value="all" data-i18n data-en="All systems" data-zh="全部系统">All systems</option><option value="pipeline" data-i18n data-en="Complete pipelines" data-zh="完整流水线">Complete pipelines</option><option value="hand-estimator" data-i18n data-en="Hand estimators" data-zh="手部估计器">Hand estimators</option></select></label>
     <label><span data-i18n data-en="Search" data-zh="搜索">Search</span><input id="search" type="search" autocomplete="off"></label>
   </div>
@@ -82,7 +98,7 @@ html[data-theme="dark"] .rank:not(.rank-1):not(.rank-2):not(.rank-3){background:
 </main>
 
 <script src="assets/site.js?v=20261215a"></script>
-<script src="leaderboard-data.js?v=20261214c"></script>
+<script src="leaderboard-data.js?v=20261229d"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -91,11 +107,12 @@ let DATA=window.LEADERBOARD_DATA;
 if(!DATA||!DATA.tracks){document.body.innerHTML='<div style="padding:60px;font:15px/1.6 ui-sans-serif">leaderboard-data.js failed to load — regenerate it with <code>python3 scripts/build_leaderboard.py</code>.</div>';throw new Error('LEADERBOARD_DATA missing')}
 let TRACKS=DATA.tracks;
 // One leaderboard: every track is a tab of the same table.
-const TABS=['native_hand','native_hoi','exploratory_agentic'].filter(k=>TRACKS[k]);
+const TABS=['native_hand','native_hoi','lite_hoi','stereo_hoi'].filter(k=>TRACKS[k]);
 const META={
  native_hoi:{badge:'official',en:{badge:'Official',name:'Hand–Object recovery',lede:'Paper-reported results on the fixed 522-clip population.'},zh:{badge:'正式',name:'手–物恢复',lede:'论文报告的结果，固定 522 片段总体。'}},
  native_hand:{badge:'official',en:{badge:'Official',name:'Hand-only recovery',lede:'Paper-reported results on the fixed 522-clip population.'},zh:{badge:'正式',name:'纯手部恢复',lede:'论文报告的结果，固定 522 片段总体。'}},
- exploratory_agentic:{badge:'exploratory',en:{badge:'Exploratory',name:'Agentic recovery',lede:'Paper-reported exploratory probe on an 80-clip subset — not a submission track.'},zh:{badge:'探索',name:'Agentic 恢复',lede:'论文报告的探索性结果，80 片段子集，不作为提交赛道。'}}
+ lite_hoi:{en:{name:'Lite · Hand–Object (80 clips)'},zh:{name:'Lite · 轻量手物（80 个片段）'}},
+ stereo_hoi:{en:{name:'Stereo · Hand–Object (20 clips)'},zh:{name:'Stereo · 双目手物（20 个片段）'}}
 };
 const T={
  zh:{searchPh:'方法名',none:'—',emptyTrack:'该赛道暂无结果条目——结果发布后会显示在这里。',noRows:'无匹配系统。'},
@@ -115,7 +132,7 @@ function readData(){
 readData();
 // lower-is-better columns get asc as their natural (best-first) direction.
 const HOI_DIRS={S:'desc',q:'desc',pass_rate:'desc',D_N:'asc',D_V:'asc',D_L:'asc','D_HO,V':'asc','D_HO,L':'asc',method_name:'asc'};
-const DIRECTIONS={native_hoi:HOI_DIRS,exploratory_agentic:HOI_DIRS,native_hand:{hand_score:'desc',coverage:'desc',global_mpjpe_mm:'asc',wrist_mpjpe_mm:'asc',method_name:'asc'}};
+const DIRECTIONS={native_hoi:HOI_DIRS,lite_hoi:HOI_DIRS,stereo_hoi:HOI_DIRS,native_hand:{hand_score:'desc',coverage:'desc',global_mpjpe_mm:'asc',wrist_mpjpe_mm:'asc',method_name:'asc'}};
 function fmt(v,f){if(v===null||v===undefined)return null;if(f==='pct')return (v*100).toFixed(1)+'%';if(f==='mm')return v.toFixed(1)+' mm';if(f==='score2')return v.toFixed(2);if(f==='score3')return v.toFixed(3);if(f==='rate')return v>=10?v.toFixed(0):(v>=1?v.toFixed(1):v.toFixed(2));return String(v)}
 // A track shows one source at a time: the organizers' re-evaluation where there is one, otherwise the rows the paper reports.
 // The page shows the organizers' re-evaluation; paper-reported rows stay in the data only.
@@ -170,7 +187,9 @@ function render(){
  $$('[data-track]').forEach(x=>{const on=x.dataset.track===key;x.classList.toggle('active',on);x.setAttribute('aria-selected',String(on))});
  $('#table-name').textContent=m.name;
  const lede=ledeOf(key);$('#track-lede').textContent=lede;$('#track-lede').hidden=!lede;
- $('#group-label').hidden=tr.tier!=='official';
+ $('#group-label').hidden=key==='lite_hoi'||key==='stereo_hoi';
+ $('#search').parentElement.hidden=!tr.rows.length;
+ $('.table-scroll').classList.toggle('no-results',!tr.rows.length);
  $('#search').placeholder=t().searchPh;
  const rows=rowsFor(key,state.group,state.search);
  const view=sortedView(rows);
@@ -205,8 +224,17 @@ function render(){
  $('#empty').hidden=view.length>0;
  $('#empty').textContent=tr.rows.length===0?t().emptyTrack:t().noRows;
 }
+function selectTrack(){
+ if(location.hash==='#exploratory_agentic')history.replaceState(null,'','#lite_hoi');
+ const key=location.hash.slice(1);
+ state.track=TABS.includes(key)&&TRACKS[key]?key:TABS[0];
+ state.group=$('#group').value='all';
+ state.sortKey=state.sortDir=null;
+ render();
+}
 function bind(){
- $$('[data-track]').forEach(b=>b.onclick=()=>{state.track=b.dataset.track;state.group='all';$('#group').value='all';state.sortKey=null;state.sortDir=null;render()});
+ $$('[data-track]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.track});
+ window.addEventListener('hashchange',selectTrack);
  $('#group').onchange=e=>{state.group=e.target.value;render()};
  $('#search').oninput=e=>{state.search=e.target.value;render()};
  $('#thead').addEventListener('click',e=>{
@@ -223,8 +251,8 @@ bind();
 window.EgoHOIR.chrome.mount({active:'leaderboard'});
 LANG=window.EgoHOIR.i18n.current;
 window.EgoHOIR.i18n.init();
-render();
+selectTrack();
 </script>
-<script src="assets/leaderboard-loader.js"></script>
+<script src="assets/leaderboard-loader.js?v=20261229b"></script>
 </body>
 </html>

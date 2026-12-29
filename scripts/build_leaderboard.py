@@ -31,16 +31,17 @@ SCHEMA = "egohoir.presentation.leaderboard.v3"
 TRACKS = [
     ("native_hand", "official", 522),
     ("native_hoi", "official", 522),
+    ("lite_hoi", "official", 80),
+    ("stereo_hoi", "official", 20),
     ("diagnostic_og", "diagnostic", 522),
-    ("exploratory_agentic", "exploratory", 80),
 ]
+EMPTY_LEDE = {"en": "", "zh": ""}
 # The paper view's lede, as the pages stated it.
 PAPER_LEDE = {
     "native_hand": {"en": "Paper-reported results on the fixed 522-clip population.", "zh": "论文报告的结果，固定 522 片段总体。"},
     "native_hoi": {"en": "Paper-reported results on the fixed 522-clip population.", "zh": "论文报告的结果，固定 522 片段总体。"},
     "diagnostic_og": {"en": "Paper-reported results of the object-grounded diagnostic condition.", "zh": "论文报告的物体接地诊断条件结果。"},
-    "exploratory_agentic": {"en": "Paper-reported exploratory probe on an 80-clip subset — not a submission track.",
-                            "zh": "论文报告的探索性结果，80 片段子集，不作为提交赛道。"},
+    "lite_hoi": EMPTY_LEDE,
 }
 VIEWS = (("organizer", "organizer_scored", DATA / "organizer" / "rows"), ("paper", "paper_reported", DATA / "leaderboard"))
 
@@ -66,18 +67,9 @@ TRACK_COLUMNS = {
         {"key": "S", "label": "S ↑", "fmt": "score3"},
         {"key": "runtime_clips_per_hour", "label": "Clips/hour ↑", "fmt": "rate"},
     ],
+    "lite_hoi": "native_hoi",
+    "stereo_hoi": "native_hoi",
     "diagnostic_og": "native_hoi",
-    "exploratory_agentic": [
-        {"key": "method_name", "label": "Method"},
-        {"key": "pass_rate", "label": "Pass ↑", "fmt": "pct"},
-        {"key": "D_N", "label": "D_N ↓", "fmt": "mm"},
-        {"key": "D_V", "label": "D_V ↓", "fmt": "mm"},
-        {"key": "D_L", "label": "D_L ↓", "fmt": "mm"},
-        {"key": "D_HO,V", "label": "D_HO,V ↓", "fmt": "mm"},
-        {"key": "D_HO,L", "label": "D_HO,L ↓", "fmt": "mm"},
-        {"key": "S", "label": "S ↑", "fmt": "score3"},
-        {"key": "runtime_clips_per_hour", "label": "Clips/hour ↑", "fmt": "rate"},
-    ],
 }
 
 
@@ -90,6 +82,10 @@ def presentation_row(entry: dict, track: str, runtime_by_method: dict) -> dict:
     scores = entry.get("scores") or {}
     metrics = entry.get("metrics_mm") or {}
     source = entry.get("source") or {}
+    # Keep the published method-level rates for the four inherited baselines.
+    # A new submission can only supply its own rate.
+    inherited = track == "lite_hoi" and (source.get("kind") == "agentic_reevaluation"
+                                         or entry.get("verification") == "paper_reported")
     row = {
         "method_id": entry.get("method_id"),
         "method_name": entry.get("method_name"),
@@ -97,7 +93,9 @@ def presentation_row(entry: dict, track: str, runtime_by_method: dict) -> dict:
         "verification": entry.get("verification"),
         "evaluator_version": entry.get("evaluator_version"),
         "evaluation_date": entry.get("evaluation_date"),
-        "runtime_clips_per_hour": runtime_by_method.get(entry.get("method_id")),
+        "runtime_clips_per_hour": (runtime_by_method.get(entry.get("method_id"))
+                                   if inherited or track not in ("stereo_hoi", "lite_hoi")
+                                   else entry.get("runtime_clips_per_hour")),
         "note": source.get("note") or None,
         "visualization_ids": entry.get("visualization_ids") or [],
         "population": entry.get("population"),
@@ -145,34 +143,51 @@ def build() -> dict:
         "methods": methods["methods"],
         "tracks": {},
     }
+    by_id = {entry["benchmark_id"]: entry for entry in registry["benchmarks"]}
     for track, tier, population in TRACKS:
+        benchmark_id = "egohoir-v1-" + track.replace("_", "-")
+        benchmark = by_id[benchmark_id]
+        if (benchmark["tier"], benchmark["population"]) != (tier, population):
+            sys.exit(f"{track}: inconsistent registry tier or population")
         views = {}
+        notes = {}
         for key, verification, folder in VIEWS:
             path = folder / f"{track}.json"
             if not path.is_file():
                 continue
             document = load(path)
+            if document["benchmark_id"] != benchmark_id:
+                sys.exit(f"{path}: wrong benchmark for {track}")
+            if key == "paper":
+                notes = document
             if document.get("verification", verification) != verification or document.get("tier", tier) != tier:
                 sys.exit(f"{path}: not a {verification} document of the {tier} tier")
             if int(document["population"]) != population:
                 sys.exit(f"{path}: population {document['population']} is not {population}")
             for entry in document["entries"]:
+                if entry["benchmark_id"] != benchmark_id or entry["population"] != population:
+                    sys.exit(f"{path}: {entry['entry_id']} belongs to a different track or population")
                 if entry.get("verification", verification) != verification:
                     sys.exit(f"{path}: {entry.get('entry_id')} is a {entry.get('verification')} row inside a {verification} document")
-            body = {"key": key, "verification": verification, "lede": document.get("view", {}).get("lede") or PAPER_LEDE[track],
+            lede = document.get("view", {}).get("lede") or PAPER_LEDE.get(track, EMPTY_LEDE)
+            body = {"key": key, "verification": verification, "lede": lede,
                     "rows": ranked([presentation_row(e, track, runtime_by_method) for e in document["entries"]])}
             if document.get("view", {}).get("updated"):
                 body["updated"] = document["view"]["updated"]
             views[key] = body
-        if "paper" not in views:
+        if track in PAPER_LEDE and "paper" not in views:
             sys.exit(f"{track}: no paper-reported rows")
-        default = "organizer" if "organizer" in views else "paper"
+        if track == "lite_hoi" and not views.get("organizer", {}).get("rows"):
+            sys.exit("Lite requires the original organizer baselines")
+        if not views:
+            # Kept distinct from both real sources. Never infer rows from overlapping clips.
+            views["pending"] = {"key": "pending", "lede": EMPTY_LEDE, "rows": []}
+        default = next(iter(views))  # organizer, then paper, then pending
         columns = TRACK_COLUMNS[track]
         if isinstance(columns, str):
             columns = TRACK_COLUMNS[columns]
-        notes = load(DATA / "leaderboard" / f"{track}.json")
         payload["tracks"][track] = {
-            "benchmark_id": notes["benchmark_id"],
+            "benchmark_id": benchmark_id,
             "tier": tier,
             "population": population,
             "columns": columns,

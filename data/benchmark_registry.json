@@ -1,6 +1,6 @@
 {
  "schema": "egohoir.website.benchmark_registry.v1",
- "site_data_version": "2026-12-14",
+ "site_data_version": "2026-12-29",
  "notes": "Single source of truth for which evaluations are official, diagnostic, or exploratory. The website never recomputes scores; it only presents entries recorded under data/leaderboard/.",
  "benchmarks": [
   {
@@ -51,19 +51,41 @@
    "submission_mode": null
   },
   {
-   "benchmark_id": "egohoir-v1-exploratory-agentic",
-   "display_name": "Agentic Recovery Probe",
-   "tier": "exploratory",
+   "benchmark_id": "egohoir-v1-lite-hoi",
+   "display_name": "Lite",
+   "tier": "official",
    "population": 80,
    "dataset_version": "egohoir-v1",
-   "inputs": "RGB video + official object name; agentic policies with robot execution",
+   "inputs": "RGB video + official object name",
    "headline_metric": "S",
-   "submission_status": "not open (exploratory, 20 clips per source)",
-   "description": "Exploratory 80-clip agentic probe; not a formal third track.",
+   "submission_status": "manual evaluation requests (no online API)",
+   "description": "Official hand–object recovery on the original 80 Agentic clips, 20 from each source. All methods can enter.",
    "protocol_version": null,
-   "release_status": "paper-reported only",
-   "submission_enabled": false,
-   "submission_mode": null
+   "release_status": "open",
+   "submission_enabled": true,
+   "submission_mode": "manual",
+   "submission_url": "https://docs.google.com/forms/d/e/1FAIpQLSeUbbw3ZUBiHxwHdXaFiCBV2E1_sadKvu1mtPHKzLoEZgmikg/viewform",
+   "task": "hand_object",
+   "manifest": "lite80.tsv"
+  },
+  {
+   "benchmark_id": "egohoir-v1-stereo-hoi",
+   "display_name": "Stereo",
+   "tier": "official",
+   "population": 20,
+   "dataset_version": "egohoir-v1",
+   "inputs": "Synchronized HOT3D Aria grayscale streams 1201-1 and 1201-2, camera calibration, timestamps and the official object name",
+   "headline_metric": "S",
+   "submission_status": "manual evaluation requests (no online API)",
+   "description": "Hand–object recovery on 20 HOT3D clips with 3,000 synchronized stereo pairs. Ranked by the same S score as Hand–Object.",
+   "protocol_version": null,
+   "release_status": "open",
+   "submission_enabled": true,
+   "submission_mode": "manual",
+   "submission_url": "https://docs.google.com/forms/d/e/1FAIpQLSeUbbw3ZUBiHxwHdXaFiCBV2E1_sadKvu1mtPHKzLoEZgmikg/viewform",
+   "task": "hand_object",
+   "manifest": "stereo20.tsv",
+   "frame_pairs": 3000
   }
  ],
  "protocol_version": null,
